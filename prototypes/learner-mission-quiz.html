@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <title>Chặng 02 · Học C++ — Prototype</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f3ed;
+      --surface: #fffefa;
+      --ink: #17231f;
+      --muted: #62706a;
+      --line: #dce2da;
+      --green: #176b4d;
+      --green-soft: #e6f2e8;
+      --lime: #d5f26a;
+      --orange: #e66b3d;
+      --orange-soft: #fff0e7;
+      --code: #17231f;
+      --focus: #a33711;
+      --shadow: 0 12px 32px rgb(30 49 38 / 7%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; }
+    button, input { font: inherit; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible + .choice-card {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: fixed; z-index: 20; top: 8px; left: 8px; transform: translateY(-150%);
+      padding: 10px 14px; background: var(--ink); color: white; border-radius: 8px;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .topbar {
+      min-height: 68px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(18px, 4vw, 56px); border-bottom: 1px solid var(--line); background: var(--surface);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px 10px 10px 3px; background: var(--green); color: white; font: 800 13px/1 ui-monospace, monospace; }
+    .brand-name { font-size: 15px; }
+    .topbar-right { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 13px; }
+    .prototype-tag { border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; background: #f8f8f3; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .avatar { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #aebbb1; border-radius: 50%; color: var(--green); font-weight: 800; }
+
+    .page { width: min(1260px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 72px; }
+    .breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; }
+    .breadcrumb a { text-underline-offset: 3px; }
+    .breadcrumb .current { color: var(--ink); font-weight: 700; }
+
+    .journey {
+      display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start;
+      margin-top: 28px;
+    }
+    main { min-width: 0; }
+    .eyebrow { margin: 0 0 10px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -.055em; }
+    .lede { max-width: 690px; margin: 16px 0 0; color: #46564e; font-size: 18px; line-height: 1.6; }
+    .lesson-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 22px; color: var(--muted); font-size: 13px; }
+    .meta-dot { width: 4px; height: 4px; background: #92a097; border-radius: 50%; }
+
+    .lesson-body { margin-top: 34px; }
+    .objective {
+      display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start;
+      max-width: 730px; padding: 17px 19px; border: 1px solid #bfd5c3; border-radius: 12px; background: var(--green-soft);
+    }
+    .objective-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--green); color: white; font-size: 15px; font-weight: 800; }
+    .objective strong { display: block; margin-bottom: 2px; font-size: 14px; }
+    .objective p { margin: 0; color: #394c40; font-size: 14px; }
+    h2 { margin: 34px 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -.035em; }
+    .lesson-copy { max-width: 690px; color: #34433b; font-size: 16px; }
+    .lesson-copy p { margin: 12px 0; }
+    .lesson-copy strong { color: var(--ink); }
+    .code-card { max-width: 730px; margin-top: 22px; overflow: hidden; border: 1px solid #34443b; border-radius: 13px; background: var(--code); color: #eef3e9; box-shadow: var(--shadow); }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #394a40; color: #c8d2ca; font-size: 12px; }
+    .code-label { display: inline-flex; align-items: center; gap: 8px; }
+    .code-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+    pre { margin: 0; padding: 19px 20px 21px; overflow-x: auto; font: 15px/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+    code .kw { color: #a8ddc3; }
+    code .num { color: #f4b17f; }
+    code .fn { color: #e4e998; }
+    .code-caption { margin: 0; padding: 0 20px 17px; color: #c8d2ca; font-size: 13px; }
+
+    .mission-panel {
+      position: sticky; top: 20px; padding: 20px; border: 1px solid #d8ded5; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow);
+    }
+    .mission-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .mission-kicker { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .mission-count { padding: 5px 8px; border-radius: 6px; background: #eff4e9; color: #3c5b44; font-size: 11px; font-weight: 700; }
+    .mission-panel h2 { margin: 13px 0 5px; font-size: 21px; }
+    .mission-desc { margin: 0; color: var(--muted); font-size: 13px; }
+    .progress-track { display: flex; gap: 6px; margin: 19px 0 17px; }
+    .progress-step { flex: 1; height: 6px; border-radius: 999px; background: #e5e9e1; }
+    .progress-step.done { background: var(--green); }
+    .progress-step.current { background: var(--lime); box-shadow: inset 0 0 0 1px #a7c343; }
+    .mission-list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+    .mission-list li { display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 9px; align-items: start; color: #67736c; font-size: 13px; }
+    .mission-list li.active { color: var(--ink); font-weight: 700; }
+    .step-mark { width: 23px; height: 23px; display: grid; place-items: center; border: 1px solid #c8d0c8; border-radius: 50%; background: white; color: #506258; font-size: 11px; font-weight: 700; }
+    .done .step-mark { border-color: var(--green); background: var(--green); color: white; }
+    .active .step-mark { border: 2px solid var(--green); color: var(--green); }
+    .mission-note { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .mission-note strong { color: var(--ink); }
+
+    .quiz-section { max-width: 730px; margin-top: 48px; padding-top: 32px; border-top: 1px solid #d5dcd3; scroll-margin-top: 24px; }
+    .quiz-heading { display: flex; justify-content: space-between; align-items: start; gap: 18px; }
+    .quiz-heading h2 { margin: 0; font-size: 28px; }
+    .challenge-chip { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #e5bd9e; border-radius: 8px; background: var(--orange-soft); color: #8b3c1d; font-size: 12px; font-weight: 750; }
+    .challenge-chip span { width: 8px; height: 8px; display: inline-block; background: var(--orange); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    .quiz-intro { margin: 10px 0 22px; color: var(--muted); }
+    .quiz-progress-line { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; color: var(--muted); font-size: 13px; }
+    progress { width: min(180px, 45%); height: 8px; appearance: none; border: 0; border-radius: 999px; overflow: hidden; background: #e3e8df; }
+    progress::-webkit-progress-bar { background: #e3e8df; border-radius: 999px; }
+    progress::-webkit-progress-value { background: var(--green); border-radius: 999px; }
+    progress::-moz-progress-bar { background: var(--green); border-radius: 999px; }
+    .question-card { padding: 22px; border: 1px solid #d8ded5; border-radius: 14px; background: var(--surface); box-shadow: 0 5px 16px rgb(30 49 38 / 4%); }
+    .question-card h3 { margin: 0 0 17px; font-size: 19px; line-height: 1.4; }
+    .question-code { margin: 0 0 18px; border-radius: 9px; background: #eff3ed; color: #1b3026; }
+    .question-code pre { padding: 14px 16px; font-size: 14px; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    legend { margin-bottom: 11px; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .choices { display: grid; gap: 9px; }
+    .choice { position: relative; display: block; cursor: pointer; }
+    .choice input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: .001; }
+    .choice-card { min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #dce2da; border-radius: 10px; background: white; transition: border-color .16s ease, background-color .16s ease; }
+    .choice:hover .choice-card { border-color: #8ca995; }
+    .choice input:checked + .choice-card { border-color: var(--green); background: #edf5ec; box-shadow: inset 0 0 0 1px var(--green); }
+    .choice input:focus-visible + .choice-card { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .choice input:disabled + .choice-card { cursor: default; }
+    .choice-letter { width: 27px; height: 27px; flex: none; display: grid; place-items: center; border: 1px solid #cbd4cb; border-radius: 50%; color: #506258; font-size: 12px; font-weight: 800; }
+    .choice-copy { color: #28362f; font-size: 14px; }
+    .choice input:checked + .choice-card .choice-letter { border-color: var(--green); background: var(--green); color: white; }
+    .form-error { margin: 10px 0 0; color: #9a321b; font-size: 13px; font-weight: 650; }
+    [hidden] { display: none !important; }
+    .quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 17px; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 16px; border: 1px solid transparent; border-radius: 9px; background: var(--green); color: white; cursor: pointer; font-size: 14px; font-weight: 750; text-decoration: none; transition: transform .16s ease, background-color .16s ease; }
+    .button:hover { background: #10593f; }
+    .button:active { transform: translateY(1px); }
+    .button.secondary { border-color: #bfc9c0; background: transparent; color: var(--ink); }
+    .button.secondary:hover { background: #eff3ec; }
+    .button.strong { background: #243c30; }
+    .button svg { width: 16px; height: 16px; }
+
+    .feedback { margin-top: 17px; padding: 17px 18px; border: 1px solid; border-radius: 11px; }
+    .feedback.correct { border-color: #9bc3a3; background: #eaf5e9; }
+    .feedback.incorrect { border-color: #e1af91; background: #fff1e8; }
+    .feedback-title { display: flex; align-items: center; gap: 9px; margin: 0; font-weight: 800; }
+    .feedback-icon { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: white; font-weight: 900; }
+    .feedback p:last-child { margin: 8px 0 0 33px; color: #3f5047; font-size: 14px; }
+
+    .summary-card { max-width: 730px; padding: 24px; border: 1px solid #cddacb; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+    .summary-mark { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px 14px 14px 4px; background: var(--lime); color: var(--ink); font-size: 21px; font-weight: 900; }
+    .summary-card h3 { margin: 17px 0 5px; font-size: 25px; letter-spacing: -.035em; }
+    .summary-card > p { margin: 0; color: var(--muted); }
+    .summary-score { display: flex; align-items: baseline; gap: 7px; margin: 20px 0; }
+    .summary-score strong { font-size: 32px; letter-spacing: -.06em; }
+    .summary-score span { color: var(--muted); }
+    .summary-card .quiz-actions { padding-top: 18px; border-top: 1px solid var(--line); }
+    .sample-note { max-width: 730px; margin: 24px 0 0; color: #65736b; font-size: 12px; }
+
+    @media (max-width: 900px) {
+      .page { width: min(760px, calc(100% - 40px)); padding-top: 22px; }
+      .journey { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 22px; }
+      .mission-panel { position: static; order: -1; padding: 15px 17px; }
+      .mission-panel h2 { font-size: 18px; }
+      .mission-desc { max-width: 500px; }
+      .mission-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .mission-list li { grid-template-columns: 24px minmax(0, 1fr); align-items: center; font-size: 12px; }
+      .mission-note { margin-top: 13px; padding-top: 11px; }
+      .lesson-body { margin-top: 25px; }
+      .lesson-copy, .objective, .code-card, .quiz-section, .summary-card, .sample-note { max-width: none; }
+      .quiz-section { margin-top: 38px; }
+    }
+    @media (max-width: 560px) {
+      .topbar { min-height: 60px; padding: 0 16px; }
+      .topbar-right { gap: 9px; }
+      .topbar-right .student-label { display: none; }
+      .prototype-tag { padding: 5px 7px; font-size: 9px; }
+      .page { width: calc(100% - 32px); padding: 18px 0 48px; }
+      .journey { gap: 22px; }
+      h1 { font-size: 34px; }
+      .lede { margin-top: 12px; font-size: 16px; }
+      .lesson-meta { margin-top: 16px; font-size: 12px; }
+      .mission-panel { padding: 13px; border-radius: 12px; }
+      .mission-top { align-items: flex-start; }
+      .mission-panel h2 { margin-top: 9px; }
+      .mission-list { grid-template-columns: 1fr; gap: 8px; }
+      .mission-list li { min-height: 28px; }
+      .mission-note { font-size: 11px; }
+      .objective { grid-template-columns: 30px minmax(0, 1fr); gap: 9px; padding: 14px; }
+      .objective-mark { width: 27px; height: 27px; }
+      h2 { font-size: 21px; }
+      .lesson-copy { font-size: 15px; }
+      pre { padding: 16px; font-size: 13px; }
+      .code-caption { padding: 0 16px 15px; }
+      .quiz-section { margin-top: 33px; padding-top: 25px; }
+      .quiz-heading { display: grid; gap: 10px; }
+      .quiz-heading h2 { font-size: 25px; }
+      .challenge-chip { justify-self: start; }
+      .quiz-progress-line { align-items: flex-start; flex-direction: column; gap: 8px; }
+      progress { width: 100%; }
+      .question-card { padding: 16px; }
+      .question-card h3 { font-size: 17px; }
+      .choice-card { min-height: 54px; padding: 11px; }
+      .quiz-actions { align-items: stretch; flex-direction: column; }
+      .quiz-actions .button { width: 100%; }
+      .feedback { padding: 14px; }
+      .feedback p:last-child { margin-left: 0; }
+      .summary-card { padding: 19px; }
+    }
+    @media (max-width: 360px) {
+      .prototype-tag { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng, đến nội dung bài học</a>
+  <header class="topbar">
+    <a class="brand" href="#main-content" aria-label="C++ Lab — về nội dung bài học">
+      <span class="brand-mark" aria-hidden="true">C++</span>
+      <span class="brand-name">Góc học C++</span>
+    </a>
+    <div class="topbar-right">
+      <span class="prototype-tag">Prototype · Nội dung mẫu</span>
+      <span class="student-label">Khu vực học viên</span>
+      <span class="avatar" aria-label="Tài khoản học viên">A</span>
+    </div>
+  </header>
+
+  <div class="page">
+    <nav class="breadcrumb" aria-label="Điều hướng đường dẫn">
+      <a href="#main-content">Lộ trình C++ nền tảng</a><span aria-hidden="true">/</span>
+      <a href="#main-content">Biến và phép gán</a><span aria-hidden="true">/</span>
+      <span class="current" aria-current="page">Chặng 02</span>
+    </nav>
+
+    <div class="journey">
+      <main id="main-content">
+        <p class="eyebrow">Chặng 02 · Bài học</p>
+        <h1>Giá trị thay đổi như thế nào?</h1>
+        <p class="lede">Theo dõi một biến qua từng dòng lệnh, rồi thử sức với câu hỏi ngắn ở cuối bài.</p>
+        <div class="lesson-meta" aria-label="Thông tin bài học">
+          <span>Khái niệm: phép gán</span><span class="meta-dot" aria-hidden="true"></span>
+          <span>Ví dụ C++</span><span class="meta-dot" aria-hidden="true"></span>
+          <span>Thử thách trắc nghiệm</span>
+        </div>
+
+        <section class="lesson-body" aria-labelledby="objective-title">
+          <div class="objective">
+            <span class="objective-mark" aria-hidden="true">✓</span>
+            <div>
+              <strong id="objective-title">Mục tiêu chặng này</strong>
+              <p>Đọc phép gán và xác định giá trị hiện tại của biến.</p>
+            </div>
+          </div>
+
+          <h2>Một phép gán mới cập nhật giá trị</h2>
+          <div class="lesson-copy">
+            <p>Khi chương trình chạy đến một phép gán, biểu thức bên phải được tính trước. Kết quả sau đó được lưu vào biến ở bên trái.</p>
+            <p>Vì vậy, biến có thể mang giá trị mới sau mỗi dòng lệnh. Hãy đọc chương trình theo thứ tự từ trên xuống.</p>
+          </div>
+          <div class="code-card" aria-label="Ví dụ mã C++">
+            <div class="code-head"><span class="code-label">Ví dụ 01</span><span>C++</span></div>
+            <pre><code><span class="kw">int</span> score = <span class="num">3</span>;
+score = score + <span class="num">2</span>;
+std::cout &lt;&lt; score;</code></pre>
+            <p class="code-caption">Dòng thứ hai đọc giá trị hiện tại của <code>score</code>, cộng thêm 2 rồi lưu kết quả trở lại.</p>
+          </div>
+
+          <section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
+            <div class="quiz-heading">
+              <div><p class="eyebrow">Điểm kiểm tra</p><h2 id="quiz-title">Thử thách phép gán</h2></div>
+              <span class="challenge-chip"><span aria-hidden="true"></span> Nhiệm vụ 02</span>
+            </div>
+            <p class="quiz-intro">Trả lời từng câu để hoàn thành chặng. Sau mỗi lần nộp, bạn sẽ thấy phản hồi rồi chuyển sang câu tiếp theo.</p>
+            <div id="quiz-area">
+              <div class="quiz-progress-line">
+                <span id="question-count">Câu 1 / 3</span>
+                <progress id="question-progress" value="1" max="3" aria-label="Tiến trình quiz">1 trên 3</progress>
+              </div>
+              <form id="answer-form" novalidate>
+                <div class="question-card">
+                  <h3 id="question-prompt" tabindex="-1">Chương trình in ra giá trị nào?</h3>
+                  <div class="question-code" id="question-code-wrap">
+                    <pre><code id="question-code">int score = 3;
+score = score + 2;
+std::cout &lt;&lt; score;</code></pre>
+                  </div>
+                  <fieldset aria-describedby="answer-help answer-error">
+                    <legend>Chọn một đáp án</legend>
+                    <div class="choices" id="choices"></div>
+                  </fieldset>
+                  <p id="answer-help" class="sample-note" style="margin:12px 0 0">Phản hồi xuất hiện ngay sau khi bạn nộp câu trả lời.</p>
+                  <p id="answer-error" class="form-error" role="alert" hidden>Hãy chọn một đáp án trước khi nộp.</p>
+                  <div id="feedback" class="feedback" role="status" aria-live="polite" hidden>
+                    <p class="feedback-title"><span class="feedback-icon" id="feedback-icon" aria-hidden="true"></span><span id="feedback-title"></span></p>
+                    <p id="feedback-copy"></p>
+                  </div>
+                  <div class="quiz-actions">
+                    <button class="button" id="submit-answer" type="submit">Nộp câu trả lời</button>
+                    <button class="button secondary" id="next-question" type="button" hidden>Câu tiếp theo <span aria-hidden="true">→</span></button>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <section class="summary-card" id="quiz-summary" aria-labelledby="summary-title" hidden>
+              <span class="summary-mark" aria-hidden="true">✓</span>
+              <h3 id="summary-title" tabindex="-1">Bạn đã hoàn thành thử thách</h3>
+              <p>Hãy xem lại kết quả, hoặc bắt đầu lại toàn bộ quiz để luyện thêm.</p>
+              <div class="summary-score"><strong id="final-score">—</strong><span>câu trả lời đúng trong lần này</span></div>
+              <p class="sample-note">Kết quả chỉ minh họa cách hiển thị; cách tính điểm của sản phẩm chưa được chốt.</p>
+              <div class="quiz-actions">
+                <button class="button strong" id="redo-quiz" type="button">Làm lại toàn bộ quiz</button>
+                <a class="button secondary" href="#main-content">Xem lại bài học</a>
+              </div>
+            </section>
+          </section>
+          <p class="sample-note">Prototype để thử luồng và bố cục. Tên bài, ví dụ code và câu hỏi là nội dung minh họa, chưa phải giáo trình đã duyệt.</p>
+        </section>
+      </main>
+
+      <aside class="mission-panel" aria-labelledby="mission-title">
+        <div class="mission-top"><span class="mission-kicker">Lộ trình học</span><span class="mission-count">Chặng 2 / 4</span></div>
+        <h2 id="mission-title">Biến và phép gán</h2>
+        <p class="mission-desc">Đi từng bước, nắm một ý rồi thử lại bằng câu hỏi.</p>
+        <div class="progress-track" role="img" aria-label="Tiến trình chặng: một bước hoàn tất, bước thứ hai hiện tại, một bước còn lại">
+          <span class="progress-step done"></span><span class="progress-step current"></span><span class="progress-step"></span>
+        </div>
+        <ol class="mission-list">
+          <li class="done"><span class="step-mark" aria-hidden="true">✓</span><span>Đọc giá trị ban đầu</span></li>
+          <li class="active" aria-current="step"><span class="step-mark" aria-hidden="true">2</span><span>Thử thách phép gán</span></li>
+          <li><span class="step-mark" aria-hidden="true">3</span><span>Tiếp tục lộ trình</span></li>
+        </ol>
+        <p class="mission-note"><strong>Gợi ý:</strong> đọc từng dòng theo đúng thứ tự chương trình chạy.</p>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        prompt: "Chương trình in ra giá trị nào?",
+        code: "int score = 3;\nscore = score + 2;\nstd::cout << score;",
+        choices: ["3", "5", "32", "Chương trình không biên dịch"],
+        answer: 1,
+        explanation: "score đang là 3. Phép gán tính 3 + 2 rồi lưu 5 trở lại score.",
+      },
+      {
+        prompt: "Sau dòng lệnh này, level mang giá trị nào?",
+        code: "int level = 1;\nlevel = level + 1;",
+        choices: ["0", "1", "2", "11"],
+        answer: 2,
+        explanation: "Vế phải lấy giá trị 1 hiện tại của level rồi cộng 1. Kết quả 2 được gán lại cho level.",
+      },
+      {
+        prompt: "Cách diễn giải nào đúng với phép gán count = count + 1;?",
+        code: "count = count + 1;",
+        choices: ["So sánh count với count + 1", "Cộng 1 vào giá trị count rồi lưu lại", "Tạo biến count mới", "Gán giá trị 1 cho count"],
+        answer: 1,
+        explanation: "Dấu = ở đây là phép gán: tính vế phải trước, sau đó cập nhật giá trị của biến count.",
+      },
+    ];
+
+    const form = document.querySelector("#answer-form");
+    const choicesEl = document.querySelector("#choices");
+    const promptEl = document.querySelector("#question-prompt");
+    const codeEl = document.querySelector("#question-code");
+    const codeWrap = document.querySelector("#question-code-wrap");
+    const countEl = document.querySelector("#question-count");
+    const progressEl = document.querySelector("#question-progress");
+    const feedbackEl = document.querySelector("#feedback");
+    const submitButton = document.querySelector("#submit-answer");
+    const nextButton = document.querySelector("#next-question");
+    const errorEl = document.querySelector("#answer-error");
+    const quizArea = document.querySelector("#quiz-area");
+    const summary = document.querySelector("#quiz-summary");
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      const item = questions[current];
+      answered = false;
+      countEl.textContent = `Câu ${current + 1} / ${questions.length}`;
+      progressEl.value = current + 1;
+      progressEl.textContent = `${current + 1} trên ${questions.length}`;
+      promptEl.textContent = item.prompt;
+      codeEl.textContent = item.code;
+      codeWrap.hidden = !item.code;
+      errorEl.hidden = true;
+      feedbackEl.hidden = true;
+      feedbackEl.className = "feedback";
+      submitButton.hidden = false;
+      nextButton.hidden = true;
+      choicesEl.replaceChildren();
+      item.choices.forEach((choice, index) => {
+        const label = document.createElement("label");
+        label.className = "choice";
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "answer";
+        input.value = String(index);
+        input.required = true;
+        input.setAttribute("aria-label", `${String.fromCharCode(65 + index)}: ${choice}`);
+        const card = document.createElement("span");
+        card.className = "choice-card";
+        const letter = document.createElement("span");
+        letter.className = "choice-letter";
+        letter.setAttribute("aria-hidden", "true");
+        letter.textContent = String.fromCharCode(65 + index);
+        const copy = document.createElement("span");
+        copy.className = "choice-copy";
+        copy.textContent = choice;
+        card.append(letter, copy);
+        label.append(input, card);
+        choicesEl.append(label);
+      });
+      promptEl.focus();
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (answered) return;
+      const selected = form.querySelector('input[name="answer"]:checked');
+      if (!selected) {
+        errorEl.hidden = false;
+        form.querySelector('input[name="answer"]')?.focus();
+        return;
+      }
+      errorEl.hidden = true;
+      answered = true;
+      const item = questions[current];
+      const correct = Number(selected.value) === item.answer;
+      if (correct) score += 1;
+      form.querySelectorAll('input[name="answer"]').forEach((input) => { input.disabled = true; });
+      feedbackEl.classList.add(correct ? "correct" : "incorrect");
+      document.querySelector("#feedback-icon").textContent = correct ? "✓" : "!";
+      document.querySelector("#feedback-title").textContent = correct ? "Đúng rồi" : "Chưa đúng";
+      document.querySelector("#feedback-copy").textContent = item.explanation;
+      feedbackEl.hidden = false;
+      submitButton.hidden = true;
+      if (current === questions.length - 1) {
+        nextButton.textContent = "Xem tổng kết";
+        nextButton.setAttribute("aria-label", "Xem tổng kết quiz");
+      } else {
+        nextButton.innerHTML = 'Câu tiếp theo <span aria-hidden="true">→</span>';
+        nextButton.removeAttribute("aria-label");
+      }
+      nextButton.hidden = false;
+      nextButton.focus();
+    });
+
+    nextButton.addEventListener("click", () => {
+      if (current < questions.length - 1) {
+        current += 1;
+        renderQuestion();
+        return;
+      }
+      quizArea.hidden = true;
+      summary.hidden = false;
+      document.querySelector("#final-score").textContent = `${score}/${questions.length}`;
+      document.querySelector("#summary-title").focus();
+    });
+
+    document.querySelector("#redo-quiz").addEventListener("click", () => {
+      current = 0;
+      score = 0;
+      summary.hidden = true;
+      quizArea.hidden = false;
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>

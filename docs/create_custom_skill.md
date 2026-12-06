@@ -265,23 +265,19 @@ Only `SKILL.md` is mandatory. Create every other file only when a phase identifi
 ```text
 ui-design/
 ├── SKILL.md
-├── agents/
-│   └── openai.yaml            # Codex-specific config (Phase 6)
 ├── references/
-│   ├── intake-brief.md        # Required/Important/Optional inputs + ask rules
-│   ├── design-system.md       # Tokens, type scale, spacing, breakpoints
-│   ├── components.md          # Component inventory and state rules
-│   ├── taste-and-examples.md  # Good references, anti-examples, worked examples
-│   ├── ui-workflow.md         # Detailed per-mode workflow steps
-│   └── review-checklist.md    # Accessibility + quality checklist for design-review
-├── scripts/
-│   └── check_contrast.py      # Only if Phase 5 justifies it (deterministic check)
-└── assets/
-    ├── brief-template.md      # Copy-and-fill intake brief
-    └── design-output-template.md
+│   ├── intake-brief.md             # Input sufficiency and ask rules
+│   ├── responsive-accessibility.md # Responsive and accessibility baseline
+│   ├── seo-baseline.md             # UI-facing SEO for relevant pages
+│   ├── visual-language.md          # Visual decisions and review workflow
+│   └── taste-and-examples.md       # Source register and owner preferences
+└── agents/
+    └── openai.yaml                 # Optional Codex UI metadata, Phase 6 if useful
 ```
 
-Rules for this structure, from the specification in Section 1.7:
+This project has real content in the five listed references. Do not add `scripts/`, `assets/`, a global design-system file, or component catalog unless an approved use case establishes a concrete need. Create `agents/openai.yaml` only when configuring Codex-specific UI metadata in Phase 6.
+
+Rules for references, from the specification in Section 1.7:
 
 - Reference files are linked from `SKILL.md` with relative paths, **one level deep**. No chains of references pointing to references.
 - Every reference file starts with one line stating when to open it, for example: `Open this file when: the task needs any colour, type, or spacing value.`
@@ -292,8 +288,8 @@ Rules for this structure, from the specification in Section 1.7:
 Codex decides implicit activation from `name` + `description` alone. The description must therefore contain four parts:
 
 1. **What it does** — designs UI, in the owner's stack and design system.
-2. **Trigger keywords in the owner's real wording** — the phrases the owner actually types when asking for UI work, collected in Phase 0. Not marketing synonyms.
-3. **The modes it covers** — new UI, redesign, component, review.
+2. **Trigger keywords from the approved use-case wording** — use phrases the owner confirmed as representative; label draft samples as representative, not verbatim historical prompts.
+3. **The modes it covers** — project context/handoff, new UI, redesign, component work, and review.
 4. **The boundary** — what it must *not* be used for.
 
 Constraints: maximum 1,024 characters by specification; target **350–600 characters** in practice, because long descriptions compete for limited listing space when many skills are installed and can be shortened or dropped.
@@ -472,30 +468,31 @@ Every value must come from the owner or the owner's real projects. Anything not 
 
 ### Phase 3 — Structure and description
 
-**Goal:** Create the skill folder exactly as specified, and write a description that triggers correctly.
+**Goal:** Align the skill folder with its real resources, and choose a description that triggers correctly.
 
 **Steps:**
 
-1. Create the folder structure from Section 3.3. Only create files that already have real content or a planned owner; do not create empty decoration.
+1. Keep the existing `ui-design/references/` folder and its real content. Create no empty directories or placeholders; defer the required `SKILL.md` body to Phase 4 and optional Codex metadata to Phase 6.
 2. Draft **three** description options (short ~350 characters, medium ~500, full ~700), each containing all four parts from Section 3.4.
-3. Owner picks one, understanding the trade-off: broader triggers more, narrower triggers more precisely.
+3. Owner picks one, understanding the trade-off: broader triggers more, narrower triggers more precisely. Record the approved text in the project status before using it as skill metadata.
 
 > **PROMPT — Phase 3**
 >
 > ```text
 > Phase 3 of docs/create_custom_skill.md. From USE_CASES.md, write
 > 3 description options for the ui-design skill (about 350, 500, and
-> 700 characters). Each must contain: what it does, trigger keywords
-> in my real wording, the four modes, and the not-for boundary.
-> Create the skill folder with the exact structure in Section 3.3,
-> name ui-design, folder name matching the name field.
-> Do not write the SKILL.md body yet. Show the DONE WHEN checklist.
+> 700 characters). Each must contain: what it does, trigger phrases
+> from the approved representative use cases, its five practical
+> modes, and the not-for boundary. Keep the existing substantive
+> references; do not create empty scaffolding. Name the skill and
+> folder ui-design. Do not write the SKILL.md body yet. Show the
+> DONE WHEN checklist.
 > ```
 
 **DONE WHEN**
 
 - [ ] One description is chosen and the owner can say why.
-- [ ] The folder structure matches Section 3.3 and the naming rules in Section 1.7.
+- [ ] The folder contains the approved, substantive references and no empty scaffolding; `SKILL.md` is written in Phase 4 and optional Codex metadata in Phase 6.
 
 ### Phase 4 — Write SKILL.md v1
 
@@ -506,10 +503,10 @@ Every value must come from the owner or the owner's real projects. Anything not 
 1. When to use / when not to use — the description's boundary as a checkable list.
 2. The input gate (Section 4.1), pointing to `references/intake-brief.md`.
 3. Mode selection (Section 4.2) as a decision table.
-4. The workflow per mode — 5–9 numbered steps each, every step naming which reference file to open and what it produces.
+4. The workflow per mode — 5–9 concise numbered steps, naming the relevant reference where it is needed and the result each mode produces.
 5. The output contract per mode (Section 4.3).
 6. The no-invention rules and priority rule (current-turn instruction beats the skill).
-7. The self-check list (Section 4.4).
+7. A short self-check list based on Section 4.4.
 
 Use the skeleton in Appendix A as the starting frame.
 
@@ -520,8 +517,8 @@ Use the skeleton in Appendix A as the starting frame.
 > ui-design using the skeleton in Appendix A and the description
 > approved in Phase 3. Keep the body under 500 lines: core workflow
 > and pointers to references only — do not copy reference content
-> into it. Each mode gets a numbered workflow and its output
-> contract. End the file with the self-check list.
+> into it. Give each of the five practical modes a concise numbered
+> workflow and output contract. End with the self-check list.
 > When done, re-read the file yourself and list anything ambiguous
 > or contradictory. Show the Phase 4 DONE WHEN checklist.
 > ```
@@ -529,7 +526,7 @@ Use the skeleton in Appendix A as the starting frame.
 **DONE WHEN**
 
 - [ ] `SKILL.md` v1 is complete and inside the length limits.
-- [ ] One MVP use case, run end to end, produces output matching its output contract.
+- [ ] At least one MVP use case has been reviewed against its output contract; record any behavioral checks and limitations. Reserve the fixed prompt bank for Phase 7.
 
 ### Phase 5 — Split references, scripts, and assets properly
 
