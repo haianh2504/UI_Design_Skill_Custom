@@ -140,7 +140,7 @@ USWDS demonstrates the useful distinction between a broad color family and a sma
 
 ## How to present directions
 
-For each direction, name the layout, style, and palette separately. Show a small screen-sized sketch or prototype when practical, then describe:
+For each direction, name the layout, style, and palette separately, and include a visible wireframe at minimum so the owner can compare before choosing. Use a rendered or clickable prototype when interaction or visual treatment materially affects the choice. Keep viewport and content assumptions comparable across options. If a visual artifact cannot be produced, explain why and do not call text-only options decision-ready. Then describe:
 
 - Why the combination fits the product, users, content, and task.
 - What the user will notice first and how the primary action is found.

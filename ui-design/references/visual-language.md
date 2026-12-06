@@ -13,7 +13,7 @@ For concrete starting points to compare common layouts, visual styles, and color
 1. **Read the project context.** Inspect relevant product documents, routes, real content, current UI, frontend source, and existing tokens or component rules. Follow [intake-brief.md](intake-brief.md); do not ask the owner to repeat information already present.
 2. **State the visual problem.** Summarize the screen's user, primary task, content hierarchy, and any design constraints. Separate established facts from gaps and recommendations.
 3. **Choose the right amount of exploration.** For a new screen or flow, or a substantial redesign, prepare the three or four visually distinguishable directions required by the intake brief. A small, clearly specified tweak can proceed without this gate.
-4. **Make each direction concrete.** Explain how layout, density, type roles, color roles, imagery, and motion support the product and task. Record project-fixed dimensions separately from proposed choices. Values such as fonts, colors, and spacing are project-specific proposals unless found in the source.
+4. **Make each direction visible.** For new screens/flows and substantial redesigns, include a visual artifact for every proposed direction so the owner can compare before choosing: a low-fidelity wireframe is the minimum; use a clickable or rendered prototype when interaction or visual treatment affects the decision. Keep the viewport and content assumptions comparable across directions. If a visual artifact cannot be produced, explain the concrete limitation and do not present the text-only options as decision-ready. Explain how layout, density, type roles, color roles, imagery, and motion support the product and task. Record project-fixed dimensions separately from proposed choices. Values such as fonts, colors, and spacing are project-specific proposals unless found in the source.
 5. **Wait for the owner's choice before substantial implementation.** Preserve the selected direction in project context or handoff notes so implementation and later pages can follow it.
 6. **Review the rendered result.** Use the available browser or visual evidence when possible. Report what was inspected and what remains unchecked; do not score or claim a visual check that did not happen.
 
@@ -128,6 +128,7 @@ Why it fits this product, users, and task:
 Layout and density:
 Typography and color roles:
 Imagery, icons, and motion:
+Visual artifact: wireframe / rendered prototype / clickable prototype + location or preview
 Project-fixed dimensions:
 Prototype difference matrix:
 Main trade-off:
