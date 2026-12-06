@@ -44,6 +44,7 @@ Read [references/visual-language.md](references/visual-language.md) when proposi
 
 - Use existing project rules and owner-approved decisions first. Do not infer a global visual style from examples or from one project's choice.
 - If the user has not supplied a visual direction, derive a recommendation from product context and the existing UI. Label it as an AI recommendation.
+- When using the visual pattern catalog, honor project-approved tokens first; select layout, style, and theme/palette as separate decisions. If no candidate has a clear contextual fit, do not force the nearest recipe or silently invent neutral tokens when the project has none. State the evidence and each unresolved role with its resolution action; keep partial palette recipes out of interactive component implementation until the roles and states those components need are mapped and checked.
 - For a new screen/flow or substantial redesign, present three or four visually distinguishable directions and wait for the user's selection before substantial implementation. Use the visual-language reference's pairwise difference check. Small, explicitly requested tweaks can proceed directly.
 - Explain how each direction fits the user, task, and content, and state its main trade-off. Do not pass proposed tokens or preferences off as existing project rules.
 - For components, describe or implement only the states relevant to the task. Consider rest, focus/hover, active/selected, disabled, loading, empty, success, and error where they apply.

@@ -270,12 +270,13 @@ ui-design/
 │   ├── responsive-accessibility.md # Responsive and accessibility baseline
 │   ├── seo-baseline.md             # UI-facing SEO for relevant pages
 │   ├── visual-language.md          # Visual decisions and review workflow
+│   ├── visual-pattern-catalog.md   # Context-to-direction styles, layouts, palettes
 │   └── taste-and-examples.md       # Source register and owner preferences
 └── agents/
     └── openai.yaml                 # Optional Codex UI metadata, Phase 6 if useful
 ```
 
-This project has real content in the five listed references. Do not add `scripts/`, `assets/`, a global design-system file, or component catalog unless an approved use case establishes a concrete need. Create `agents/openai.yaml` only when configuring Codex-specific UI metadata in Phase 6.
+This project has real content in the six listed references. Do not add `scripts/`, `assets/`, a global design-system file, or a component catalog unless an approved use case establishes a concrete need. Create `agents/openai.yaml` only when configuring Codex-specific UI metadata in Phase 6.
 
 Rules for references, from the specification in Section 1.7:
 

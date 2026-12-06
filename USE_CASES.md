@@ -1,6 +1,6 @@
 # UI Design and Frontend Skill — Use Case Inventory
 
-Status: Phase 0 use cases, Phase 1 intake rules, and the core Phase 2 visual workflow are approved. Phase 2 research additions and the new style/layout/color catalog are drafts awaiting owner review. Phase 3 is approved with the balanced description recorded in `README.md`. Phase 4 `ui-design/SKILL.md` v1 is statically reviewed against the checklist and is awaiting owner review.
+Status: Phase 0 use cases, Phase 1 intake rules, and the core Phase 2 visual workflow and research synthesis are approved. Phase 2 now has source-grounded palette examples plus a context-based style/layout/color catalog; updated source entries and candidate examples await owner review. Phase 3 is approved with the balanced description recorded in `README.md`. Phase 4 `ui-design/SKILL.md` v1 is statically reviewed against the checklist and is awaiting owner review.
 
 ## Context the skill must use
 
