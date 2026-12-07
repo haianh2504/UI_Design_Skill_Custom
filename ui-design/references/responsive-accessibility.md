@@ -8,6 +8,8 @@ Use this file when designing, implementing, or reviewing a responsive web interf
 
 ## Responsive review loop
 
+This correction loop applies only when implementation or corrections are requested and authorized. For audit-only work, record findings and wait for the user's choice; do not fix or edit.
+
 1. Inspect the relevant project guidance and current implementation. Reuse its viewport targets, design tokens, supported browser/device list, and existing checks where present.
 2. After a meaningful batch of UI changes, open the actual page in an available browser and capture the same stable page state at **375 px, 768 px, and 1440 px CSS viewport width**. These are the owner's practical review widths, not WCAG conformance thresholds. Use the available browser automation or browser-control tool; do not require a specific MCP or browser product when an equivalent is available.
 3. Inspect every capture at readable scale. Check the primary content and action, navigation, text wrapping, images, controls, dialogs, and the state changed by the task. A screenshot saved to disk is not evidence that it was visually inspected.
@@ -53,7 +55,7 @@ For each review, record:
 
 - Browser/tool and viewport widths checked.
 - Screenshot paths or other evidence locations for the reviewed states.
-- Findings by severity, the single highest-severity finding fixed in each round, and the number of rounds used.
+- Findings by severity; when authorized corrections are made, the highest-severity finding fixed in each round and the number of rounds used.
 - Keyboard and automated accessibility checks actually performed.
 - Remaining issues, exceptions, unsupported environments, and anything not verified.
 

@@ -6,7 +6,7 @@ description: >-
 
 # UI Design and Frontend
 
-Use this skill for project-grounded UI planning, visual design, frontend implementation, agent handoff, and frontend review. Work within the project's existing frontend stack and the user's current request. Responsive behavior is a baseline for all UI work. Consider SEO in every task and apply page-level SEO checks to public, indexable pages.
+Use this skill for project-grounded UI planning, visual design, frontend implementation, agent handoff, and frontend review. Work within the project's existing frontend stack and the user's current request. Responsive behavior is a baseline for all UI work. Determine from project evidence whether SEO applies; apply page-level SEO checks only to public, indexable pages.
 
 ## Scope
 
@@ -44,21 +44,21 @@ Read [references/visual-language.md](references/visual-language.md) when proposi
 
 - Use existing project rules and owner-approved decisions first. Do not infer a global visual style from examples or from one project's choice.
 - If the user has not supplied a visual direction, derive a recommendation from product context and the existing UI. Label it as an AI recommendation.
-- When using the visual pattern catalog, honor project-approved tokens first; select layout, style, and theme/palette as separate decisions. If no candidate has a clear contextual fit, do not force the nearest recipe or silently invent neutral tokens when the project has none. State the evidence and each unresolved role with its resolution action; keep partial palette recipes out of interactive component implementation until the roles and states those components need are mapped and checked.
+- When using the [visual pattern catalog](references/visual-pattern-catalog.md), honor project-approved tokens first; select layout, style, and theme/palette as separate decisions. Catalog sources on mutable branches are review-only: do not import or copy their palette/style data until pinned to and recorded at a commit. If no candidate has a clear contextual fit, do not force the nearest recipe or silently invent neutral tokens when the project has none. State the evidence and each unresolved role with its resolution action; keep partial palette recipes out of any interactive UI implementation—screen, flow, or component—until the roles and states that UI needs are mapped and checked in the actual interface. A sample or fallback value in a reference does not count as mapped or checked for the target UI.
 - For a new screen/flow or substantial redesign, present three or four visually distinguishable directions and wait for the user's selection before substantial implementation. Use the visual-language reference's pairwise difference check. Small, explicitly requested tweaks can proceed directly.
 - Include a visible artifact for every proposed direction: at minimum a low-fidelity wireframe; use a rendered or clickable prototype when interaction or visual treatment materially affects the choice. If visual artifacts cannot be produced, explain why and do not present text-only choices as decision-ready.
 - Explain how each direction fits the user, task, and content, and state its main trade-off. Do not pass proposed tokens or preferences off as existing project rules.
-- For components, describe or implement only the states relevant to the task. Consider rest, focus/hover, active/selected, disabled, loading, empty, success, and error where they apply.
+- For components, describe or implement only the states relevant to the task. Consider rest, focus/hover, active/selected, disabled, loading, empty, success, and error where they apply. Treat a form field's label, input, validation/error feedback, and any hint/help as one unit; do not specify or review the input alone.
 
 ## Responsive, accessibility, and SEO
 
 Read [references/responsive-accessibility.md](references/responsive-accessibility.md) for every responsive or accessibility design, implementation, or review task. Read [references/seo-baseline.md](references/seo-baseline.md) when a route may be public and indexable or the user requests an SEO review.
 
 - Responsive behavior is part of the baseline for all screens and components. Inspect project breakpoints and supported targets; label any proposed targets as recommendations.
-- SEO is considered in every task. Determine a route's visibility and indexing intent from project evidence. Apply page-level SEO checks only to public, indexable content. If a surface is private or intentionally non-indexable, state that SEO indexing work does not apply there. Do not change robots, canonical, sitemap, routing, or rendering behavior as part of visual-only work without explicit authorization.
+- Determine SEO applicability in every task from project evidence about the target route's visibility and indexing intent. Apply page-level SEO checks only to public, indexable content. If a surface is private or intentionally non-indexable, state that SEO indexing work does not apply there. Do not change robots, canonical, sitemap, routing, or rendering behavior as part of visual-only work without explicit authorization.
 - For browser-based responsive review, follow the reference's 375, 768, and 1440 CSS-pixel widths, plus the separate 320-pixel reflow check when assessing WCAG reflow. Use an available authorized browser/visual tool; do not require a particular vendor.
 - When visual review is possible, inspect the rendered result rather than treating source code or saved screenshots as visual proof. Check relevant states and report which viewports and states were actually inspected.
-- In the correction loop, fix only the highest-severity finding per round. Stop after five correction rounds and report remaining issues and verification limits.
+- When implementation is requested and authorized, fix only the highest-severity finding per correction round. Stop after five correction rounds and report remaining issues and verification limits. Audit-only work remains report-only; do not edit.
 - Treat WCAG 2.2 AA in the reference as a proposed review target, not a legal/conformance claim. A screenshot or automated scan alone does not prove accessibility conformance. Perform and report the keyboard, semantic, focus, contrast, target, zoom/reflow, and motion checks that are feasible and relevant.
 
 ### Browser-based UI inspection
@@ -70,7 +70,7 @@ When the task includes an implementation, prototype, or visual audit, use an ava
 3. Capture and inspect the rendered page at each target size. Check text wrapping/clipping, content and control overlap, page-level horizontal overflow, image sizing, primary-action reachability, and the task-specific states. A browser measurement such as `document.documentElement.scrollWidth > document.documentElement.clientWidth` can flag horizontal overflow; use the screenshot and the intended design to decide whether any reported overlap or overflow is actually a defect.
 4. Exercise the relevant interaction with keyboard and pointer where feasible: focus order, control activation, validation, submission, and the resulting feedback or completion state. Do not infer working behavior from appearance alone.
 5. If the browser cannot open the authorized app URL or access is denied, stop browser attempts at that boundary. Do not change protocols, use another browser surface, or use raw browser-control commands to bypass a restriction. Report the exact limitation, separate static/source checks from visual or interaction checks, and identify what evidence is still needed.
-6. Apply the five-round correction loop above: fix the highest-severity UI defect, re-open the affected state and sizes, and record what changed. Do not claim browser QA passed when the page was not rendered and inspected.
+6. Only when implementation is requested and authorized, apply the five-round correction loop above: fix the highest-severity UI defect, re-open the affected state and sizes, and record what changed. For audit-only work, report findings and wait for the user's choice; do not edit. Do not claim browser QA passed when the page was not rendered and inspected.
 
 ## Workflow
 
@@ -143,7 +143,7 @@ When the task includes an implementation, prototype, or visual audit, use an ava
 ### Output contract
 
 - Order findings by severity. For each, include evidence, user or technical impact, and a concrete resolution.
-- Give an overall pass/fail against the applicable checks and state evidence limits and what was not verified.
+- Give an overall pass/fail for the checks actually performed against the applicable checks, and state evidence limits and what was not verified.
 - For audit-only work, provide three actionable resolution paths and do not edit. Do not redesign unless asked.
 
 After an implementation task, prepare or update an agent handoff when requested or when another agent will continue: state the goal, source-of-truth files, approved visual direction, implementation scope, constraints, unresolved questions, acceptance criteria, and work already completed. Never ask the next agent to infer these from chat alone when durable project context is available.

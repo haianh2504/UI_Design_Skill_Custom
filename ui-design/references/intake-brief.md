@@ -37,7 +37,7 @@ Responsive behavior and SEO are default goals for UI work; do not ask whether th
 - Open `references/seo-baseline.md` when the page is public/indexable or the requested review includes SEO. Confirm the route's visibility and indexing intent from project context before applying page-level SEO rules.
 
 - Design and implement every screen and component to work across relevant viewport sizes. Inspect the existing responsive rules and supported devices first. If project-specific breakpoints or browser targets are unavailable, propose them as recommendations and identify them as such.
-- Consider SEO in every task. For public, indexable pages, include applicable search requirements in the design and implementation, such as semantic structure, page metadata, and indexing behavior supported by the project stack. For private/admin screens or isolated components where search indexing does not apply, note that SEO is not applicable to that surface and preserve any relevant parent-page considerations.
+- Determine SEO applicability in every task from project evidence. For public, indexable pages, include applicable search requirements in the design and implementation, such as semantic structure, page metadata, and indexing behavior supported by the project stack. For private/admin screens or isolated components where search indexing does not apply, note that SEO is not applicable to that surface and preserve any relevant parent-page considerations.
 - Ask only for SEO-specific requirements or constraints that cannot be inferred from the project context and could materially change the result. Do not block work merely because the owner has not supplied SEO preferences.
 
 ## Important inputs
