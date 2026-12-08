@@ -1,0 +1,7 @@
+interface:
+  display_name: "UI Design"
+  short_description: "Design UI from project context and patterns"
+  default_prompt: "Use $ui-design to analyze this project and create detailed frontend UI context files."
+
+policy:
+  allow_implicit_invocation: true

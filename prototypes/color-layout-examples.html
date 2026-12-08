@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sáu palette và layout · C++ lesson</title>
+  <style>
+    :root { color-scheme: light; --ink:#20252e; --muted:#5f6673; --line:#e3e6eb; --canvas:#fff; --surface:#fff; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:#fff; font-synthesis:none; text-rendering:optimizeLegibility; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-width:320px; background:#fff; }
+    a { color:inherit; }
+    .page-head { max-width:1200px; margin:0 auto; padding:42px 24px 28px; }
+    .eyebrow { margin:0 0 10px; color:#515868; font-size:11px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    h1 { max-width:780px; margin:0; font-family:ui-serif,Georgia,serif; font-size:clamp(32px,5vw,54px); line-height:1.04; letter-spacing:-.045em; font-weight:600; }
+    .intro { max-width:760px; margin:14px 0 0; color:var(--muted); font-size:15px; line-height:1.65; }
+    .decision-note { max-width:1200px; margin:0 auto 20px; padding:0 24px; color:#626b76; font-size:12px; line-height:1.6; }
+    .jump { display:flex; gap:8px; flex-wrap:wrap; max-width:1200px; margin:0 auto 34px; padding:0 24px; }
+    .jump a { display:inline-flex; padding:8px 12px; border:1px solid var(--line); border-radius:999px; color:#323944; background:#fff; text-decoration:none; font-size:12px; font-weight:700; }
+    .direction { max-width:1200px; margin:0 auto 50px; padding:0 24px; scroll-margin-top:20px; }
+    .direction-head { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:18px; margin-bottom:15px; }
+    .direction-head h2 { margin:0; font-family:ui-serif,Georgia,serif; font-size:27px; font-weight:600; letter-spacing:-.03em; }
+    .direction-head p { max-width:720px; margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.55; }
+    .tag { display:inline-flex; align-items:center; min-height:27px; padding:5px 9px; border:1px solid var(--line); border-radius:999px; color:#4f5662; background:#fff; font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    .screen { --brand:#176b57; --brand-hover:#105443; --brand-tint:#eaf4ef; --accent:#c74f42; --accent-tint:#fae9e5; --accent-ink:#6b2823; --ink:#23312e; --muted:#56635f; --line:#dfe6e1; --canvas:#fff; --surface:#fff; --code:#1d2c2a; --code-ink:#eff8f4; --code-muted:#a9c5ba; background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:18px; box-shadow:0 12px 36px rgb(25 34 44 / 6%); overflow:hidden; }
+    .screen-nav { height:54px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 22px; border-bottom:1px solid var(--line); background:#fff; }
+    .brand { display:flex; align-items:center; gap:9px; font-size:12px; font-weight:800; }
+    .brand-mark { width:28px; height:28px; display:grid; place-items:center; border-radius:8px; color:#fff; background:var(--brand); font-size:9px; font-weight:850; }
+    .nav-links { display:flex; gap:20px; color:var(--muted); font-size:11px; }
+    .nav-links span:first-child { color:var(--brand); font-weight:800; }
+    .mini-profile { width:27px; height:27px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; color:var(--brand); font-size:9px; font-weight:800; }
+    .crumb { margin:0; color:var(--muted); font-size:10px; }
+    .status-label { color:var(--brand); font-size:10px; font-weight:850; letter-spacing:.09em; text-transform:uppercase; }
+    .progress-line { height:5px; overflow:hidden; border-radius:99px; background:#eceff0; }
+    .progress-line span { display:block; width:54%; height:100%; border-radius:inherit; background:var(--accent); }
+    .lesson-title { margin:0; font-family:ui-serif,Georgia,serif; font-size:28px; line-height:1.15; letter-spacing:-.035em; font-weight:600; }
+    .lede { max-width:650px; margin:10px 0 0; color:var(--muted); font-size:13px; line-height:1.65; }
+    .lesson-text { margin:0; color:var(--muted); font-size:12px; line-height:1.65; }
+    .concept-title { margin:0 0 6px; font-size:13px; font-weight:800; }
+    .code { margin:0; padding:15px 17px; overflow:auto; border:1px solid rgb(255 255 255 / 10%); border-radius:11px; background:var(--code); color:var(--code-ink); font:11px/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre; }
+    .code .num { display:inline-block; width:20px; color:var(--code-muted); }
+    .code .token { color:#f3c27e; }
+    .quiz { padding:19px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    .quiz-top { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--brand); font-size:10px; font-weight:850; letter-spacing:.06em; text-transform:uppercase; }
+    .quiz-count { color:var(--muted); font-size:10px; letter-spacing:0; }
+    .quiz h3 { margin:13px 0 12px; font-size:16px; line-height:1.35; letter-spacing:-.02em; }
+    .snippet { margin-bottom:12px; padding:9px 11px; border-left:3px solid var(--accent); border-radius:0 7px 7px 0; color:var(--ink); background:#f7f8f8; font:10px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .answers { display:grid; gap:7px; }
+    .answer { min-height:38px; display:flex; align-items:center; gap:8px; padding:7px 9px; border:1px solid var(--line); border-radius:9px; color:var(--ink); background:#fff; font-size:11px; text-align:left; }
+    .answer-key { width:21px; height:21px; display:grid; flex:none; place-items:center; border:1px solid var(--line); border-radius:6px; color:var(--muted); background:#fff; font-size:9px; font-weight:800; }
+    .answer[aria-pressed="true"] { border:2px solid var(--brand); padding:6px 8px; background:var(--brand-tint); color:var(--ink); font-weight:750; }
+    .answer[aria-pressed="true"] .answer-key { border-color:var(--brand); color:white; background:var(--brand); }
+    .check { margin-left:auto; color:var(--brand); font-size:14px; font-weight:900; }
+    .submit { min-height:42px; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; padding:0 16px; border:0; border-radius:9px; color:white; background:var(--brand); font-size:11px; font-weight:850; }
+    .submit .arrow { font-size:15px; }
+    .assist { margin:11px 0 0; color:var(--muted); font-size:9px; line-height:1.5; }
+    .token-note { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; padding:12px 14px; border:1px solid var(--line); border-radius:11px; background:#fff; }
+    .token-note div { color:var(--muted); font-size:9px; line-height:1.5; }
+    .token-note strong { display:block; margin-bottom:2px; color:var(--ink); font-size:9px; }
+    .token-dot { display:inline-block; width:9px; height:9px; margin-right:4px; border:1px solid rgb(0 0 0 / 10%); border-radius:50%; vertical-align:-1px; }
+    :focus-visible { outline:3px solid var(--brand); outline-offset:3px; }
+    .screen button { font:inherit; }
+    .editorial { --brand:#176b57; --brand-hover:#105443; --brand-tint:#eaf4ef; --accent:#c74f42; --accent-tint:#fae9e5; --accent-ink:#6b2823; --ink:#23312e; --muted:#56635f; --line:#dfe6e1; --code:#1d2c2a; --code-ink:#eff8f4; --code-muted:#a9c5ba; }
+    .editorial-body { max-width:820px; margin:0 auto; padding:27px 34px 31px; }
+    .editorial-progress { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; margin-bottom:27px; }
+    .editorial-main { max-width:720px; margin:0 auto; }
+    .editorial-main .lesson-title { margin-top:11px; font-size:35px; }
+    .editorial-callout { display:flex; align-items:center; gap:12px; margin:23px 0; padding:13px 15px; border:1px solid var(--line); border-radius:11px; background:#fff; }
+    .editorial-callout i { width:4px; align-self:stretch; border-radius:8px; background:var(--accent); }
+    .editorial-callout strong { display:block; margin-bottom:3px; font-size:11px; }
+    .editorial-callout span { color:var(--muted); font-size:10px; }
+    .editorial-code-label { margin:22px 0 8px; font-size:10px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
+    .editorial-quiz { margin-top:25px; }
+    .editorial-quiz .answers { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .editorial-quiz .answer { justify-content:flex-start; }
+
+    .workbench { --brand:#3157a3; --brand-hover:#274683; --brand-tint:#edf2fc; --accent:#b77b13; --accent-tint:#fcf2dc; --accent-ink:#654109; --ink:#202b3c; --muted:#596578; --line:#dde3ec; --code:#18243a; --code-ink:#f2f6ff; --code-muted:#aab7cd; }
+    .workbench-grid { display:grid; grid-template-columns:150px minmax(260px,1fr) 280px; min-height:540px; }
+    .workbench-rail { padding:20px 14px; border-right:1px solid var(--line); background:#fff; }
+    .rail-label { margin:0 0 12px 8px; color:var(--muted); font-size:9px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+    .rail-item { display:flex; align-items:center; gap:8px; margin:3px 0; padding:9px 8px; border-radius:8px; color:var(--muted); font-size:10px; }
+    .rail-item.active { color:var(--brand); background:var(--brand-tint); font-weight:800; }
+    .rail-step { width:18px; height:18px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:#fff; font-size:8px; font-weight:800; }
+    .rail-item.active .rail-step { border-color:var(--brand); color:#fff; background:var(--brand); }
+    .rail-progress { margin:16px 8px; padding-top:14px; border-top:1px solid var(--line); }
+    .rail-progress p { margin:0 0 8px; color:var(--muted); font-size:9px; }
+    .rail-progress .progress-line { height:4px; }
+    .workbench-lesson { min-width:0; padding:25px 25px 28px; }
+    .workbench-lesson .crumb { margin-bottom:15px; }
+    .workbench-lesson .lesson-title { margin-top:8px; font-size:26px; }
+    .workbench-lesson .code { margin-top:15px; }
+    .definition-row { display:grid; grid-template-columns:28px 1fr; gap:9px; margin-top:19px; padding-top:16px; border-top:1px solid var(--line); }
+    .definition-icon { width:26px; height:26px; display:grid; place-items:center; border-radius:8px; color:var(--accent-ink); background:var(--accent-tint); font-size:11px; font-weight:900; }
+    .definition-row strong { display:block; margin-bottom:4px; font-size:11px; }
+    .definition-row p { margin:0; color:var(--muted); font-size:10px; line-height:1.55; }
+    .workbench-quiz { padding:22px 17px; border-left:1px solid var(--line); background:#fff; }
+    .workbench-quiz .quiz { padding:15px; }
+    .workbench-quiz .submit { width:100%; }
+
+    .bento { --brand:#603a75; --brand-hover:#4d2b62; --brand-tint:#f2edf6; --accent:#d17a2c; --progress:#b26221; --accent-tint:#fff1df; --accent-ink:#713809; --ink:#302537; --muted:#685d6d; --line:#e6e0e8; --code:#292332; --code-ink:#f8f3fa; --code-muted:#c3b4ca; }
+    .bento-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr); grid-template-rows:auto auto auto; gap:13px; padding:19px; }
+    .bento-welcome { grid-column:1; padding:13px 15px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .bento-welcome .crumb { margin-bottom:8px; }
+    .bento-welcome .lesson-title { font-size:24px; }
+    .bento-journey { grid-column:2; padding:15px; border:1px solid #f0d9c2; border-radius:12px; background:#fff; }
+    .bento-journey-top { display:flex; justify-content:space-between; gap:8px; color:var(--accent-ink); font-size:9px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
+    .bento-journey strong { display:block; margin:8px 0 10px; color:var(--ink); font-family:ui-serif,Georgia,serif; font-size:18px; }
+    .bento-journey .progress-line { background:#f2e9e1; }
+    .bento-journey .progress-line span { background:var(--progress); }
+    .bento-concept { grid-column:1; padding:17px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .bento-concept h3 { margin:0 0 7px; font-size:13px; }
+    .bento-concept p { margin:0; color:var(--muted); font-size:11px; line-height:1.6; }
+    .bento-code { grid-column:2; padding:15px; border-radius:12px; background:var(--code); color:var(--code-ink); }
+    .bento-code .code-label { margin:0 0 10px; color:var(--code-muted); font-size:9px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+    .bento-code .code { padding:0; border:0; border-radius:0; background:transparent; font-size:10px; }
+    .bento-quiz { grid-column:1 / -1; display:grid; grid-template-columns:minmax(185px,.75fr) minmax(0,1.25fr) auto; align-items:center; gap:16px; padding:15px 17px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .bento-quiz h3 { margin:4px 0 0; font-size:14px; line-height:1.35; }
+    .bento-quiz .quiz-top { display:block; }
+    .bento-quiz .quiz-count { display:block; margin-top:5px; }
+    .bento-quiz .answers { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .bento-quiz .answer { min-height:35px; gap:5px; padding:5px; font-size:10px; }
+    .bento-quiz .answer-key { width:19px; height:19px; }
+    .bento-quiz .submit { min-width:145px; margin:0; }
+
+    .monochrome { --brand:#252b33; --brand-hover:#151a20; --brand-tint:#f0f2f4; --accent:#737d88; --accent-tint:#f1f3f5; --accent-ink:#3f4852; --ink:#20252b; --muted:#58616b; --line:#dfe3e7; --code:#12171c; --code-ink:#f5f7f8; --code-muted:#a8b0b8; }
+    .mono-layout { display:grid; grid-template-columns:minmax(0,1fr) 210px; gap:0 25px; max-width:1040px; min-height:525px; margin:0 auto; padding:28px; }
+    .mono-sidebar { grid-column:2; grid-row:1; align-self:start; padding:17px 0 17px 17px; border-left:1px solid var(--line); background:#fff; }
+    .mono-sidebar h3 { margin:0 0 14px 8px; color:var(--muted); font-size:9px; letter-spacing:.1em; text-transform:uppercase; }
+    .mono-step { display:flex; align-items:center; gap:8px; margin:4px 0; padding:9px 8px; border-radius:8px; color:var(--muted); font-size:10px; }
+    .mono-step.active { color:var(--brand); background:#f0f2f4; font-weight:800; }
+    .mono-step i { width:19px; height:19px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; font-size:8px; font-style:normal; font-weight:800; }
+    .mono-step.active i { border-color:var(--brand); color:#fff; background:var(--brand); }
+    .mono-reading { grid-column:1; grid-row:1; min-width:0; padding:8px 18px 24px 0; }
+    .mono-reading .crumb { margin-bottom:14px; }
+    .mono-reading .lesson-title { margin-top:8px; font-size:27px; }
+    .mono-reading .code { margin-top:16px; }
+    .mono-quiz { max-width:720px; margin:18px auto 0; }
+
+    .vermilion { --brand:#a23532; --brand-hover:#842924; --brand-tint:#f9eceb; --accent:#a23532; --accent-tint:#f8e9e7; --accent-ink:#64201f; --ink:#302424; --muted:#665655; --line:#e8dedd; --code:#2c2323; --code-ink:#fbf4f3; --code-muted:#d0b9b6; }
+    .red-stage { padding:20px 24px 24px; }
+    .red-steps { display:grid; grid-template-columns:repeat(4,1fr); margin-bottom:21px; }
+    .red-step { position:relative; display:flex; align-items:center; gap:8px; color:var(--muted); font-size:9px; font-weight:700; }
+    .red-step:not(:last-child)::after { content:""; height:1px; flex:1; margin:0 9px; background:var(--line); }
+    .red-step i { width:23px; height:23px; display:grid; flex:none; place-items:center; border:1px solid var(--line); border-radius:50%; background:#fff; font-size:9px; font-style:normal; }
+    .red-step.active { color:var(--brand); }
+    .red-step.active i { border-color:var(--brand); color:#fff; background:var(--brand); font-weight:800; }
+    .red-columns { display:block; max-width:790px; margin:0 auto; }
+    .red-lesson { padding:8px 14px 22px; }
+    .red-lesson .crumb { margin-bottom:12px; }
+    .red-lesson .lesson-title { max-width:620px; margin:12px 0 20px; font-size:34px; }
+    .red-rule { max-width:680px; margin:20px 0 14px; padding:16px 17px; border:1px solid var(--line); border-left:4px solid var(--brand); border-radius:0 10px 10px 0; background:#fff; }
+    .red-rule strong { display:block; margin-bottom:4px; font-size:12px; }
+    .red-rule p { margin:0; color:var(--muted); font-size:11px; line-height:1.55; }
+    .red-lesson .code { margin-top:18px; }
+    .red-quiz { margin:0 14px; }
+    .red-quiz .quiz { padding:19px; }
+    .red-quiz .answers { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .red-quiz .submit { min-width:190px; }
+
+    .marigold { --brand:#29271f; --brand-hover:#17160f; --brand-tint:#f1f2ef; --accent:#f1c84b; --progress:#956b00; --accent-tint:#fff5d0; --accent-ink:#342b13; --ink:#28271f; --muted:#605e55; --line:#e5e3da; --code:#22231f; --code-ink:#f8f7f1; --code-muted:#c1c0b4; }
+    .yellow-stage { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:18px; margin:18px; padding:18px 20px; border:1px solid #eadba4; border-radius:13px; background:var(--accent-tint); }
+    .yellow-stage .status-label { color:var(--accent-ink); }
+    .yellow-stage h3 { margin:5px 0 4px; font-family:ui-serif,Georgia,serif; font-size:20px; }
+    .yellow-stage p { margin:0; color:#5d5132; font-size:10px; }
+    .yellow-stamp { width:70px; height:70px; display:grid; place-items:center; border:1px solid #dab847; border-radius:50% 50% 47% 12%; color:#342b13; background:var(--accent); font-size:16px; font-weight:900; transform:rotate(5deg); }
+    .yellow-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; padding:0 18px 18px; }
+    .yellow-challenge { padding:22px; border:2px solid var(--brand); border-radius:14px; background:#fff; }
+    .yellow-challenge .quiz { padding:0; border:0; }
+    .yellow-challenge .quiz h3 { max-width:700px; margin:15px 0; font-family:ui-serif,Georgia,serif; font-size:27px; }
+    .yellow-challenge .snippet { max-width:700px; }
+    .yellow-challenge .answers { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .yellow-challenge .answer { min-height:50px; font-size:14px; }
+    .yellow-challenge .submit { min-width:210px; }
+    .yellow-reference { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:14px; }
+    .yellow-lesson,.yellow-code-reference { padding:17px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .yellow-lesson .lesson-title { margin:8px 0; font-size:21px; }
+    .yellow-lesson .lede { margin:0; }
+    .yellow-code-reference .code { margin-top:8px; }
+    .yellow-quiz .quiz { padding:17px; }
+    .yellow-quiz .quiz-top { color:var(--ink); }
+    .yellow-quiz .quiz-count { color:var(--muted); }
+    .yellow-quiz .submit { width:100%; color:#fff; background:var(--brand); }
+    .yellow-quiz .answer[aria-pressed="true"] { border-color:var(--brand); background:var(--brand-tint); }
+    .yellow-quiz .answer[aria-pressed="true"] .answer-key { border-color:var(--brand); background:var(--brand); }
+
+    .review-note { max-width:1152px; margin:0 auto 45px; padding:15px 17px; border:1px solid var(--line); border-radius:12px; color:var(--muted); background:#fff; font-size:11px; line-height:1.65; }
+    .review-note strong { color:var(--ink); }
+    .review-note a { color:#3357a3; text-underline-offset:2px; }
+    @media (max-width:900px) {
+      .workbench-grid { grid-template-columns:140px minmax(230px,1fr) 260px; }
+      .workbench-rail { padding-right:9px; padding-left:9px; }
+      .workbench-lesson { padding-right:16px; padding-left:16px; }
+      .workbench-quiz { padding-right:12px; padding-left:12px; }
+      .workbench-quiz .quiz { padding:12px; }
+      .bento-quiz { grid-template-columns:1fr 1.5fr; }
+      .bento-quiz .submit { grid-column:2; width:100%; }
+      .red-columns { grid-template-columns:minmax(0,1fr) 290px; }
+    }
+    @media (max-width:600px) {
+      .page-head { padding:28px 17px 20px; }
+      .intro { font-size:13px; }
+      .decision-note,.jump { padding-right:17px; padding-left:17px; }
+      .direction { margin-bottom:36px; padding:0 12px; }
+      .direction-head { grid-template-columns:1fr; gap:8px; }
+      .direction-head h2 { font-size:23px; }
+      .screen { border-radius:13px; }
+      .screen-nav { height:48px; padding:0 13px; }
+      .nav-links { gap:9px; font-size:9px; }
+      .editorial-body { padding:20px 16px 22px; }
+      .editorial-progress { grid-template-columns:1fr auto; gap:8px; }
+      .editorial-progress .progress-line { grid-column:1 / -1; grid-row:2; }
+      .editorial-main .lesson-title { font-size:29px; }
+      .editorial-quiz .answers { grid-template-columns:1fr 1fr; }
+      .workbench-grid { grid-template-columns:1fr; }
+      .workbench-rail { display:flex; align-items:center; gap:4px; overflow:auto; padding:10px; border-right:0; border-bottom:1px solid var(--line); }
+      .rail-label,.rail-progress { display:none; }
+      .rail-item { flex:none; margin:0; font-size:9px; }
+      .workbench-lesson { padding:18px 15px; }
+      .workbench-lesson .lesson-title { font-size:23px; }
+      .workbench-quiz { grid-column:auto; padding:0 15px 16px; }
+      .bento-grid { grid-template-columns:1fr; gap:9px; padding:11px; }
+      .bento-welcome,.bento-journey,.bento-concept,.bento-code,.bento-quiz { grid-column:1; }
+      .bento-welcome .lesson-title { font-size:22px; }
+      .bento-quiz { grid-template-columns:1fr; gap:10px; }
+      .bento-quiz .answers { grid-template-columns:1fr 1fr; }
+      .bento-quiz .submit { grid-column:auto; }
+      .mono-layout { grid-template-columns:1fr; gap:12px; padding:12px; }
+      .mono-sidebar { grid-column:1; grid-row:2; display:flex; align-items:center; gap:3px; overflow:auto; padding:9px 0 0; border-top:1px solid var(--line); border-left:0; }
+      .mono-sidebar h3 { display:none; }
+      .mono-step { flex:none; margin:0; font-size:9px; }
+      .mono-reading { grid-column:1; grid-row:1; padding:7px 3px 10px; }
+      .mono-reading .lesson-title { font-size:23px; }
+      .red-stage { padding:15px; }
+      .red-steps { gap:2px; }
+      .red-step { display:grid; justify-items:center; gap:4px; font-size:8px; text-align:center; }
+      .red-step:not(:last-child)::after { content:none; }
+      .red-lesson { padding:8px 0 16px; }
+      .red-lesson .lesson-title { font-size:26px; }
+      .red-rule { padding:13px; }
+      .red-quiz { margin:0; }
+      .red-quiz .answers { grid-template-columns:1fr 1fr; }
+      .yellow-stage { margin:11px; padding:14px; }
+      .yellow-grid { grid-template-columns:1fr; gap:9px; padding:0 11px 11px; }
+      .yellow-challenge { padding:14px; }
+      .yellow-challenge .quiz h3 { font-size:22px; }
+      .yellow-challenge .answers { grid-template-columns:1fr 1fr; }
+      .yellow-reference { grid-template-columns:1fr; gap:9px; }
+      .yellow-stamp { width:58px; height:58px; font-size:13px; }
+      .yellow-stage h3 { font-size:17px; }
+      .review-note { margin-right:12px; margin-left:12px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <header class="page-head">
+    <p class="eyebrow">BỘ THỬ NGHIỆM ĐỀ XUẤT · CÙNG MỘT NỘI DUNG</p>
+    <h1>Sáu palette, sáu cấu trúc bài học</h1>
+    <p class="intro">Giữ nguyên bài C++ và câu quiz để so sánh cách tổ chức nội dung: đọc tuyến tính, workspace ba vùng, thẻ tổng quan, tài liệu có mục lục, bài học theo bước và màn hình luyện tập làm trọng tâm. Palette thay đổi cùng từng hướng; canvas và bề mặt đọc vẫn trắng thuần.</p>
+  </header>
+  <p class="decision-note">Đây là sáu đề xuất để kiểm tra khả năng của skill, chưa phải bộ nhận diện hay lựa chọn người học đã xác nhận. Harmony là giả thuyết về quan hệ màu; cần đánh giá bản render riêng với kiểm tra tương phản.</p>
+  <nav class="jump" aria-label="Chọn ví dụ"><a href="#editorial">01 · Editorial</a><a href="#workbench">02 · Workbench</a><a href="#bento">03 · Bento</a><a href="#monochrome">04 · Đơn sắc</a><a href="#vermilion">05 · Đỏ gạch</a><a href="#marigold">06 · Vàng nghệ</a></nav>
+
+  <section class="direction" id="editorial">
+    <div class="direction-head"><div><h2>01 · Editorial reading</h2><p>Một cột đọc tập trung, quiz nằm sau bài học. Forest giữ vai trò hành động; coral đánh dấu tiến trình và vài điểm ngắt nội dung.</p></div><span class="tag">Forest + coral · đối trọng lạnh/ấm</span></div>
+    <div class="screen editorial">
+      <nav class="screen-nav" aria-label="Điều hướng bài học"><span class="brand"><span class="brand-mark">C++</span>Góc học C++</span><span class="nav-links"><span>Bài học</span><span>Lộ trình</span><span>Luyện tập</span></span><span class="mini-profile">HA</span></nav>
+      <div class="editorial-body">
+        <div class="editorial-progress"><span class="status-label">CHẶNG 02 · PHÉP GÁN</span><div class="progress-line" role="progressbar" aria-label="Tiến độ chặng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54"><span></span></div><span class="crumb">54%</span></div>
+        <main class="editorial-main">
+          <p class="crumb">Lộ trình C++ nền tảng / Biến và phép gán</p>
+          <h3 class="lesson-title">Giá trị thay đổi như thế nào?</h3>
+          <p class="lede">Theo dõi một biến qua từng dòng lệnh, rồi thử sức với câu hỏi ngắn ở cuối bài.</p>
+          <div class="editorial-callout"><i aria-hidden="true"></i><div><strong>Một phép gán cập nhật giá trị</strong><span>Biểu thức bên phải được tính trước; kết quả được lưu vào biến bên trái.</span></div></div>
+          <p class="lesson-text">Biến <code>score</code> bắt đầu bằng <code>3</code>. Sau phép gán tiếp theo, giá trị mới của biến là <code>5</code>.</p>
+          <p class="editorial-code-label">Ví dụ C++ · main.cpp</p>
+          <pre class="code"><span class="num">1</span>int score = 3;
+<span class="num">2</span>score = score + 2;
+<span class="num">3</span>std::cout &lt;&lt; score;  <span class="token">// 5</span></pre>
+          <section class="quiz editorial-quiz" aria-label="Câu hỏi luyện tập">
+            <div class="quiz-top"><span>Kiểm tra nhanh</span><span class="quiz-count">Câu 01 / 03</span></div>
+            <h3>Chương trình in ra giá trị nào?</h3>
+            <div class="snippet"><code>score = score + 2;</code></div>
+            <div class="answers" role="group" aria-label="Chọn đáp án">
+              <button class="answer" aria-pressed="false"><span class="answer-key">A</span>3</button><button class="answer" aria-pressed="true"><span class="answer-key">B</span>5<span class="check" aria-label="Đã chọn">✓</span></button><button class="answer" aria-pressed="false"><span class="answer-key">C</span>32</button><button class="answer" aria-pressed="false"><span class="answer-key">D</span>Không biên dịch</button>
+            </div>
+            <button class="submit" type="button">Nộp câu trả lời <span class="arrow" aria-hidden="true">→</span></button>
+          </section>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <section class="direction" id="workbench">
+    <div class="direction-head"><div><h2>02 · Workbench nhiều vùng</h2><p>Rail giữ chặng học, trung tâm dành cho giải thích và code, quiz luôn nằm trong tầm mắt. Cobalt dẫn điều hướng/hành động; saffron đánh dấu tiến trình.</p></div><span class="tag">Cobalt + saffron · lạnh/ấm</span></div>
+    <div class="screen workbench">
+      <nav class="screen-nav" aria-label="Điều hướng bài học"><span class="brand"><span class="brand-mark">C++</span>Góc học C++</span><span class="nav-links"><span>Biến và phép gán</span><span>Chặng 02</span></span><span class="mini-profile">HA</span></nav>
+      <div class="workbench-grid">
+        <aside class="workbench-rail" aria-label="Các bài trong chặng">
+          <p class="rail-label">Chặng 02</p>
+          <div class="rail-item"><span class="rail-step">✓</span>Biến là gì?</div>
+          <div class="rail-item active"><span class="rail-step">2</span>Phép gán</div>
+          <div class="rail-item"><span class="rail-step">3</span>Giá trị mới</div>
+          <div class="rail-item"><span class="rail-step">4</span>Luyện tập</div>
+          <div class="rail-progress"><p>Tiến độ chặng · 54%</p><div class="progress-line" role="progressbar" aria-label="Tiến độ chặng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54"><span></span></div></div>
+        </aside>
+        <main class="workbench-lesson">
+          <p class="crumb">LỘ TRÌNH / CHẶNG 02 / BÀI 02</p>
+          <p class="status-label">KHÁI NIỆM · PHÉP GÁN</p>
+          <h3 class="lesson-title">Giá trị thay đổi như thế nào?</h3>
+          <p class="lede">Một phép gán mới thay giá trị hiện tại của biến bằng kết quả vừa tính.</p>
+          <div class="definition-row"><span class="definition-icon" aria-hidden="true">i</span><div><strong>Đọc từ phải sang trái</strong><p>Tính vế phải trước, rồi lưu kết quả vào biến ở vế trái.</p></div></div>
+          <pre class="code"><span class="num">1</span>int score = 3;
+<span class="num">2</span>score = score + 2;
+<span class="num">3</span>std::cout &lt;&lt; score;  <span class="token">// 5</span></pre>
+        </main>
+        <aside class="workbench-quiz" aria-label="Câu hỏi hiện tại">
+          <section class="quiz">
+            <div class="quiz-top"><span>Quiz · phép gán</span><span class="quiz-count">01 / 03</span></div>
+            <h3>Chương trình in ra giá trị nào?</h3>
+            <div class="snippet"><code>score = score + 2;</code></div>
+            <div class="answers" role="group" aria-label="Chọn đáp án">
+              <button class="answer" aria-pressed="false"><span class="answer-key">A</span>3</button><button class="answer" aria-pressed="true"><span class="answer-key">B</span>5<span class="check" aria-label="Đã chọn">✓</span></button><button class="answer" aria-pressed="false"><span class="answer-key">C</span>32</button><button class="answer" aria-pressed="false"><span class="answer-key">D</span>Không biên dịch</button>
+            </div>
+            <button class="submit" type="button">Nộp câu trả lời</button>
+            <p class="assist">Lựa chọn được đánh dấu bằng viền và dấu ✓.</p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="direction" id="bento">
+    <div class="direction-head"><div><h2>03 · Bento lesson deck</h2><p>Thẻ nội dung ngắn giúp quét nhanh mục tiêu, khái niệm, ví dụ và câu hỏi. Aubergine neo hành động; mango làm điểm nhịp ở progress, không thay cho trạng thái đúng/sai.</p></div><span class="tag">Aubergine + mango · ấm/lạnh tương phản</span></div>
+    <div class="screen bento">
+      <nav class="screen-nav" aria-label="Điều hướng bài học"><span class="brand"><span class="brand-mark">C++</span>Góc học C++</span><span class="nav-links"><span>Bài học</span><span>Chặng 02</span><span>Trợ giúp</span></span><span class="mini-profile">HA</span></nav>
+      <div class="bento-grid">
+        <section class="bento-welcome"><p class="crumb">CHẶNG 02 · BIẾN VÀ PHÉP GÁN</p><h3 class="lesson-title">Giá trị thay đổi như thế nào?</h3><p class="lede">Theo dõi từng dòng lệnh, sau đó tự kiểm tra bằng một câu hỏi.</p></section>
+        <section class="bento-journey"><div class="bento-journey-top"><span>Tiến trình</span><span>2 / 4</span></div><strong>Phép gán</strong><div class="progress-line" role="progressbar" aria-label="Tiến độ chặng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54"><span></span></div></section>
+        <section class="bento-concept"><h3>Một phép gán cập nhật giá trị</h3><p>Vế phải được tính trước. Kết quả sau đó được lưu vào biến ở vế trái. Vì vậy <code>score</code> đổi từ <code>3</code> thành <code>5</code>.</p></section>
+        <section class="bento-code"><p class="code-label">Ví dụ C++</p><pre class="code"><span class="num">1</span>int score = 3;
+<span class="num">2</span>score = score + 2;
+<span class="num">3</span>std::cout &lt;&lt; score;</pre></section>
+        <section class="bento-quiz" aria-label="Câu hỏi luyện tập">
+          <div><div class="quiz-top"><span>Kiểm tra nhanh</span><span class="quiz-count">Câu 01 / 03</span></div><h3>Chương trình in ra giá trị nào?</h3></div>
+          <div class="answers" role="group" aria-label="Chọn đáp án">
+            <button class="answer" aria-pressed="false"><span class="answer-key">A</span>3</button><button class="answer" aria-pressed="true"><span class="answer-key">B</span>5<span class="check" aria-label="Đã chọn">✓</span></button><button class="answer" aria-pressed="false"><span class="answer-key">C</span>32</button><button class="answer" aria-pressed="false"><span class="answer-key">D</span>Không biên dịch</button>
+          </div>
+          <button class="submit" type="button">Nộp câu trả lời <span class="arrow" aria-hidden="true">→</span></button>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="direction" id="monochrome">
+    <div class="direction-head"><div><h2>04 · Graphite document reader</h2><p>Trang đọc kiểu tài liệu: cột nội dung rộng, mục lục nằm bên phải và quiz nối tiếp bài đọc. Đen–trắng–xám tạo phân cấp bằng chữ và khoảng trắng, không dựa vào màu brand phụ.</p></div><span class="tag">Black + white + gray · đơn sắc</span></div>
+    <div class="screen monochrome">
+      <nav class="screen-nav" aria-label="Điều hướng bài học"><span class="brand"><span class="brand-mark">C++</span>Góc học C++</span><span class="nav-links"><span>Bài học</span><span>Chặng 02</span><span>Luyện tập</span></span><span class="mini-profile">HA</span></nav>
+      <div class="mono-layout">
+        <aside class="mono-sidebar" aria-label="Nội dung chặng học"><h3>Nội dung chặng</h3><div class="mono-step"><i>✓</i>Biến là gì?</div><div class="mono-step active"><i>2</i>Phép gán</div><div class="mono-step"><i>3</i>Giá trị mới</div><div class="mono-step"><i>4</i>Luyện tập</div></aside>
+        <main class="mono-reading">
+          <p class="crumb">LỘ TRÌNH C++ / CHẶNG 02 / BÀI 02</p>
+          <p class="status-label">BÀI HỌC · 54% HOÀN THÀNH</p>
+          <h3 class="lesson-title">Giá trị thay đổi như thế nào?</h3>
+          <p class="lede">Một phép gán mới thay giá trị hiện tại của biến bằng kết quả vừa tính.</p>
+          <p class="lesson-text"><strong>Đọc từ phải sang trái.</strong> Tính vế phải trước, rồi lưu kết quả vào biến ở vế trái.</p>
+          <pre class="code"><span class="num">1</span>int score = 3;
+<span class="num">2</span>score = score + 2;
+<span class="num">3</span>std::cout &lt;&lt; score;  <span class="token">// 5</span></pre>
+          <section class="quiz mono-quiz" aria-label="Câu hỏi luyện tập">
+            <div class="quiz-top"><span>Kiểm tra nhanh</span><span class="quiz-count">Câu 01 / 03</span></div>
+            <h3>Chương trình in ra giá trị nào?</h3>
+            <div class="snippet"><code>score = score + 2;</code></div>
+            <div class="answers" role="group" aria-label="Chọn đáp án"><button class="answer" aria-pressed="false"><span class="answer-key">A</span>3</button><button class="answer" aria-pressed="true"><span class="answer-key">B</span>5<span class="check" aria-label="Đã chọn">✓</span></button><button class="answer" aria-pressed="false"><span class="answer-key">C</span>32</button><button class="answer" aria-pressed="false"><span class="answer-key">D</span>Không biên dịch</button></div>
+            <button class="submit" type="button">Nộp câu trả lời</button>
+          </section>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <section class="direction" id="vermilion">
+    <div class="direction-head"><div><h2>05 · Red oxide lesson player</h2><p>Một bước học được trình bày như slide tập trung: stepper ở trên, khái niệm và code ở giữa, câu hỏi kiểm tra ở cuối. Đỏ gạch đánh dấu bước hiện tại và hành động.</p></div><span class="tag">Red oxide + paper · sắc nóng</span></div>
+    <div class="screen vermilion">
+      <nav class="screen-nav" aria-label="Điều hướng bài học"><span class="brand"><span class="brand-mark">C++</span>Góc học C++</span><span class="nav-links"><span>Chặng 02</span><span>Phép gán</span><span>01 / 03</span></span><span class="mini-profile">HA</span></nav>
+      <div class="red-stage">
+        <div class="red-steps" aria-label="Các bước của bài học"><div class="red-step"><i>✓</i><span>Khái niệm</span></div><div class="red-step active"><i>2</i><span>Ví dụ</span></div><div class="red-step"><i>3</i><span>Thử sức</span></div><div class="red-step"><i>4</i><span>Tổng kết</span></div></div>
+        <div class="red-columns">
+          <main class="red-lesson">
+            <p class="crumb">BIẾN VÀ PHÉP GÁN · BÀI HỌC</p>
+            <p class="status-label">BƯỚC 02 · XEM VÍ DỤ</p>
+            <h3 class="lesson-title">Giá trị thay đổi như thế nào?</h3>
+            <div class="red-rule"><strong>Một phép gán cập nhật giá trị</strong><p>Biểu thức bên phải được tính trước. Kết quả được lưu vào biến bên trái.</p></div>
+            <pre class="code"><span class="num">1</span>int score = 3;
+<span class="num">2</span>score = score + 2;
+<span class="num">3</span>std::cout &lt;&lt; score;  <span class="token">// 5</span></pre>
+          </main>
+          <aside class="red-quiz" aria-label="Câu hỏi luyện tập">
+            <section class="quiz"><div class="quiz-top"><span>Kiểm tra bước này</span><span class="quiz-count">01 / 03</span></div><h3>Chương trình in ra giá trị nào?</h3><div class="snippet"><code>score = score + 2;</code></div>
+              <div class="answers" role="group" aria-label="Chọn đáp án"><button class="answer" aria-pressed="false"><span class="answer-key">A</span>3</button><button class="answer" aria-pressed="true"><span class="answer-key">B</span>5<span class="check" aria-label="Đã chọn">✓</span></button><button class="answer" aria-pressed="false"><span class="answer-key">C</span>32</button><button class="answer" aria-pressed="false"><span class="answer-key">D</span>Không biên dịch</button></div>
+              <button class="submit" type="button">Nộp câu trả lời</button><p class="assist">Đáp án được chọn có viền và dấu kiểm.</p>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="direction" id="marigold">
+    <div class="direction-head"><div><h2>06 · Marigold challenge-first</h2><p>Câu hỏi là điểm vào chính; phần giải thích và code trở thành tài liệu tham chiếu ngay bên dưới. Vàng nghệ đánh dấu chặng và câu hỏi, CTA graphite giữ tương phản rõ.</p></div><span class="tag">Marigold + graphite · ấm, sáng</span></div>
+    <div class="screen marigold">
+      <nav class="screen-nav" aria-label="Điều hướng bài học"><span class="brand"><span class="brand-mark">C++</span>Góc học C++</span><span class="nav-links"><span>Bài học</span><span>Thử thách</span><span>Chặng 02</span></span><span class="mini-profile">HA</span></nav>
+      <section class="yellow-stage" aria-label="Tiến độ chặng"><div><p class="status-label">CHẶNG 02 · TIẾN TRÌNH HỌC</p><h3>Phép gán và giá trị biến</h3><p>Hai trong bốn chủ đề đã hoàn thành.</p></div><div class="yellow-stamp" aria-hidden="true">2 / 4</div></section>
+      <div class="yellow-grid">
+        <section class="yellow-challenge" aria-label="Câu hỏi luyện tập"><div class="quiz"><div class="quiz-top"><span>Thử thách phép gán</span><span class="quiz-count">Câu 01 / 03</span></div><h3>Chương trình in ra giá trị nào?</h3><div class="snippet"><code>score = score + 2;</code></div>
+          <div class="answers" role="group" aria-label="Chọn đáp án"><button class="answer" aria-pressed="false"><span class="answer-key">A</span>3</button><button class="answer" aria-pressed="true"><span class="answer-key">B</span>5<span class="check" aria-label="Đã chọn">✓</span></button><button class="answer" aria-pressed="false"><span class="answer-key">C</span>32</button><button class="answer" aria-pressed="false"><span class="answer-key">D</span>Không biên dịch</button></div>
+          <button class="submit" type="button">Nộp câu trả lời</button><p class="assist">Màu vàng biểu thị tiến trình; viền và dấu ✓ biểu thị lựa chọn.</p>
+        </div></section>
+        <div class="yellow-reference">
+          <article class="yellow-lesson"><p class="crumb">KHÁI NIỆM</p><h3 class="lesson-title">Giá trị thay đổi như thế nào?</h3><p class="lede">Tính vế phải trước rồi lưu kết quả vào biến ở bên trái.</p></article>
+          <article class="yellow-code-reference"><p class="code-label">Ví dụ C++ · xem lại khi cần</p><pre class="code"><span class="num">1</span>int score = 3;
+<span class="num">2</span>score = score + 2;
+<span class="num">3</span>std::cout &lt;&lt; score;  <span class="token">// 5</span></pre></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="review-note"><strong>Cách đọc các ví dụ:</strong> sáu phương án khác nhau ở cấu trúc, thứ tự ưu tiên và mật độ nội dung, đồng thời dùng palette riêng; tất cả giữ canvas và bề mặt đọc trắng, cùng ví dụ <code>score = 3</code> và câu quiz để tiện so sánh. Nút chỉ là mockup tĩnh. Các palette và layout là đề xuất, chưa được chọn làm mặc định cho dự án. [Color palette composition](../ui-design/references/color-palette-composition.md) ghi quy tắc ánh xạ màu và giới hạn bằng chứng.</aside>
+</body>
+</html>

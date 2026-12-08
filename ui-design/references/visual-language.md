@@ -1,6 +1,8 @@
+Open this file when proposing a visual direction, designing a screen or component, or reviewing hierarchy; use its decision workflow, evidence labels, and review prompts.
+
 # Visual Language
 
-Status: The Phase 2 visual workflow was approved by the owner. Research-based knowledge extension added 2026-12-06; pending owner review. This is design guidance, not an owner-approved global visual style or token set.
+Status: Phase 2 workflow, research principles, and supplemental knowledge are approved within this file's evidence limits. Recommendations remain design guidance, not an owner-approved global visual style or token set.
 
 Open this file when proposing a visual direction, creating or redesigning a screen, designing a component, or reviewing visual hierarchy and consistency.
 
@@ -8,11 +10,13 @@ Use this as a decision guide, not a preset design system. First inspect the curr
 
 For concrete starting points to compare common layouts, visual styles, and color combinations, open [visual-pattern-catalog.md](visual-pattern-catalog.md). Its examples are candidates, not defaults.
 
+For palette decisions, open [color-palette-composition.md](color-palette-composition.md); it gives the detailed role-mapping and review workflow so color rules remain separate from the general visual hierarchy guidance here.
+
 ## Workflow
 
 1. **Read the project context.** Inspect relevant product documents, routes, real content, current UI, frontend source, and existing tokens or component rules. Follow [intake-brief.md](intake-brief.md); do not ask the owner to repeat information already present.
 2. **State the visual problem.** Summarize the screen's user, primary task, content hierarchy, and any design constraints. Separate established facts from gaps and recommendations.
-3. **Choose the right amount of exploration.** For a new screen or flow, or a substantial redesign, prepare the three or four visually distinguishable directions required by the intake brief. A small, clearly specified tweak can proceed without this gate.
+3. **Choose the right amount of exploration.** For a new screen or flow, a new shared component, or a substantial visual redesign of a screen or component, prepare the three or four visually distinguishable directions required by the intake brief. A small, clearly specified tweak can proceed without this gate.
 4. **Make each direction visible.** For new screens/flows and substantial redesigns, include a visual artifact for every proposed direction so the owner can compare before choosing: a low-fidelity wireframe is the minimum; use a clickable or rendered prototype when interaction or visual treatment affects the decision. Keep the viewport and content assumptions comparable across directions. If a visual artifact cannot be produced, explain the concrete limitation and do not present the text-only options as decision-ready. Explain how layout, density, type roles, color roles, imagery, and motion support the product and task. Record project-fixed dimensions separately from proposed choices. Values such as fonts, colors, and spacing are project-specific proposals unless found in the source.
 5. **Wait for the owner's choice before substantial implementation.** Preserve the selected direction in project context or handoff notes so implementation and later pages can follow it.
 6. **Review the rendered result.** Use the available browser or visual evidence when possible. Report what was inspected and what remains unchecked; do not score or claim a visual check that did not happen.
@@ -20,6 +24,24 @@ For concrete starting points to compare common layouts, visual styles, and color
 ## Knowledge base: why these choices work
 
 Use these principles to explain and compare a design choice. They describe useful relationships, not a visual recipe. The evidence label matters: a UX article, a design-system example, and this repository's synthesis do not have the same authority.
+
+### Source-to-claim map
+
+Use these direct links when explaining a source-backed principle. Each source supports only the limited claim listed here; broader recommendations remain repository synthesis and must be checked against the project's task and UI.
+
+| Principle used in this file | Source to consult | Evidence boundary |
+|---|---|---|
+| Visual hierarchy and attention | [NN/g: Visual Hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) | UX guidance about hierarchy; not a fixed type scale or universal layout recipe |
+| Proximity and grouping | [NN/g: Proximity](https://www.nngroup.com/articles/gestalt-proximity/) | UX guidance about perceived grouping; the spacing/enclosure choice remains context-dependent |
+| Layout density and grid choices | [Carbon: 2x grid](https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/guidelines) | Carbon-specific layout guidance; does not establish density preference for another product's users |
+| Task-specific question flow | [GOV.UK: Question pages](https://design-system.service.gov.uk/patterns/question-pages/) | A documented government-service pattern with context and exceptions, not a universal form rule |
+| Semantic color roles | [Carbon: Color](https://www.carbondesignsystem.com/building-blocks/foundations/color/overview) and [USWDS: Using color](https://designsystem.digital.gov/design-tokens/color/overview/) | Design-system examples/guidance; role names, tokens, and values are system-specific |
+| Color harmony families | [Adobe: Colour Palette Guide](https://www.adobe.com/uk/creativecloud/design/discover/color-palette.html) | Practitioner guidance describing analogous, complementary, triadic, and split-complementary relationships; it does not establish a universal best palette or a UI area ratio |
+| Hue, value, chroma and composition | [Harding University: Hue, Value, Chroma](https://sites.harding.edu/gclayton/Color/Topics/001_HueValueChroma.html) and [Palomar: Color](https://pressbooks.palomar.edu/art102/chapter/color/) | Art-education material about color dimensions and composition; it is not UI user research or a digital standard |
+| UI palette scales and functional roles | [Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette), [Carbon Color](https://www.carbondesignsystem.com/building-blocks/foundations/color/overview), and [Primer Primitives](https://github.com/primer/primitives) | Official system examples; borrow role separation and layering rationale only, not their palette values as project defaults |
+| Component states and behavior documentation | [Carbon: Component checklist](https://www.carbondesignsystem.com/getting-started/contributing/component-checklist) | Carbon documentation guidance; applicable states still depend on the actual component and task |
+
+For source dates, evidence types, and limitations, see the [curated source register](taste-and-examples.md#curated-source-register). If a cited source page cannot be directly reviewed, mark its claim unverified and do not use it to support a specific rule.
 
 ### Evidence labels
 
@@ -46,7 +68,11 @@ Choose how much to show at once by considering what users need to read, enter, c
 
 **UX guidance:** distinguish information by importance and function. Define text roles before choosing values; check the real language, content, and available width. Long passages and short labels have different reading needs. Do not impose a universal line length, line-height ratio, font-size count, or type scale without a source that applies to the target context.
 
-**Design-system examples:** Material and other systems use semantic roles to connect colors with purposes (such as a surface, an action, or text placed on a surface). This is a useful model for naming and checking relationships. Exact role names, palettes, pairings, and tokens belong to their system; use the project palette when one exists, and check contrast and non-color cues using the accessibility reference.
+**Design-system examples:** documented systems such as Carbon and USWDS use semantic roles to connect colors with purposes (such as a surface, an action, or text placed on a surface). This is a useful model for naming and checking relationships. Exact role names, palettes, pairings, and tokens belong to their system; use the project palette when one exists, and check contrast and non-color cues using the accessibility reference. Material Design 3 remains a candidate source in the register; do not rely on it for a specific claim until its page has been directly reviewed.
+
+**Practitioner guidance:** color-wheel harmonies such as analogous, complementary, triadic, and split-complementary describe hue relationships that can help generate a coherent starting palette. They do not guarantee that a palette will look right in a particular UI. A direct complement creates strong contrast; a split-complementary set can retain contrast with a less binary relationship. These are options to judge in context, not a requirement to use the opposite hue.
+
+**Repository synthesis:** make an aesthetic palette by solving mood, anchor hue, tonal steps, semantic roles, and full-screen composition together. Judge hue, value/lightness, chroma/saturation, and temperature in context; give a supporting or counterpoint hue a purposeful region when it adds grouping or rhythm. Avoid multiple saturated elements competing with the primary task. Do not treat 60/30/10 or any area ratio as a UI standard. Use the screen-specific workflow in [color-palette-composition.md](color-palette-composition.md), then separately check the rendered result for hierarchy and accessibility.
 
 ### Components express behavior, not just appearance
 
@@ -84,10 +110,12 @@ Review by checking whether headings, body text, labels, and data are distinguish
 ### Color and states
 
 - Give colors clear jobs in the interface, such as brand emphasis, action, surface, supporting text, or status. Use the project's approved palette when available; otherwise label a proposed palette and explain its fit.
+- When the owner has no visual direction, propose a context-grounded hue relationship rather than automatically adding a complementary accent. A counterpoint hue may occupy a purposeful surface or region when it improves hierarchy and fits the task; tune its lightness/chroma and area so it does not compete with the primary action. Do not use a decorative counterpoint as an interaction or status color. Keep selection, focus, and semantic status roles distinct, and define/check each real foreground/background pair.
+- Describe each proposed palette's harmony hypothesis (for example, analogous or split-complementary), dominant family, supporting hue, tonal range, role assignment, and intended visual distribution across the screen. Compare colors in a representative rendered screen, not only as swatches; confirm that the hierarchy still works in grayscale and that no unrelated high-chroma blocks compete for attention.
 - Keep meaning and interaction clear when color is removed or hard to distinguish. Follow [responsive-accessibility.md](responsive-accessibility.md) for contrast, focus, target size, and other accessibility checks; do not duplicate its thresholds here.
 - Use interactive and status colors consistently across related components. Do not assume every project needs one accent color or a particular light/dark mode.
 
-Review whether color reinforces the hierarchy and whether meaning remains understandable without color alone. Use the project's accessibility checks for contrast and non-color cues.
+Review separately whether (a) hue, tonal, and saturation relationships create a coherent visual direction, (b) color distribution reinforces the hierarchy, and (c) interactive/status meaning remains understandable without color alone. Contrast compliance is necessary for relevant pairs but does not prove aesthetic harmony. Use the project's accessibility checks for contrast and non-color cues.
 
 ### Images, icons, and motion
 

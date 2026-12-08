@@ -1,3 +1,5 @@
+Open this file when designing, implementing, or reviewing responsive behavior or accessibility; use its viewport loop, measurable checks, and evidence limits.
+
 # Responsive and Accessibility Baseline
 
 Status: Draft for owner review. This reference combines the owner's proposed visual QA loop with measurable responsive checks and a source-grounded accessibility baseline. It does not claim WCAG conformance from screenshots alone.

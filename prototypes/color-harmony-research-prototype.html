@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Color research prototype · C++ lesson</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f7f4ec;
+      --surface: #fff;
+      --lesson: #e6f0ed;
+      --quiz: #fff;
+      --ink: #1e2b29;
+      --muted: #55605d;
+      --line: #d9ddd6;
+      --teal: #0f766e;
+      --teal-hover: #0b5e57;
+      --teal-selected: #ccfbf1;
+      --teal-selected-ink: #134e4a;
+      --code: #162e2b;
+      --code-ink: #e8f5f1;
+      --code-muted: #a7c4bc;
+      --amber: #b45309;
+      --amber-ink: #92400e;
+      --amber-tint: #fdeed3;
+      --track: #d9ddd6;
+      --success: #166534;
+      --success-bg: #dcfce7;
+      --danger: #b42318;
+      --danger-bg: #fee4e2;
+      --focus: #0f766e;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --shadow: 0 18px 55px rgb(31 55 48 / 9%), 0 2px 8px rgb(31 55 48 / 4%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--canvas); }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    .topbar {
+      height: 72px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 max(28px, calc((100vw - 1192px) / 2)); border-bottom: 1px solid rgb(30 43 41 / 9%);
+      background: rgb(255 255 255 / 72%);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 760; letter-spacing: -.025em; }
+    .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; background: var(--teal); color: white; font-size: 12px; letter-spacing: -.04em; }
+    .topnav { display: flex; align-items: center; gap: 27px; color: var(--muted); font-size: 13px; }
+    .topnav a { text-decoration: none; }
+    .topnav a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+    .profile { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--teal); font-size: 12px; font-weight: 800; }
+    main { width: min(1192px, calc(100% - 56px)); margin: 0 auto; padding: 42px 0 72px; }
+    .crumb { margin: 0 0 19px; color: var(--muted); font-size: 13px; }
+    .crumb span { margin: 0 9px; color: #87918d; }
+    .page-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+    .eyebrow { margin: 0 0 8px; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 700px; font-family: ui-serif, Georgia, "Times New Roman", serif; font-size: clamp(31px, 4.2vw, 48px); line-height: 1.05; letter-spacing: -.04em; font-weight: 600; }
+    .page-subtitle { max-width: 630px; margin: 11px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(290px, .82fr); align-items: start; gap: 22px; }
+    .left-column { min-width: 0; }
+    .chapter {
+      position: relative; overflow: hidden; padding: 22px 26px 21px; border: 1px solid #f3ddba; border-radius: var(--radius-lg);
+      background: var(--amber-tint); color: var(--ink);
+    }
+    .chapter::after { content: ""; position: absolute; width: 152px; height: 152px; right: -38px; top: -81px; border: 1px solid rgb(146 64 14 / 15%); border-radius: 50%; box-shadow: 0 0 0 20px rgb(146 64 14 / 4%), 0 0 0 42px rgb(146 64 14 / 3%); pointer-events: none; }
+    .chapter-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 1; }
+    .chapter-label { display: flex; align-items: center; gap: 8px; color: var(--amber-ink); font-size: 11px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .chapter-label svg { width: 15px; height: 15px; }
+    .chapter-count { color: var(--amber-ink); font-size: 12px; font-weight: 700; }
+    .chapter h2 { position: relative; z-index: 1; margin: 11px 0 15px; font-family: ui-serif, Georgia, serif; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; }
+    .chapter-bottom { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
+    .chapter-progress { height: 6px; flex: 1; overflow: hidden; border-radius: 99px; background: #e6d8c1; }
+    .chapter-progress span { display: block; width: 54%; height: 100%; border-radius: inherit; background: var(--amber); }
+    .chapter-percent { color: var(--amber-ink); font-size: 11px; font-weight: 750; }
+    .lesson-card { margin-top: 17px; padding: 28px; border: 1px solid #d1e1dc; border-radius: var(--radius-xl); background: var(--lesson); }
+    .lesson-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 15px; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid #cadbd5; border-radius: 999px; color: #36514b; background: rgb(255 255 255 / 58%); font-size: 11px; font-weight: 700; }
+    .pill svg { width: 13px; height: 13px; color: var(--teal); }
+    .lesson-card h2 { margin: 0; max-width: 590px; font-family: ui-serif, Georgia, serif; font-size: 31px; line-height: 1.13; letter-spacing: -.035em; font-weight: 600; }
+    .lede { max-width: 615px; margin: 12px 0 23px; color: #425550; font-size: 14px; line-height: 1.65; }
+    .concept { padding-top: 20px; border-top: 1px solid #c8d9d3; }
+    .concept-title { margin: 0 0 7px; font-size: 15px; font-weight: 780; letter-spacing: -.01em; }
+    .concept p { margin: 0; color: #425550; font-size: 13px; line-height: 1.6; }
+    .code-card { position: relative; margin-top: 16px; padding: 19px 21px; border: 1px solid #285047; border-radius: 13px; background: var(--code); color: var(--code-ink); box-shadow: 0 7px 15px rgb(22 46 43 / 12%); }
+    .code-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; color: #c0d8d1; font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .code-dots { display: flex; gap: 5px; }
+    .code-dots i { width: 7px; height: 7px; border-radius: 50%; background: #66847b; }
+    pre { margin: 0; overflow-x: auto; font: 13px/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+    .ln { display: inline-block; width: 24px; color: #729188; user-select: none; }
+    .kw { color: #a7dfcb; }
+    .var { color: #f1c887; }
+    .comment { color: var(--code-muted); }
+    .right-column { min-width: 0; }
+    .quiz-card { padding: 25px; border: 1px solid #e1e5df; border-radius: var(--radius-xl); background: var(--quiz); box-shadow: var(--shadow); }
+    .quiz-kicker { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .quiz-type { display: flex; align-items: center; gap: 8px; color: var(--teal); font-size: 11px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .quiz-type svg { width: 15px; height: 15px; }
+    .quiz-index { color: var(--muted); font-size: 11px; font-weight: 700; }
+    .quiz-progress { height: 4px; margin: 15px 0 21px; overflow: hidden; border-radius: 99px; background: #e7ebe7; }
+    .quiz-progress span { display: block; width: 34%; height: 100%; border-radius: inherit; background: var(--teal); }
+    .quiz-card h2 { margin: 0 0 15px; font-size: 20px; line-height: 1.28; letter-spacing: -.025em; }
+    .question-code { margin-bottom: 16px; padding: 11px 13px; border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; background: #f0f5f3; color: #243b36; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .answers { display: grid; gap: 9px; }
+    .answer {
+      min-height: 48px; display: flex; align-items: center; gap: 11px; padding: 9px 12px; border: 1px solid #dfe4df; border-radius: 11px;
+      color: var(--ink); background: white; font-size: 13px; text-align: left;
+    }
+    .answer-key { width: 26px; height: 26px; display: grid; flex: none; place-items: center; border: 1px solid #dce2dc; border-radius: 8px; color: #57625d; background: #f8f9f7; font-size: 11px; font-weight: 800; }
+    .answer[aria-pressed="true"] { border: 2px solid var(--teal); padding: 8px 11px; background: var(--teal-selected); color: var(--teal-selected-ink); font-weight: 700; box-shadow: 0 0 0 3px rgb(15 118 110 / 8%); }
+    .answer[aria-pressed="true"] .answer-key { border-color: var(--teal); color: white; background: var(--teal); }
+    .answer-check { width: 18px; height: 18px; display: grid; place-items: center; margin-left: auto; border-radius: 50%; color: white; background: var(--teal); }
+    .answer-check svg { width: 12px; height: 12px; }
+    .submit { width: 100%; min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 17px; border: 0; border-radius: 11px; color: white; background: var(--teal); font-size: 13px; font-weight: 800; box-shadow: 0 5px 12px rgb(15 118 110 / 18%); cursor: pointer; }
+    .submit:hover { background: var(--teal-hover); }
+    .submit svg { width: 16px; height: 16px; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .reassurance { display: flex; align-items: flex-start; gap: 9px; margin: 16px 1px 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .reassurance svg { width: 15px; height: 15px; flex: none; color: var(--teal); }
+    .bottom-note { margin-top: 25px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgb(255 255 255 / 55%); color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .bottom-note strong { color: var(--ink); }
+    .prototype-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 24px; margin-top: 15px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 15px; background: #fffdf8; }
+    .prototype-meta h3 { grid-column: 1 / -1; margin: 0; font-family: ui-serif, Georgia, serif; font-size: 17px; font-weight: 650; }
+    .meta-item { font-size: 11px; line-height: 1.55; color: var(--muted); }
+    .meta-item strong { display: block; margin-bottom: 4px; color: var(--ink); }
+    .swatches { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .swatches span { width: 19px; height: 19px; border: 1px solid rgb(30 43 41 / 12%); border-radius: 6px; }
+    .source-list { grid-column: 1 / -1; margin: 1px 0 0; padding-top: 12px; border-top: 1px solid #e6e7e1; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .source-list a { color: #245d55; text-underline-offset: 2px; }
+    @media (max-width: 860px) {
+      .workspace { grid-template-columns: 1fr; }
+      .right-column { width: 100%; }
+      .quiz-card { max-width: none; }
+      .topnav { gap: 16px; }
+    }
+    @media (max-width: 560px) {
+      .topbar { height: 62px; padding: 0 17px; }
+      .topnav a:not([aria-current="page"]) { display: none; }
+      main { width: calc(100% - 32px); padding: 25px 0 42px; }
+      .crumb { margin-bottom: 15px; font-size: 11px; }
+    .page-head { display: block; margin-bottom: 19px; }
+      h1 { font-size: 35px; }
+      .page-subtitle { font-size: 13px; }
+      .avatar-stack { margin-top: 13px; }
+      .workspace { gap: 15px; }
+      .chapter { padding: 17px 18px 16px; }
+      .chapter h2 { font-size: 21px; }
+      .lesson-card { margin-top: 13px; padding: 20px 18px; border-radius: 17px; }
+      .lesson-card h2 { font-size: 28px; }
+      .lede { font-size: 13px; margin-bottom: 19px; }
+      .code-card { padding: 15px 13px; }
+      pre { font-size: 11px; }
+      .quiz-card { padding: 20px 17px; border-radius: 17px; }
+      .quiz-card h2 { font-size: 19px; }
+      .prototype-meta { grid-template-columns: 1fr; padding: 17px; }
+      .prototype-meta h3, .source-list { grid-column: auto; }
+      .bottom-note { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#lesson" aria-label="Góc học C++ — trang bài học">
+      <span class="brand-mark">C++</span><span>Góc học C++</span>
+    </a>
+    <nav class="topnav" aria-label="Điều hướng chính">
+      <a href="#path">Lộ trình</a><a href="#lesson" aria-current="page">Bài học</a><a href="#practice">Luyện tập</a>
+    </nav>
+    <div class="profile" aria-label="Hồ sơ học tập">HA</div>
+  </header>
+  <main>
+    <p class="crumb" id="path">Lộ trình C++ nền tảng <span>/</span> Chặng 02 <span>/</span> Biến và phép gán</p>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Chặng 02 · C++ cơ bản</p>
+        <h1>Giá trị thay đổi như thế nào?</h1>
+        <p class="page-subtitle">Theo dõi một biến qua từng dòng lệnh, rồi thử sức với câu hỏi ngắn ở cuối bài.</p>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div class="left-column">
+        <section class="chapter" aria-labelledby="chapter-title">
+          <div class="chapter-top">
+            <div class="chapter-label">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5v7.1l4.7 2.7M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Tiến trình chặng
+            </div>
+            <span class="chapter-count">2 / 4</span>
+          </div>
+          <h2 id="chapter-title">Phép gán và giá trị biến</h2>
+          <div class="chapter-bottom"><div class="chapter-progress" role="progressbar" aria-label="Tiến độ chặng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54"><span></span></div><span class="chapter-percent">54%</span></div>
+        </section>
+
+        <article class="lesson-card" id="lesson">
+          <div class="lesson-meta">
+            <span class="pill"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 3.5h8.5L16 7v9.5H4V3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 3.5V7h4M7 10h6M7 13h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Bài học ngắn</span>
+            <span class="pill">Ví dụ C++</span>
+          </div>
+          <h2>Một phép gán mới cập nhật giá trị của biến</h2>
+          <p class="lede">Biểu thức ở bên phải được tính trước. Sau đó, kết quả được lưu vào biến ở bên trái.</p>
+          <div class="concept">
+            <h3 class="concept-title">Đọc từng dòng theo thứ tự</h3>
+            <p>Biến <code>score</code> bắt đầu bằng <code>3</code>. Phép gán tiếp theo lấy giá trị hiện tại cộng thêm <code>2</code>, rồi lưu kết quả trở lại vào <code>score</code>.</p>
+            <div class="code-card" aria-label="Ví dụ mã C++">
+              <div class="code-head"><span>Ví dụ · main.cpp</span><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <pre><span class="ln">1</span><span class="kw">int</span> <span class="var">score</span> = 3;
+<span class="ln">2</span><span class="var">score</span> = <span class="var">score</span> + 2;
+<span class="ln">3</span>std::cout &lt;&lt; <span class="var">score</span>;  <span class="comment">// 5</span></pre>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="right-column" id="practice" aria-label="Câu hỏi luyện tập">
+        <section class="quiz-card" aria-labelledby="quiz-title">
+          <div class="quiz-kicker">
+            <span class="quiz-type"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 11.8 7l4.7 1.8-4.7 1.8L10 15l-1.8-4.4L3.5 8.8 8.2 7 10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m15.7 13 .9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" fill="currentColor"/></svg>Kiểm tra nhanh</span>
+            <span class="quiz-index">01 <span aria-hidden="true">/</span> 03</span>
+          </div>
+          <div class="quiz-progress" role="progressbar" aria-label="Tiến độ câu hỏi" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1"><span></span></div>
+          <h2 id="quiz-title">Chương trình in ra giá trị nào?</h2>
+          <div class="question-code"><code>score = score + 2;</code></div>
+          <div class="answers" role="group" aria-label="Chọn một đáp án">
+            <button class="answer" type="button" aria-pressed="false"><span class="answer-key">A</span><span>3</span></button>
+            <button class="answer" type="button" aria-pressed="true"><span class="answer-key">B</span><span>5</span><span class="answer-check" aria-label="Đã chọn"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3.1 3.1L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <button class="answer" type="button" aria-pressed="false"><span class="answer-key">C</span><span>32</span></button>
+            <button class="answer" type="button" aria-pressed="false"><span class="answer-key">D</span><span>Không biên dịch</span></button>
+          </div>
+          <button class="submit" type="button">Nộp câu trả lời<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="reassurance"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16 5v4.8c0 3.4-2.5 6-6 7.7-3.5-1.7-6-4.3-6-7.7V5l6-2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.2 9.8 1.8 1.8 3.8-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Đáp án đã chọn được đánh dấu bằng viền, biểu tượng và nhãn trợ năng; màu chỉ là một phần của trạng thái.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="prototype-meta" aria-labelledby="research-notes">
+      <h3 id="research-notes">Bản thử nghiệm màu · giả thuyết để owner đánh giá</h3>
+      <div class="meta-item"><strong>Đề xuất tổng hợp</strong>Muse nghiêng teal–amber; Gemini đề xuất plum–sage; Codex đánh giá các cặp lạnh–ấm nhưng chưa thống nhất lựa chọn. Bản này thử hướng teal–amber trên đúng màn hình học + quiz. Đây chưa phải brand hay lựa chọn đã duyệt.</div>
+      <div class="meta-item"><strong>Phân vai màu</strong>Teal neo hành động và lựa chọn; amber chỉ tạo nhịp ở vùng lộ trình; nền bài học pha teal; canvas ngà; code là bề mặt đọc tối. Không áp tỷ lệ diện tích cố định.
+        <div class="swatches" aria-label="Các màu chính trong prototype"><span style="background:#f7f4ec" title="Canvas #F7F4EC"></span><span style="background:#e6f0ed" title="Lesson #E6F0ED"></span><span style="background:#0f766e" title="Action #0F766E"></span><span style="background:#fdeed3" title="Amber tint #FDEED3"></span><span style="background:#b45309" title="Amber #B45309"></span><span style="background:#162e2b" title="Code #162E2B"></span></div>
+      </div>
+      <div class="meta-item"><strong>Đánh giá thẩm mỹ riêng với contrast</strong>Palette cần được xem ở kích thước thật, grayscale và trên nhiều viewport. Contrast pair dưới đây chỉ là kiểm tra sơ bộ, không phải tuyên bố đạt WCAG toàn màn hình: chữ trắng/teal 5.47:1; chữ amber đậm/tint 6.19:1; progress amber/track 3.65:1. Trạng thái chọn có icon và aria-pressed.</div>
+      <div class="meta-item"><strong>Giới hạn</strong>Nội dung và màu đều phục vụ prototype; chưa có PRD/brand/user research xác nhận. CTA và answer buttons chỉ minh họa, chưa có hành vi chấm bài hay chuyển câu.</div>
+      <p class="source-list"><strong>References:</strong> <a href="../ui-design/references/color-palette-composition.md">Color palette composition</a> · <a href="https://www.adobe.com/uk/creativecloud/design/discover/color-palette.html">Adobe harmony guide</a> · <a href="https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette">Radix palette composition</a> · <a href="https://www.carbondesignsystem.com/building-blocks/foundations/color/overview">Carbon color</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG contrast</a></p>
+    </section>
+  </main>
+</body>
+</html>

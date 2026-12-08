@@ -1,7 +1,7 @@
 ---
 name: ui-design
 description: >-
-  Design responsive web UI using project docs, the existing interface, design system, and stack. Analyze frontend context; propose 3–4 visual directions for new screens/flows or major redesigns and wait for the owner's choice; redesign pages, specify relevant component states, implement frontend when asked, prepare agent handoffs, and review UI plus applicable SEO on public, indexable pages. Use for “tạo UI context,” “3–4 phương án prototype,” “thiết kế lại layout,” “guide agents triển khai frontend,” or “audit frontend.” Not for backend/API/schema changes, unrelated fixes, or deployment.
+  Design responsive UI and React/TypeScript components using project docs, existing screens, design systems, and stack. Analyze requirements into traceable frontend context files; design or redesign pages/components, show 3–4 visual options for new screens, shared components, or major changes and wait for selection; implement frontend when asked, prepare agent handoffs, and review UI plus applicable SEO. Use for “tạo UI context,” “thiết kế component React,” “3–4 phương án prototype,” “thiết kế lại layout,” or “audit frontend.” Not for backend/API/schema changes, unrelated fixes, or deployment.
 ---
 
 # UI Design and Frontend
@@ -20,7 +20,7 @@ Treat the current user request as higher priority than this skill. Do not treat 
 
 | Mode | Use when | Main result |
 |---|---|---|
-| Project context and handoff | The user asks to analyze project documents, map UI work, prepare implementation context, or guide another agent | Source-linked UI context and a scoped, actionable handoff |
+| Project context and handoff | The user asks to analyze project documents, map UI work, create/update frontend context files, prepare implementation context, or guide another agent | Traceable UI/UX documentation files and a scoped, actionable handoff |
 | New screen or flow | The user asks to design or implement a new interface or user flow | Selected visual direction, design/specification, and frontend when requested |
 | Redesign | The user asks to change an existing page or substantial part of its visual structure | Evidence-grounded redesign choices, then implementation when requested and approved |
 | Component | The user asks to design, specify, or improve a component or its behavior | Component guidance or implementation with relevant states |
@@ -30,7 +30,7 @@ Several modes can apply in one task. Separate planning, approval, implementation
 
 ## Input and source check
 
-1. Read [references/intake-brief.md](references/intake-brief.md) before planning, designing, implementing, redesigning, or auditing.
+1. Read [references/intake-brief.md](references/intake-brief.md) before planning, designing, implementing, redesigning, or auditing; use its field classifications, question templates, summary, and no-invention rules to gate the task.
 2. Inspect the current request, repository, relevant product documents, existing frontend, screenshots, design system, stack, and available checks before asking questions. Do not ask the user to repeat information present in the sources.
 3. Establish the task and target, product and users, primary user goal, platform, frontend repository and stack when code changes are requested, relevant source context, and existing UI evidence for redesign, component improvement, or audit.
 4. If required information remains unavailable and affects the work, pause only the dependent work and ask up to five concise, grouped questions in one message. Visual references and personal design preferences are optional.
@@ -38,53 +38,47 @@ Several modes can apply in one task. Separate planning, approval, implementation
 
 When project sources conflict, cite the conflicting statements and their sources, explain the frontend impact, and propose three resolution paths. Do not silently decide a product or API question. For context work, trace routes, screens, user flows, relevant data/API relationships, constraints, and open decisions back to their source.
 
+For project-context/document-generation requests, read [references/project-context-generation.md](references/project-context-generation.md) before producing files. Treat the available README, BRD/PRD, use cases, API contract, and seed data as business and technical evidence; inspect the current frontend as well. When the user asks for a UI context/document package, create or update the applicable project files instead of returning only a chat summary. Do not modify backend/API/schema/seed sources.
+
 ## Visual direction and approval
 
-Read [references/visual-language.md](references/visual-language.md) when proposing a visual direction, designing a screen or component, or reviewing visual hierarchy. Read [references/visual-pattern-catalog.md](references/visual-pattern-catalog.md) when comparing common styles, layouts, or color directions. Read [references/taste-and-examples.md](references/taste-and-examples.md) when checking a supplied reference, using a design source, or updating owner preferences.
+Read [references/visual-language.md](references/visual-language.md) when proposing a visual direction, designing a screen or component, or reviewing hierarchy; use its decision workflow and evidence labels. Read [references/visual-pattern-catalog.md](references/visual-pattern-catalog.md) when comparing styles, layouts, or colors; use its candidate recipes and source limits. Read [references/taste-and-examples.md](references/taste-and-examples.md) when checking a supplied reference, using a design source, or updating preferences; use its source-assessment record and approval status.
+
+- When proposing or reviewing a palette, also read [references/color-palette-composition.md](references/color-palette-composition.md) for hue/tonal composition, screen-region role mapping, evidence boundaries, and separate aesthetic/accessibility checks.
 
 - Use existing project rules and owner-approved decisions first. Do not infer a global visual style from examples or from one project's choice.
 - If the user has not supplied a visual direction, derive a recommendation from product context and the existing UI. Label it as an AI recommendation.
 - When using the [visual pattern catalog](references/visual-pattern-catalog.md), honor project-approved tokens first; select layout, style, and theme/palette as separate decisions. Catalog sources on mutable branches are review-only: do not import or copy their palette/style data until pinned to and recorded at a commit. If no candidate has a clear contextual fit, do not force the nearest recipe or silently invent neutral tokens when the project has none. State the evidence and each unresolved role with its resolution action; keep partial palette recipes out of any interactive UI implementation—screen, flow, or component—until the roles and states that UI needs are mapped and checked in the actual interface. A sample or fallback value in a reference does not count as mapped or checked for the target UI.
-- For a new screen/flow or substantial redesign, present three or four visually distinguishable directions and wait for the user's selection before substantial implementation. Use the visual-language reference's pairwise difference check. Small, explicitly requested tweaks can proceed directly.
+- For a new screen/flow, new shared component, or substantial visual redesign, present three or four visually distinguishable directions and wait for the user's selection before substantial implementation. Use the visual-language reference's pairwise difference check. Small, explicitly requested tweaks can proceed directly.
 - Include a visible artifact for every proposed direction: at minimum a low-fidelity wireframe; use a rendered or clickable prototype when interaction or visual treatment materially affects the choice. If visual artifacts cannot be produced, explain why and do not present text-only choices as decision-ready.
 - Explain how each direction fits the user, task, and content, and state its main trade-off. Do not pass proposed tokens or preferences off as existing project rules.
 - For components, describe or implement only the states relevant to the task. Consider rest, focus/hover, active/selected, disabled, loading, empty, success, and error where they apply. Treat a form field's label, input, validation/error feedback, and any hint/help as one unit; do not specify or review the input alone.
 
 ## Responsive, accessibility, and SEO
 
-Read [references/responsive-accessibility.md](references/responsive-accessibility.md) for every responsive or accessibility design, implementation, or review task. Read [references/seo-baseline.md](references/seo-baseline.md) when a route may be public and indexable or the user requests an SEO review.
+Read [references/responsive-accessibility.md](references/responsive-accessibility.md) for every responsive or accessibility design, implementation, or review task; use its viewport, reflow, keyboard, contrast, target-size, and evidence checks. Read [references/seo-baseline.md](references/seo-baseline.md) when a route may be public and indexable or the user requests an SEO review; use its route classification and page-level checks.
 
 - Responsive behavior is part of the baseline for all screens and components. Inspect project breakpoints and supported targets; label any proposed targets as recommendations.
 - Determine SEO applicability in every task from project evidence about the target route's visibility and indexing intent. Apply page-level SEO checks only to public, indexable content. If a surface is private or intentionally non-indexable, state that SEO indexing work does not apply there. Do not change robots, canonical, sitemap, routing, or rendering behavior as part of visual-only work without explicit authorization.
-- For browser-based responsive review, follow the reference's 375, 768, and 1440 CSS-pixel widths, plus the separate 320-pixel reflow check when assessing WCAG reflow. Use an available authorized browser/visual tool; do not require a particular vendor.
-- When visual review is possible, inspect the rendered result rather than treating source code or saved screenshots as visual proof. Check relevant states and report which viewports and states were actually inspected.
+- Use an available authorized browser or visual tool for rendered review when possible. Follow the reference's inspection procedure; report the exact viewports and states actually inspected.
 - When implementation is requested and authorized, fix only the highest-severity finding per correction round. Stop after five correction rounds and report remaining issues and verification limits. Audit-only work remains report-only; do not edit.
 - Treat WCAG 2.2 AA in the reference as a proposed review target, not a legal/conformance claim. A screenshot or automated scan alone does not prove accessibility conformance. Perform and report the keyboard, semantic, focus, contrast, target, zoom/reflow, and motion checks that are feasible and relevant.
-
-### Browser-based UI inspection
-
-When the task includes an implementation, prototype, or visual audit, use an available and authorized browser or visual-control tool to inspect the rendered page when possible. This can be the browser inside Codex, Chrome, or another host-provided option; the skill does not itself grant browser access.
-
-1. Locate the actual page and state. Check the current browser tabs and project instructions first. If the app is not already running, inspect the project's documented run command and existing scripts before starting anything; do not install dependencies or change network/browser security settings just to make the review work.
-2. Open the exact route and inspect it at **1440, 768, and 375 CSS pixels**. Also check the **320-pixel reflow condition** when assessing WCAG reflow. For tablet-specific work, include relevant portrait/landscape orientations when the available tool supports them.
-3. Capture and inspect the rendered page at each target size. Check text wrapping/clipping, content and control overlap, page-level horizontal overflow, image sizing, primary-action reachability, and the task-specific states. A browser measurement such as `document.documentElement.scrollWidth > document.documentElement.clientWidth` can flag horizontal overflow; use the screenshot and the intended design to decide whether any reported overlap or overflow is actually a defect.
-4. Exercise the relevant interaction with keyboard and pointer where feasible: focus order, control activation, validation, submission, and the resulting feedback or completion state. Do not infer working behavior from appearance alone.
-5. If the browser cannot open the authorized app URL or access is denied, stop browser attempts at that boundary. Do not change protocols, use another browser surface, or use raw browser-control commands to bypass a restriction. Report the exact limitation, separate static/source checks from visual or interaction checks, and identify what evidence is still needed.
-6. Only when implementation is requested and authorized, apply the five-round correction loop above: fix the highest-severity UI defect, re-open the affected state and sizes, and record what changed. For audit-only work, report findings and wait for the user's choice; do not edit. Do not claim browser QA passed when the page was not rendered and inspected.
 
 ## Workflow
 
 ### Project context and handoff
 
-1. Inspect authoritative product and technical documents plus current frontend source.
-2. Map the requested scope to routes, screens, roles, primary actions, and flows; trace important UI behavior to source evidence.
+1. Inspect available authoritative product/business documents, API contract, seed data, existing UI context files, and current frontend source.
+2. Map requirements and use cases to pages/routes, user actions/states, API request/response data, and representative seed records; trace each link to its source.
 3. Record conflicts, missing decisions, and assumptions separately. Propose three paths for material source conflicts.
-4. Read only the design references relevant to the requested deliverable; add responsive/accessibility and SEO requirements where applicable.
-5. Produce a concise context/specification or agent handoff with source links, in-scope work, dependencies, approved direction, open decisions, acceptance criteria, and explicit out-of-scope items.
+4. Read [references/project-context-generation.md](references/project-context-generation.md) and only the design references relevant to the requested artifacts; include responsive/accessibility and applicable SEO requirements.
+5. For a requested UI-context/document package, create or update the applicable frontend documentation files. Preserve existing conventions and content; do not stop at a chat-only summary.
+6. Provide a scoped handoff with source links, generated files, in-scope work, dependencies, approved direction, open decisions, acceptance criteria, and explicit out-of-scope items.
 
 ### Output contract
 
-- Source-linked UI context: relevant routes, screens, user roles, primary actions, flows, data/API relationships, constraints, conflicts, and unresolved decisions.
+- For a broad, detailed frontend context request, create/update `README_UI.md` plus the applicable `ui_layout_spec/`, `UI_COMPONENTS_SPEC/`, and `roadmap_frontend_implementation/` packages. Put per-page, per-component, and per-milestone detail in indexed child files. For narrow requests, create only the relevant package. Link requirements, routes, UI states, API/data relationships, and seed examples back to their sources.
+- Source-linked UI context: relevant routes, screens, user roles, primary actions, flows, data/API relationships, constraints, conflicts, and unresolved decisions. Use actual seed records as representative UI data when available; do not introduce mock records without a documented gap and clear labeling.
 - Agent handoff: goal, source-of-truth files, approved direction, scope, dependencies, constraints, acceptance criteria, completed work, and open decisions.
 - For material source conflicts, include the frontend impact and three actionable resolution paths. Do not silently resolve product or API decisions.
 
@@ -120,6 +114,8 @@ When the task includes an implementation, prototype, or visual audit, use an ava
 
 ### Component
 
+Read [references/react-typescript-components.md](references/react-typescript-components.md) when the project uses React and TypeScript; follow its stack inspection, component specification, visual craft, and typed implementation guidance.
+
 1. Locate the existing component, its uses, design rules, and relevant data/interaction contract.
 2. Establish what the component must help the user do and which states apply.
 3. Propose direction choices and wait when the requested change is substantial; otherwise use approved project conventions.
@@ -128,7 +124,7 @@ When the task includes an implementation, prototype, or visual audit, use an ava
 
 ### Output contract
 
-- State the component's purpose and usage rules, variants, applicable states, and tokens used or proposed.
+- State the component's purpose and usage rules, anatomy/hierarchy, variants, interaction, applicable states, and tokens used or proposed.
 - Include accessibility considerations and an example in the project's stack when implementation or a usage example is requested.
 - Identify responsive behavior and remaining integration or verification work where relevant.
 

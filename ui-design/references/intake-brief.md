@@ -1,3 +1,5 @@
+Open this file when starting any UI planning, design, implementation, redesign, component, or review task; use it to extract known inputs, gate missing required information, and keep assumptions and conflicts explicit.
+
 # UI Design and Frontend Intake Brief
 
 Open this file before planning, prototyping, implementing, redesigning, or auditing a frontend task.
@@ -24,7 +26,7 @@ Infer each field from the request and project materials where possible. Ask only
 | Main user goal | The primary action or outcome the screen/flow should support | Every screen or flow |
 | Platform | Web, mobile web, iOS, Android, desktop, or a stated combination | Every visual design or implementation task; inspect the project first |
 | Frontend source and stack | Repository/location, framework, styling approach, and component library if present | Required for code changes; inspect repository before asking |
-| Authoritative project context | Available README, BRD/PRD, use cases, API contract, seed data, and relevant existing UI context | Required for project-based planning or implementation; use what exists and identify missing sources |
+| Authoritative project context | Available README, BRD/PRD, use cases, API contract, seed data, existing UI context files, and current frontend source | Required for project-based planning or implementation; use what exists, distinguish each source's authority, and identify missing sources |
 | Current UI evidence | Screenshot, route, or source location for the existing interface | Required for redesign, component improvement, or audit of an existing UI |
 
 For a broad task such as building the full frontend, identify the intended page/route scope and the project's current frontend state before planning. Do not infer a product decision from a technical document when that document does not specify it.
