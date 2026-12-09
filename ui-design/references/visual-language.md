@@ -32,6 +32,7 @@ Use these direct links when explaining a source-backed principle. Each source su
 | Principle used in this file | Source to consult | Evidence boundary |
 |---|---|---|
 | Visual hierarchy and attention | [NN/g: Visual Hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) | UX guidance about hierarchy; not a fixed type scale or universal layout recipe |
+| Typography roles, platform scaling, and font fallback | [Apple HIG: Typography](https://developer.apple.com/design/human-interface-guidelines/typography), [GOV.UK: Typeface](https://design-system.service.gov.uk/styles/typeface/) and [Type scale](https://design-system.service.gov.uk/styles/type-scale/), [Material 3: Applying type](https://m3.material.io/styles/typography/applying-type), and [MDN: `font-family`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-family) | Apple, GOV.UK, and Material document system-specific choices; MDN describes CSS fallback behavior. Use them to inform project checks, not to adopt their font, role names, or numeric scale wholesale. |
 | Proximity and grouping | [NN/g: Proximity](https://www.nngroup.com/articles/gestalt-proximity/) | UX guidance about perceived grouping; the spacing/enclosure choice remains context-dependent |
 | Layout density and grid choices | [Carbon: 2x grid](https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/guidelines) | Carbon-specific layout guidance; does not establish density preference for another product's users |
 | Task-specific question flow | [GOV.UK: Question pages](https://design-system.service.gov.uk/patterns/question-pages/) | A documented government-service pattern with context and exceptions, not a universal form rule |
@@ -103,9 +104,12 @@ Useful review questions: What should attract attention first, and does the rende
 
 - Define type by role and hierarchy (for example, page title, section title, body, label, or data) before proposing exact values.
 - Choose typefaces, weights, sizes, line spacing, and line lengths for the actual language, content, platform, and reading task. Keep a clear hierarchy and avoid adding type styles without a reason.
+- Check the actual scripts and glyphs used by the project, including diacritics, numerals, and representative long strings. Inspect the rendered font stack: CSS may fall back per character when a font lacks a glyph, so a declared family name alone does not prove coverage. Include a suitable generic family in the stack and inspect the actual fallback; honor owner-approved starting preferences in [taste-and-examples.md](taste-and-examples.md), and do not invent other skill-wide font defaults. [MDN: `font-family`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-family)
 - Treat values or type scales from a design system as examples from that system. Check them against the project's existing stack, fonts, content, and responsive requirements before recommending them.
+- Check that text resizing and spacing adjustments do not clip, overlap, hide, or make content unusable. Follow the text-spacing and reflow checks in [responsive-accessibility.md](responsive-accessibility.md); do not duplicate their WCAG thresholds here.
+- For decisions about one versus multiple families, role mapping, candidate pairings, and how to verify them, use [typography-and-font-pairing.md](typography-and-font-pairing.md). Its named pairs are test candidates, not skill-wide defaults.
 
-Review by checking whether headings, body text, labels, and data are distinguishable by role in the actual content and language. Do not impose a fixed number of typefaces, sizes, or a line-length target when the project or content calls for something else.
+Review by checking whether headings, body text, labels, and data are distinguishable by role in representative content and languages, at the actual widths and supported text sizes. Check line length and leading in context, including longer strings and enlarged text. Do not impose a fixed number of typefaces, sizes, or a line-length target when the project or content calls for something else.
 
 ### Color and states
 

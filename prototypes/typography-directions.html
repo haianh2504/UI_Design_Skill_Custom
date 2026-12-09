@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography directions — SaaS operations dashboard fixture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#17243a;--muted:#65738a;--line:#e1e7ef;--surface:#fff;--canvas:#f5f7fa;--accent:#315ce8;--good:#18794e;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.45 Inter,Arial,sans-serif}
+header{padding:28px clamp(18px,4vw,56px) 20px;background:#fff;border-bottom:1px solid var(--line)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#52627a}
+h1{font-size:25px;line-height:1.2;margin:7px 0;color:#15243a;letter-spacing:-.035em}
+.intro{max-width:920px;color:#52627a;margin:0;font-size:13px}
+main{padding:22px clamp(14px,3vw,40px) 40px}
+.note{display:flex;gap:12px;align-items:flex-start;background:#edf3ff;border:1px solid #d5e2ff;border-radius:10px;padding:12px 14px;margin-bottom:18px;color:#29416f;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.direction{background:#fff;border:1px solid #dfe5ed;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px #17243a0a}
+.direction-head{padding:15px 17px 13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}
+.direction-head h2{font-size:16px;line-height:1.25;margin:0 0 4px}.direction-head p{margin:0;color:var(--muted);font-size:11px}
+.badge{height:max-content;background:#f0f3f8;color:#43536a;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:600;white-space:nowrap}
+.mock{padding:15px 17px 17px}.toolbar{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px}
+.product{font-size:10px;font-weight:600;color:#6b7890}.page-title{font-weight:700;font-size:18px;line-height:1.2;letter-spacing:-.03em;margin:2px 0 2px}
+.subtitle{font-size:11px;color:var(--muted)}button{font:inherit}
+.button{border:0;border-radius:6px;background:var(--accent);color:white;padding:7px 10px;font-size:10px;font-weight:600;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0}
+.metric{border:1px solid var(--line);border-radius:7px;padding:9px 10px;min-width:0}.metric-label{font-size:9px;color:var(--muted);white-space:nowrap}.metric-value{font-size:17px;font-weight:600;letter-spacing:-.035em;margin-top:3px;white-space:nowrap}.metric-delta{font-size:9px;color:var(--good);margin-top:1px}
+.filters{display:flex;gap:6px;margin-bottom:9px;align-items:center}.field{border:1px solid #cdd6e2;border-radius:5px;padding:6px 8px;color:#52627a;font-size:9px;background:#fff;white-space:nowrap}.field.search{flex:1}
+table{border-collapse:collapse;width:100%;font-size:9px}th{text-align:left;color:#68778e;font-size:8px;font-weight:600;padding:7px 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}td{padding:8px 6px;border-bottom:1px solid #edf0f4;white-space:nowrap}td.num{text-align:right;font-variant-numeric:tabular-nums}
+.status{display:inline-block;border-radius:99px;padding:3px 6px;background:#e9f7ef;color:#167447;font-size:8px;font-weight:600}.status.warn{background:#fff4db;color:#865b00}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.form-item label{display:block;font-size:9px;font-weight:600;margin-bottom:4px}.input{height:27px;border:1px solid #cdd6e2;border-radius:5px;padding:5px 7px;font-size:9px;color:#344258}.error{font-size:9px;color:var(--bad);margin-top:4px}
+.type-a{font-family:Inter,Arial,sans-serif}.type-a .page-title{font-size:18px}.type-a .metric-value{font-weight:600}
+.type-b{font-family:Inter,Arial,sans-serif}.type-b .mock{font-size:13px}.type-b .page-title{font-size:16px;letter-spacing:-.025em}.type-b .metric-value,.type-b td.num{font-variant-numeric:tabular-nums lining-nums}.type-b table{font-size:9px}.type-b td{padding-top:7px;padding-bottom:7px}
+.type-c{font-family:Inter,Arial,sans-serif}.type-c .page-title,.type-c .direction-head h2{font-family:Poppins,Inter,sans-serif;font-weight:600;letter-spacing:-.035em}.type-c .page-title{font-size:18px}
+.type-d{font-family:Poppins,Inter,sans-serif}.type-d .page-title{font-size:18px;font-weight:600}.type-d table{font-size:9px}.type-d .metric-value{font-weight:600}
+.footer{color:#718096;font-size:10px;margin-top:18px;max-width:1000px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.direction{max-width:760px}.intro{max-width:720px}}
+@media(max-width:480px){header{padding:20px 16px 16px}h1{font-size:21px}main{padding:14px 10px 28px}.grid{gap:12px}.direction-head{padding:12px}.mock{padding:12px}.metrics{gap:5px}.metric{padding:7px 6px}.metric-value{font-size:14px}.metric-label{font-size:8px}.filters{flex-wrap:wrap}.field.search{min-width:100%}table{font-size:8px}th,td{padding-left:3px;padding-right:3px}.form-row{gap:6px}}
+
+.vn-case{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.vn-case>h2{font-size:21px;line-height:1.25;margin:0 0 6px;color:#15243a}
+.vn-intro{max-width:900px;color:var(--muted);font-size:12px;margin:0 0 14px}
+.vn-note{background:#f4f0ff;border:1px solid #e2d8ff;border-radius:9px;padding:10px 12px;margin:0 0 16px;color:#43366e;font-size:11px}
+.vn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vn-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 6px #17243a0a;min-width:0}
+.vn-card-head{padding:13px 14px 11px;border-bottom:1px solid var(--line)}
+.vn-card-head h3{font-size:14px;line-height:1.3;margin:0 0 4px}
+.vn-card-head p{font-size:10px;line-height:1.45;color:var(--muted);margin:0}
+.vn-sample{padding:14px;font-size:13px;line-height:1.55}
+.vn-card--be{font-family:"Be Vietnam Pro",Inter,sans-serif}
+.vn-card--plex{font-family:"IBM Plex Sans",Inter,sans-serif}
+.vn-card--hybrid{font-family:"Be Vietnam Pro",Inter,sans-serif}
+.vn-display{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.025em;margin:0 0 8px}
+.vn-card--hybrid .vn-display{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.vn-meta{color:var(--muted);font-size:10px;margin:0 0 8px}
+.vn-copy{margin:0 0 10px;min-height:62px}
+.vn-button{font:inherit;font-size:11px;font-weight:600;border:1px solid #b8c9f5;background:#edf3ff;color:#2546a5;border-radius:6px;padding:6px 9px;margin:0 0 10px}
+.vn-quiz{border:1px solid var(--line);border-radius:8px;padding:9px;margin:0 0 10px;font-size:11px}
+.vn-quiz p{margin:4px 0 0}
+.vn-code{background:#17243a;color:#f4f7fb;border-radius:7px;padding:9px 10px;margin:0 0 9px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.vn-glyphs{font-size:11px;color:#42546e;margin:0;overflow-wrap:anywhere}
+.vn-status{font-size:10px;color:#7a4b00;background:#fff4db;border-radius:6px;padding:7px 9px;margin-top:12px}
+@media(max-width:1100px){.vn-grid{grid-template-columns:1fr}.vn-card{max-width:760px}}
+</style>
+</head>
+<body>
+<header><div class="kicker">UI design skill · typography fixture</div><h1>Typography directions for two project contexts</h1><p class="intro">Compare candidate families in the same English operations dashboard, then test language and role fit in a Vietnamese-first C++ learning interface. These are hypotheses for review, not approved project-wide tokens.</p></header>
+<main>
+<div class="note"><strong>Evidence:</strong><span>English-only operations team; overview metrics, filters, forms, dense table, help/error text; fast scanning is the goal. Owner preference: evaluate Inter and Poppins first. The typography guide recommends evaluating Inter alone first for dense English product UI. No product app, brand system, data contract, or existing screen is supplied.</span></div>
+<div class="grid">
+<section class="direction type-a"><div class="direction-head"><div><h2>01 · Inter, balanced</h2><p>One family across page, controls, labels and data.</p></div><span class="badge">Recommended first check</span></div><div class="mock"><div class="toolbar"><div><div class="product">ACME CLOUD / OPERATIONS</div><div class="page-title">Workspace overview</div><div class="subtitle">Monitor usage and account health.</div></div><button class="button">Export report</button></div><div class="metrics"><div class="metric"><div class="metric-label">Active users</div><div class="metric-value">12,480</div><div class="metric-delta">↑ 8.2%</div></div><div class="metric"><div class="metric-label">Monthly revenue</div><div class="metric-value">$84,210</div><div class="metric-delta">↑ 3.4%</div></div><div class="metric"><div class="metric-label">Open tickets</div><div class="metric-value">126</div><div class="metric-delta">↓ 4.1%</div></div><div class="metric"><div class="metric-label">Failed jobs</div><div class="metric-value">08</div><div class="metric-delta">Last 24 hours</div></div></div><div class="filters"><span class="field">Last 30 days⌄</span><span class="field">All plans⌄</span><span class="field search">Search workspaces…</span></div><table><thead><tr><th>WORKSPACE</th><th>PLAN</th><th>USERS</th><th>SPEND</th><th>STATUS</th></tr></thead><tbody><tr><td>Northstar Labs</td><td>Enterprise</td><td class="num">1,024</td><td class="num">$12,480.00</td><td><span class="status">Healthy</span></td></tr><tr><td>Juniper Health</td><td>Growth</td><td class="num">384</td><td class="num">$4,250.50</td><td><span class="status warn">Review</span></td></tr></tbody></table><div class="form-row"><div class="form-item"><label>Billing contact</label><div class="input">ops@example.com</div><div class="error">Enter a valid work email address.</div></div><div class="form-item"><label>Internal note</label><div class="input">Next review: Dec 12, 2026</div></div></div></div></section>
+<section class="direction type-b"><div class="direction-head"><div><h2>02 · Inter, data first</h2><p>Compact hierarchy; align numeric values for scanning.</p></div><span class="badge">Ops / high density</span></div><div class="mock"><div class="toolbar"><div><div class="product">ACME CLOUD / OPERATIONS</div><div class="page-title">Workspace overview</div><div class="subtitle">Monitor usage and account health.</div></div><button class="button">Export report</button></div><div class="metrics"><div class="metric"><div class="metric-label">Active users</div><div class="metric-value">12,480</div><div class="metric-delta">↑ 8.2%</div></div><div class="metric"><div class="metric-label">Monthly revenue</div><div class="metric-value">$84,210</div><div class="metric-delta">↑ 3.4%</div></div><div class="metric"><div class="metric-label">Open tickets</div><div class="metric-value">126</div><div class="metric-delta">↓ 4.1%</div></div><div class="metric"><div class="metric-label">Failed jobs</div><div class="metric-value">08</div><div class="metric-delta">Last 24 hours</div></div></div><div class="filters"><span class="field">Last 30 days⌄</span><span class="field">All plans⌄</span><span class="field search">Search workspaces…</span></div><table><thead><tr><th>WORKSPACE</th><th>PLAN</th><th>USERS</th><th>SPEND</th><th>STATUS</th></tr></thead><tbody><tr><td>Northstar Labs</td><td>Enterprise</td><td class="num">1,024</td><td class="num">$12,480.00</td><td><span class="status">Healthy</span></td></tr><tr><td>Juniper Health</td><td>Growth</td><td class="num">384</td><td class="num">$4,250.50</td><td><span class="status warn">Review</span></td></tr></tbody></table><div class="form-row"><div class="form-item"><label>Billing contact</label><div class="input">ops@example.com</div><div class="error">Enter a valid work email address.</div></div><div class="form-item"><label>Internal note</label><div class="input">Next review: Dec 12, 2026</div></div></div></div></section>
+<section class="direction type-c"><div class="direction-head"><div><h2>03 · Poppins for display, Inter for UI</h2><p>Keep Poppins to the main heading; let Inter carry dense content.</p></div><span class="badge">Limited heading accent</span></div><div class="mock"><div class="toolbar"><div><div class="product">ACME CLOUD / OPERATIONS</div><div class="page-title">Workspace overview</div><div class="subtitle">Monitor usage and account health.</div></div><button class="button">Export report</button></div><div class="metrics"><div class="metric"><div class="metric-label">Active users</div><div class="metric-value">12,480</div><div class="metric-delta">↑ 8.2%</div></div><div class="metric"><div class="metric-label">Monthly revenue</div><div class="metric-value">$84,210</div><div class="metric-delta">↑ 3.4%</div></div><div class="metric"><div class="metric-label">Open tickets</div><div class="metric-value">126</div><div class="metric-delta">↓ 4.1%</div></div><div class="metric"><div class="metric-label">Failed jobs</div><div class="metric-value">08</div><div class="metric-delta">Last 24 hours</div></div></div><div class="filters"><span class="field">Last 30 days⌄</span><span class="field">All plans⌄</span><span class="field search">Search workspaces…</span></div><table><thead><tr><th>WORKSPACE</th><th>PLAN</th><th>USERS</th><th>SPEND</th><th>STATUS</th></tr></thead><tbody><tr><td>Northstar Labs</td><td>Enterprise</td><td class="num">1,024</td><td class="num">$12,480.00</td><td><span class="status">Healthy</span></td></tr><tr><td>Juniper Health</td><td>Growth</td><td class="num">384</td><td class="num">$4,250.50</td><td><span class="status warn">Review</span></td></tr></tbody></table><div class="form-row"><div class="form-item"><label>Billing contact</label><div class="input">ops@example.com</div><div class="error">Enter a valid work email address.</div></div><div class="form-item"><label>Internal note</label><div class="input">Next review: Dec 12, 2026</div></div></div></div></section>
+<section class="direction type-d"><div class="direction-head"><div><h2>04 · Poppins throughout</h2><p>Single geometric family; deliberately tests dense small roles.</p></div><span class="badge">Exploratory / higher risk</span></div><div class="mock"><div class="toolbar"><div><div class="product">ACME CLOUD / OPERATIONS</div><div class="page-title">Workspace overview</div><div class="subtitle">Monitor usage and account health.</div></div><button class="button">Export report</button></div><div class="metrics"><div class="metric"><div class="metric-label">Active users</div><div class="metric-value">12,480</div><div class="metric-delta">↑ 8.2%</div></div><div class="metric"><div class="metric-label">Monthly revenue</div><div class="metric-value">$84,210</div><div class="metric-delta">↑ 3.4%</div></div><div class="metric"><div class="metric-label">Open tickets</div><div class="metric-value">126</div><div class="metric-delta">↓ 4.1%</div></div><div class="metric"><div class="metric-label">Failed jobs</div><div class="metric-value">08</div><div class="metric-delta">Last 24 hours</div></div></div><div class="filters"><span class="field">Last 30 days⌄</span><span class="field">All plans⌄</span><span class="field search">Search workspaces…</span></div><table><thead><tr><th>WORKSPACE</th><th>PLAN</th><th>USERS</th><th>SPEND</th><th>STATUS</th></tr></thead><tbody><tr><td>Northstar Labs</td><td>Enterprise</td><td class="num">1,024</td><td class="num">$12,480.00</td><td><span class="status">Healthy</span></td></tr><tr><td>Juniper Health</td><td>Growth</td><td class="num">384</td><td class="num">$4,250.50</td><td><span class="status warn">Review</span></td></tr></tbody></table><div class="form-row"><div class="form-item"><label>Billing contact</label><div class="input">ops@example.com</div><div class="error">Enter a valid work email address.</div></div><div class="form-item"><label>Internal note</label><div class="input">Next review: Dec 12, 2026</div></div></div></div></section>
+</div>
+<p class="footer">Fixture limits: sample account names, counts, dollar amounts, statuses and English microcopy are invented solely to compare typography. No product behavior, API contract, brand color, data shape or frontend stack is implied. Candidate renders depend on Google Fonts availability and must be rechecked in the selected prototype/browser.</p>
+
+<section class="vn-case" lang="vi" aria-labelledby="vn-case-title">
+  <h2 id="vn-case-title">Case B · Giao diện học C++ tiếng Việt</h2>
+  <p class="vn-intro">Bối cảnh: người mới học, đọc giải thích dài, làm quiz và xem code. Cùng một nội dung được lặp lại để so sánh vai trò font ở tiêu đề, nội dung, nút, phản hồi và mã code.</p>
+  <div class="vn-note"><strong>Đang kiểm tra theo reference:</strong> chữ tiếng Việt có dấu, dấu tổ hợp, độ rõ ở cỡ nhỏ và phân vai giữa sans/serif. Be Vietnam Pro là ứng viên Vietnamese-first; IBM Plex Sans là ứng viên kỹ thuật; cặp Be Vietnam Pro + Source Serif 4 là giả thuyết thẩm mỹ cần kiểm tra, không phải pairing đã được nguồn xác nhận.</div>
+  <div class="vn-grid">
+    <article class="vn-card vn-card--be">
+      <header class="vn-card-head"><h3>01 · Be Vietnam Pro, một họ font</h3><p>Tiêu đề, nội dung và giao diện dùng cùng một sans; mã dùng monospace để dễ đọc cú pháp.</p></header>
+      <div class="vn-sample"><p class="vn-meta">BÀI 1.1 · NHẬP MÔN C++</p><h4 class="vn-display">Khái niệm biến</h4><p class="vn-copy">Biến là vùng nhớ có tên dùng để lưu một giá trị. Trước khi viết lệnh gán, hãy xác định dữ liệu cần lưu và kiểu dữ liệu phù hợp.</p><button class="vn-button">Đọc bài học</button><div class="vn-quiz"><strong>Thử tự trả lời</strong><p>Nếu đổi <code>age</code> thành <code>19</code>, chương trình sẽ in ra điều gì?</p></div><pre class="vn-code"><code>int age = 18;
+cout &lt;&lt; age;</code></pre><p class="vn-glyphs">Tiếng Việt: ễ ệ ắ ộ ữ · dấu tách: ế · “học C++” — thử nhé?! · 1.024 · 2026</p></div>
+    </article>
+    <article class="vn-card vn-card--plex">
+      <header class="vn-card-head"><h3>02 · IBM Plex Sans, một họ font</h3><p>Ứng viên cho giao diện kỹ thuật; giữ một họ font từ tiêu đề đến giao diện, chỉ tách phần mã.</p></header>
+      <div class="vn-sample"><p class="vn-meta">BÀI 1.1 · NHẬP MÔN C++</p><h4 class="vn-display">Khái niệm biến</h4><p class="vn-copy">Biến là vùng nhớ có tên dùng để lưu một giá trị. Trước khi viết lệnh gán, hãy xác định dữ liệu cần lưu và kiểu dữ liệu phù hợp.</p><button class="vn-button">Đọc bài học</button><div class="vn-quiz"><strong>Thử tự trả lời</strong><p>Nếu đổi <code>age</code> thành <code>19</code>, chương trình sẽ in ra điều gì?</p></div><pre class="vn-code"><code>int age = 18;
+cout &lt;&lt; age;</code></pre><p class="vn-glyphs">Tiếng Việt: ễ ệ ắ ộ ữ · dấu tách: ế · “học C++” — thử nhé?! · 1.024 · 2026</p></div>
+    </article>
+    <article class="vn-card vn-card--hybrid">
+      <header class="vn-card-head"><h3>03 · Be Vietnam Pro + Source Serif 4</h3><p>Sans cho nội dung/giao diện, serif cho tiêu đề; cặp thử nghiệm, chưa được nguồn xác nhận.</p></header>
+      <div class="vn-sample"><p class="vn-meta">BÀI 1.1 · NHẬP MÔN C++</p><h4 class="vn-display">Khái niệm biến</h4><p class="vn-copy">Biến là vùng nhớ có tên dùng để lưu một giá trị. Trước khi viết lệnh gán, hãy xác định dữ liệu cần lưu và kiểu dữ liệu phù hợp.</p><button class="vn-button">Đọc bài học</button><div class="vn-quiz"><strong>Thử tự trả lời</strong><p>Nếu đổi <code>age</code> thành <code>19</code>, chương trình sẽ in ra điều gì?</p></div><pre class="vn-code"><code>int age = 18;
+cout &lt;&lt; age;</code></pre><p class="vn-glyphs">Tiếng Việt: ễ ệ ắ ộ ữ · dấu tách: ế · “học C++” — thử nhé?! · 1.024 · 2026</p></div>
+    </article>
+  </div>
+  <p class="vn-status">Trạng thái hiển thị: chưa xác minh trong browser. Cần kiểm tra nạp font, dấu tiếng Việt, kích thước thực, bố cục ở 375 / 768 / 1440 px và metadata/giấy phép trước khi dùng thật.</p>
+</section>
+</main>
+</body></html>

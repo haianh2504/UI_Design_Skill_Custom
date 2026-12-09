@@ -25,7 +25,7 @@ This correction loop applies only when implementation or corrections are request
 - Open the exact route and state being changed. Set CSS viewport widths explicitly, then capture and inspect the rendered page at each width. For tablet-specific work, inspect the relevant orientation if the tool supports it.
 - Combine visual review with simple browser measurements when available. For example, compare document scroll width with viewport width to flag horizontal overflow, and inspect element rectangles as leads for possible overlap. Measurements can produce false positives for intentional scroll areas or layered UI, so confirm the issue against the screenshot and task.
 - Exercise the changed interaction, not only the initial screen. Check relevant keyboard and pointer actions and inspect the resulting error, success, or completion state.
-- If a browser tool rejects the URL or the local app cannot be reached, stop there. Do not bypass the restriction by changing URL schemes, switching to an alternate browser surface, or issuing raw browser commands. Report which checks were possible from source and which rendered/interaction checks remain unverified.
+- If a browser tool rejects the URL or the local app cannot be reached, stop direct access there. Do not bypass the restriction by changing URL schemes, switching to an alternate browser surface, using raw browser commands, or routing the blocked page through Muse.ai. Ask the user for a screenshot or an authorized HTTP(S) preview. Muse.ai may independently review that user-provided or otherwise authorized evidence only if its own access policy permits. Share only the context files needed for that review (such as the project README/brief, relevant UI and typography references, the exact prototype, and the screenshot or permitted preview); do not share the whole repository by default. If no permitted rendered evidence is available, mark visual checks blocked and report source-only checks separately.
 
 ## Measurable responsive acceptance checks
 
@@ -47,6 +47,7 @@ Use **WCAG 2.2 Level AA as a proposed review target**, subject to owner approval
 - **Contrast and color:** normal text meets at least **4.5:1** contrast and large text at least **3:1** under WCAG 2.2 SC 1.4.3. Do not use color alone to communicate status, selection, errors, or required action. Check non-text control boundaries and focus indicators against applicable WCAG criteria.
 - **Target size and separation:** check WCAG 2.2 SC 2.5.8's minimum target-size rule of **24 × 24 CSS pixels** or a documented exception. Also inspect whether adjacent actions have distinct visual and hit areas; do not interpret the criterion as a universal 44-pixel requirement.
 - **Zoom and reflow:** content remains usable when text is enlarged and at the WCAG reflow condition described above; fixed elements do not obscure content or focus.
+- **Text spacing:** no content or functionality is lost when users apply the text-spacing adjustments specified by WCAG 2.2 SC 1.4.12. Those values are an override test, not required default typography values. [W3C: Understanding Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html)
 - **Images and media:** informative images have an appropriate text alternative; decorative images do not add redundant announcements. Provide captions or alternatives where the content requires them.
 - **Motion:** respect reduced-motion preferences and ensure movement does not carry essential information without another way to perceive it.
 - **Automated checks:** use the project's available accessibility checks (for example, axe integration with Playwright) when appropriate. Review every reported issue and record exceptions rather than suppressing broad regions. Automated tools catch common detectable issues but cannot establish accessibility by themselves. [Playwright: Accessibility testing](https://playwright.dev/docs/accessibility-testing)
@@ -67,6 +68,7 @@ Never report a visual, responsive, or accessibility check as passed unless it wa
 
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [W3C WAI: Understanding SC 1.4.10 Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow)
+- [W3C WAI: Understanding SC 1.4.12 Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html)
 - [Playwright: Accessibility testing](https://playwright.dev/docs/accessibility-testing)
 - [Playwright: Screenshots](https://playwright.dev/docs/screenshots)
 

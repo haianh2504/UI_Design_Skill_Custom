@@ -51,6 +51,7 @@ Use available values; if an important value is missing, proceed with a clearly l
 - Accessibility requirements beyond the baseline.
 - Page-specific SEO constraints not discoverable from the project (for example, indexing restrictions, locale, or metadata requirements).
 - Motion preferences, localization, and content/data examples.
+- When typeface choice or pairing is in scope, the content languages/scripts and representative text with relevant diacritics, numerals, or data; ask only if these are material and still unclear from project sources.
 - Owner-provided good/avoid visual references and design preferences. These are helpful but not required; when absent, derive and label visual directions from project context and let the owner choose before substantial changes.
 
 ## Optional inputs
