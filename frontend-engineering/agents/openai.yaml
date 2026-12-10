@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Engineering"
+  short_description: "Build and optimize frontend systems"
+  default_prompt: "Use $frontend-engineering to review this frontend implementation for performance and data-flow issues."
