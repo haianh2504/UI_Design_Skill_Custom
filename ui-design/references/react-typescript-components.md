@@ -29,7 +29,7 @@ Do not add a component library, styling package, icon set, or animation dependen
 
 Begin with the component's user goal, information, and action. Decide what should attract attention first, what belongs together, and which content must remain readable at different sizes. Use the project's typography, spacing, surface, border, color, and icon roles consistently; avoid adding decoration that does not clarify hierarchy, meaning, brand, or interaction.
 
-For a new shared component or a substantial visual redesign, follow the skill's visual approval gate: present three or four visibly distinct options when the component's appearance or interaction materially affects the decision, then wait for the owner's choice before substantial implementation. Small, explicitly requested refinements can proceed directly.
+For a new shared component or a substantial visual redesign, apply the skill's controlling direction-gate test. Reusing established components and documented patterns does not trigger the gate by itself. If project rules and requirements leave a material visual or interaction choice unresolved, present three or four visibly distinct options and wait for the owner's choice before substantial implementation. Small, explicitly requested refinements can proceed directly.
 
 Show the component in realistic page context as well as in isolation. Use actual project content and representative seed data when available. Review the full component family together so variants and states look related without becoming indistinguishable. Do not assume that adding shadows, gradients, rounded cards, or more colors makes a component better.
 

@@ -13,7 +13,7 @@ The skill uses two context sources:
 - **Project context:** source documents and UI-specific context derived from them, such as routes, pages, user flows, API/data relationships, constraints, and implementation notes.
 - **Design context:** the skill's design references and knowledge, plus any project-specific screenshots or references supplied by the owner.
 
-The owner does not need to arrive with a complete visual direction or design system. Propose those from the two context sources, label them as recommendations, and let the owner choose before substantial implementation.
+The owner does not need to arrive with a complete visual direction or design system. Use the project rules and product requirements to resolve routine choices; propose directions when they leave a material visual choice open or when the owner asks, label them as recommendations, and let the owner choose before substantial implementation.
 
 ## Required inputs
 
@@ -52,7 +52,7 @@ Use available values; if an important value is missing, proceed with a clearly l
 - Page-specific SEO constraints not discoverable from the project (for example, indexing restrictions, locale, or metadata requirements).
 - Motion preferences, localization, and content/data examples.
 - When typeface choice or pairing is in scope, the content languages/scripts and representative text with relevant diacritics, numerals, or data; ask only if these are material and still unclear from project sources.
-- Owner-provided good/avoid visual references and design preferences. These are helpful but not required; when absent, derive and label visual directions from project context and let the owner choose before substantial changes.
+- Owner-provided good/avoid visual references and design preferences. These are helpful but not required; when absent, derive and label recommendations from project context. Ask the owner to choose directions only when a material choice remains unresolved or the owner asks to explore.
 
 ## Optional inputs
 
@@ -67,7 +67,7 @@ Use available values; if an important value is missing, proceed with a clearly l
 2. Do not present this brief as a form the owner must complete. If required information remains missing after inspecting the request, repository, and supplied materials, pause the dependent work and ask up to five concise, grouped questions in one message. Ask only about missing fields; do not ask questions whose answers are already in the sources.
 3. If source documents conflict, identify the conflicting statements and their sources. For a document-analysis request, propose three resolution paths. Do not silently choose a product or API decision.
 4. For an audit-only request, return evidence-based findings and three resolution paths; wait for the owner's choice before editing.
-5. For a new screen/flow or substantial redesign, show three or four visually distinguishable prototype directions and wait for the owner's selection before coding. Small, explicitly requested tweaks can proceed directly.
+5. Apply the skill's controlling direction-gate test. A new screen/flow or substantial redesign does not trigger the gate by itself when project rules and product requirements determine the composition. When a material visual choice remains unresolved, show three or four visually distinguishable prototype directions and wait for the owner's selection before substantial implementation. Small, explicitly requested tweaks can proceed directly.
 6. After an implementation task, review the changed frontend against the approved context, fix in-scope issues, and report which checks actually ran.
 7. Treat responsive behavior as a default requirement. Treat SEO as a default quality goal and apply concrete SEO requirements whenever the UI is public and indexable; for surfaces where indexing does not apply, state that clearly rather than omitting SEO consideration silently.
 
@@ -81,7 +81,7 @@ Use these only for information that remains unknown after source inspection. Ask
 4. **Existing UI evidence:** “For this redesign, component improvement, or review, which route, screenshot, or source file shows the current UI?” Ask only for existing-UI tasks when repository inspection cannot locate it.
 5. **Project-specific constraints:** “Are there any must-follow brand, content, responsive, accessibility, or SEO constraints that are not documented in the project?” Responsive and SEO remain baseline goals even when no extra constraints are supplied.
 
-Visual references and taste preferences are optional. If they are absent, do not ask the owner to invent them; derive and label design recommendations from project context, then present the required directions for selection before substantial implementation.
+Visual references and taste preferences are optional. If they are absent, do not ask the owner to invent them; derive and label recommendations from project context, and present directions only when the controlling gate test says a material choice remains unresolved or the owner asks to explore.
 
 ## No-invention rules
 

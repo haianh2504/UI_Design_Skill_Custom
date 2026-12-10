@@ -29,11 +29,11 @@ This correction loop applies only when implementation or corrections are request
 
 ## Measurable responsive acceptance checks
 
-- No unintended page-level horizontal overflow at the three review widths. A code sample, data table, or other genuinely two-dimensional content may use a clearly bounded local scroll region when preserving its structure is necessary; the rest of the page must still reflow.
+- No unintended page-level horizontal overflow at the three review widths. A code sample, data table, or other genuinely two-dimensional content may use a clearly bounded local scroll region when preserving its structure is necessary; the rest of the page must still reflow. Page-level width alone is not enough: inspect cards, diagrams, and other nested regions for content clipped by fixed sizing or `overflow: hidden`.
 - No text, image, control, or focus indicator is clipped, overlaps another element, or becomes unreadable at the tested widths.
 - Text wraps without colliding with adjacent content; images retain their intended aspect ratio and do not appear broken or stretched.
 - Primary actions remain visible or reachable, distinguishable from neighboring actions, and operable. Where project tokens define spacing and target sizes, use them. Do not invent project tokens to satisfy this check.
-- Navigation, columns, dialogs, and content order adapt without hiding required information or making the primary task unavailable.
+- Navigation, columns, dialogs, and content order adapt without hiding required information or making the primary task unavailable. At breakpoints that visually reorder regions with CSS `order`, grid placement, or similar rules, compare the visual sequence with DOM/accessibility-tree and keyboard order; keep the primary task sequence understandable, or document why a difference is intentional.
 - Inspect one high-risk state in addition to the default state when the change affects it (for example, validation error, long content, loading, empty, or success). Do not repeat unaffected flows at every viewport without a reason.
 - Check reflow at a **320 CSS-pixel equivalent** where assessing WCAG 2.2 Success Criterion 1.4.10. This is a separate accessibility check, not a replacement for the owner's 375/768/1440 review widths. WCAG permits exceptions for content that genuinely requires two-dimensional layout. [W3C: Understanding Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow)
 

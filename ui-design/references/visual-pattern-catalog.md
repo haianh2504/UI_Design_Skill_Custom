@@ -39,7 +39,7 @@ Use this order when an AI consults the catalog. A complete-looking palette must 
 
 For these records, use **high** confidence only for a claim directly checked in the cited source or measured for the stated pair; use **medium** for a repository author's explicit recommendation or a synthesis with a clear rationale; use **low** for project fit that depends on missing or unconfirmed context. Mark unmeasured/unverified claims separately; do not turn “not checked” into low-confidence evidence or a pass.
 
-For a new screen or substantial redesign, use the chosen references to produce the project's required distinct directions; do not simply output the top three rows from this catalog. A palette reference is never owner approval.
+When the skill's controlling direction-gate test requires options, use the chosen references to produce distinct directions; do not simply output the top three rows from this catalog. A palette reference is never owner approval.
 
 ## Layout patterns
 
@@ -149,6 +149,7 @@ USWDS demonstrates the useful distinction between a broad color family and a sma
 
 For each direction, name the layout, style, and palette separately, and include a visible wireframe at minimum so the owner can compare before choosing. Use a rendered or clickable prototype when interaction or visual treatment materially affects the choice. Keep viewport and content assumptions comparable across options. If a visual artifact cannot be produced, explain why and do not call text-only options decision-ready. Then describe:
 
+- Follow the optional art-direction fields in the [visual-language direction card](visual-language.md#direction-card); do not require a fixed signature motif.
 - Why the combination fits the product, users, content, and task.
 - What the user will notice first and how the primary action is found.
 - How the layout changes on a phone and what the reading/focus order is.

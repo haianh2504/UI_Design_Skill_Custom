@@ -16,8 +16,8 @@ For palette decisions, open [color-palette-composition.md](color-palette-composi
 
 1. **Read the project context.** Inspect relevant product documents, routes, real content, current UI, frontend source, and existing tokens or component rules. Follow [intake-brief.md](intake-brief.md); do not ask the owner to repeat information already present.
 2. **State the visual problem.** Summarize the screen's user, primary task, content hierarchy, and any design constraints. Separate established facts from gaps and recommendations.
-3. **Choose the right amount of exploration.** For a new screen or flow, a new shared component, or a substantial visual redesign of a screen or component, prepare the three or four visually distinguishable directions required by the intake brief. A small, clearly specified tweak can proceed without this gate.
-4. **Make each direction visible.** For new screens/flows and substantial redesigns, include a visual artifact for every proposed direction so the owner can compare before choosing: a low-fidelity wireframe is the minimum; use a clickable or rendered prototype when interaction or visual treatment affects the decision. Keep the viewport and content assumptions comparable across directions. If a visual artifact cannot be produced, explain the concrete limitation and do not present the text-only options as decision-ready. Explain how layout, density, type roles, color roles, imagery, and motion support the product and task. Record project-fixed dimensions separately from proposed choices. Values such as fonts, colors, and spacing are project-specific proposals unless found in the source.
+3. **Choose the right amount of exploration.** Apply the skill's controlling direction-gate test: after project rules, product requirements, and approved decisions are applied, does a materially different hierarchy, layout, visual language, or shared interaction treatment still need to be chosen, or did the owner ask to explore? If not, follow the established patterns and skip the gate. A new screen/flow, new shared component, or substantial visual redesign is not an automatic trigger when existing rules determine the composition. When the gate applies, prepare three or four visually distinguishable directions. A small, clearly specified tweak can proceed without this gate.
+4. **Make each direction visible.** When the gate applies, include a visual artifact for every proposed direction so the owner can compare before choosing: a low-fidelity wireframe is the minimum; use a clickable or rendered prototype when interaction or visual treatment affects the decision. Keep the viewport and content assumptions comparable across directions. If a visual artifact cannot be produced, explain the concrete limitation and do not present the text-only options as decision-ready. Explain how layout, density, type roles, color roles, imagery, and motion support the product and task. Record project-fixed dimensions separately from proposed choices. Values such as fonts, colors, and spacing are project-specific proposals unless found in the source.
 5. **Wait for the owner's choice before substantial implementation.** Preserve the selected direction in project context or handoff notes so implementation and later pages can follow it.
 6. **Review the rendered result.** Use the available browser or visual evidence when possible. Report what was inspected and what remains unchecked; do not score or claim a visual check that did not happen.
 
@@ -134,6 +134,22 @@ Review separately whether (a) hue, tonal, and saturation relationships create a 
 - Treat common AI-generated patterns as review signals, not banned components. Repeated cards, arbitrary gradients, decorative labels, excessive pills, or identical page structures are problems when they lack a product reason or weaken hierarchy.
 - A direction should be recognizable and meaningfully different from its alternatives. Compare relevant dimensions using the prototype difference check below; do not force every dimension to change when project constraints already fix it.
 
+### Context-led art direction
+
+Art direction gives a product a fitting visual character. It does not mean adding decoration to every screen or choosing an industry stereotype. Use one context brief: product domain, audience, primary task, typical usage (frequency and mode), scope (one screen, one flow, or a product-wide system), and established brand or design rules. Use information available in project sources; do not treat an undocumented promise or personality as a required input. A broad label such as “education,” “finance,” or “health” is not enough to select a style.
+
+For a new direction or a substantial visual refresh:
+
+1. State a short visual premise that connects a product quality or task need supported by the brief to the intended experience. Mark it as a recommendation when the project has not approved it; do not invent brand attributes.
+2. Consider visual means that could express that premise or improve the task: composition and density, type roles, color relationships, imagery or illustration, surface and shape, data treatment, or motion and interaction. Use only the choices that earn their place for this scope; an expressive departure, decorative cue, or “signature element” may be absent.
+3. Match the system to the product's scale. A focused screen can remain restrained or use contextually useful choices; a broader product should make any chosen character repeatable through relevant tokens and patterns rather than giving each page unrelated flair.
+4. Keep established rules, content hierarchy, and interaction meaning intact. More expressive treatment is appropriate when it fits the audience and task; a quiet operational surface may be the more distinctive and useful choice. Keep motion optional, purposeful, and compatible with reduced-motion needs.
+5. Explain which design choices carry the premise and what remains restrained. Do not present a familiar pattern, color association, reference brand, or visual flourish as proof of product fit.
+
+For each direction, show enough of its context and visual system to make the choice reviewable: premise, fit to users/task/scope, restrained choices, layout and density, type and color roles, relevant imagery/motion, project-fixed dimensions, pairwise differences, and trade-offs. A title, short pitch, sequence sketch, and trade-off alone are not a complete direction card. Keep the comparison concise, but do not omit a dimension that is materially different or project-fixed. When a proposed typeface is used with non-English content, record the language/glyph check or explicitly mark it unchecked; see [typography-and-font-pairing.md](typography-and-font-pairing.md).
+
+Use the owner's Functional Minimal preference as a starting point for most projects, not as a style ceiling. If the context supports another level of expression, recommend it with evidence and let the owner choose when the direction gate applies. If no expressive departure improves product fit or task clarity, keep the restrained direction and say why. Use the unrelated-product question as a diagnostic, not a pass/fail rule: if a premise could fit elsewhere, decide whether the restrained treatment still serves this product and task. If it does, retain it; if a more specific choice would improve fit, ground that choice in actual content or user work rather than adding arbitrary decoration. Extract principles from references, not their identity or distinctive composition.
+
 ### Prototype difference check
 
 Before showing three or four directions, compare each pair in a small matrix. Use only dimensions relevant to the screen:
@@ -147,7 +163,7 @@ As a practical heuristic, a pair should differ in at least two meaningful dimens
 
 ### Component states
 
-For component design or redesign, identify the states that apply to the component and the requested flow. Consider resting, hover/focus, active/selected, disabled, loading, empty, success, and error where relevant; do not require every state for every component. Show or describe the applicable states and note briefly why an apparently relevant state does not apply. For forms, keep the label, input, help, and validation feedback visually connected. Follow [responsive-accessibility.md](responsive-accessibility.md) for the responsive and accessibility review of those states.
+For component design or redesign, identify the states that apply to the component and the requested flow. Consider resting, hover/focus, active/selected, disabled, loading, empty, success, and error where relevant; do not require every state for every component. Show or describe the applicable states and note briefly why an apparently relevant state does not apply. When a shared style override can affect multiple component variants or states, inspect each affected variant/state and each visible foreground/background pair in the rendered result; do not assume a base selector is safe for secondary, disabled, or feedback treatments. For forms, keep the label, input, help, and validation feedback visually connected. Follow [responsive-accessibility.md](responsive-accessibility.md) for the responsive and accessibility review of those states.
 
 ## Direction card
 
@@ -157,8 +173,10 @@ Use a compact card for each proposed direction so the owner can compare them:
 Name and status: AI recommendation / owner-approved
 Visual thesis:
 Why it fits this product, users, and task:
+Distinctive choices, if any, and what remains restrained (do not repeat layout/type details below):
 Layout and density:
 Typography and color roles:
+Language/glyph suitability: checked in rendered content / unchecked / not applicable
 Imagery, icons, and motion:
 Visual artifact: wireframe / rendered prototype / clickable prototype + location or preview
 Project-fixed dimensions:
@@ -168,6 +186,9 @@ References and transferable principles:
 ```
 
 State any unresolved decisions. Never describe a proposal as an existing brand rule, token, or owner preference.
+For typography, “checked” means the actual content language and needed characters were rendered and inspected as described in [typography-and-font-pairing.md](typography-and-font-pairing.md); a font metadata/specimen lookup alone is not a rendered glyph check. Use “unchecked” when the check did not happen.
+
+If an artifact includes a responsive layout or describes mobile trade-offs, inspect the narrow state it claims to support using [responsive-accessibility.md](responsive-accessibility.md) before presenting it. If it is only a desktop wireframe or has not been rendered, label that scope clearly; do not imply mobile behavior was checked.
 
 ## Review checklist
 
@@ -176,6 +197,8 @@ Answer these questions for the scope actually reviewed. Tie each answer to a scr
 - What should the user notice or do first? Does the screen support that priority?
 - Are related items grouped clearly, and does the density fit the task?
 - Do type roles, color, imagery, and component treatments support the actual content and task?
+- If the direction could fit another product unchanged, does its restrained treatment still serve this product and task? If not, is any added character grounded in real content or user work?
+- Is any expressive treatment doing useful work, or is it present only to make the screen look more decorated?
 - Are the proposed directions meaningfully different? If not, are project-fixed dimensions the reason?
 - Are existing project rules and owner-approved decisions preserved?
 
