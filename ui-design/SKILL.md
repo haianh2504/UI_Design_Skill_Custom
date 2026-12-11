@@ -38,17 +38,20 @@ Several modes can apply in one task. Separate planning, approval, implementation
 3. For other work, establish the target, product/user goal, platform, relevant source context, and existing UI evidence. Read [references/intake-brief.md](references/intake-brief.md) when information is missing, needs classification, or a question may be needed; ask only when the missing answer could change the result.
 4. Distinguish source-backed facts, owner-approved decisions, AI recommendations, assumptions, and unresolved questions. Do not invent user needs, product behavior, API fields, content, data, or technical constraints.
 
+For multi-source project work, run `python3 <skill-root>/scripts/prepare_context.py --mode <selected-mode> --project-root <project-root> [--target <relative-path>]` after choosing the work mode. Pass `--target` whenever the request identifies a screen, component, or file; this prioritizes it and limits source suggestions to close siblings plus mode-relevant documents. Read only the sources needed for the request; the script indexes paths and does not establish what those sources mean. Skip it for a small, fully specified edit.
+
 When project sources conflict, cite the conflicting statements and their sources, explain the frontend impact, and propose three resolution paths. Do not silently decide a product or API question. For context work, trace routes, screens, user flows, relevant data/API relationships, constraints, and open decisions back to their source.
 
 For project-context/document-generation requests, read [references/project-context-generation.md](references/project-context-generation.md) before producing files. Treat the available README, BRD/PRD, use cases, API contract, and seed data as business and technical evidence; inspect the current frontend as well. When the user asks for a UI context/document package, create or update the applicable project files instead of returning only a chat summary. Do not modify backend/API/schema/seed sources.
 
 ## Visual direction and approval
 
-Read only the visual references needed for the current decision. Use [references/visual-language.md](references/visual-language.md) when proposing a direction or diagnosing hierarchy. Read [references/visual-pattern-catalog.md](references/visual-pattern-catalog.md) only when comparing styles, layouts, or colors and no existing project direction resolves the choice. Check [references/taste-and-examples.md#owner-approved-preferences](references/taste-and-examples.md#owner-approved-preferences) when the direction is open; read the full reference only when inspecting a supplied design source or updating preferences.
+Read only the visual references needed for the current decision. Use [references/visual-language.md](references/visual-language.md) when proposing a direction, diagnosing hierarchy, or carrying out a localized creative refinement such as “a little more character” or “more polished”; for small edits, use only the relevant guidance and retain the small-edit scope. Read [references/visual-pattern-catalog.md](references/visual-pattern-catalog.md) only when comparing styles, layouts, or colors and no existing project direction resolves the choice. Check [references/taste-and-examples.md#owner-approved-preferences](references/taste-and-examples.md#owner-approved-preferences) when the direction is open; read the full reference only when inspecting a supplied design source or updating preferences.
 
 - When a task asks you to choose or review typefaces, read [references/typography-and-font-pairing.md](references/typography-and-font-pairing.md). Treat its examples as candidates, not defaults, and check the actual language and glyph coverage. For resizing, spacing, reflow, and accessibility checks, use [references/responsive-accessibility.md](references/responsive-accessibility.md).
 
 - When proposing or reviewing a palette, also read [references/color-palette-composition.md](references/color-palette-composition.md) for hue/tonal composition, screen-region role mapping, evidence boundaries, and separate aesthetic/accessibility checks.
+- When a component-state task adds, changes, or reviews color treatment—especially for hover or pressed—read [references/color-palette-composition.md](references/color-palette-composition.md) and apply its color-role, hierarchy, and state-pair checks together with the component state contract.
 
 - Use existing project rules and owner-approved decisions first. Functional Minimal is the owner's starting preference for most projects, not a ceiling on appropriate expression. For open directions or substantial visual refreshes, read [the context-led art direction guidance](references/visual-language.md#context-led-art-direction) and ground the visual premise in the product domain, audience, primary task, usage, scope, and established system. Keep operational screens task-first and honor brand, language, and accessibility needs. Do not require a fixed motif, accent, illustration, or motion treatment, and do not copy the screenshot's dashboard structure or exact tokens by default.
 - If the user has not supplied a visual direction, derive a recommendation from product context and the existing UI. Label it as an AI recommendation.
@@ -60,7 +63,7 @@ Read only the visual references needed for the current decision. Use [references
 - Include a visible artifact for every proposed direction: at minimum a low-fidelity wireframe; use a rendered or clickable prototype when interaction or visual treatment materially affects the choice. If visual artifacts cannot be produced, explain why and do not present text-only choices as decision-ready.
 - At the direction-confirmation point, state the number of options, what artifact the user will compare, and that substantial implementation will wait for their selection. When no gate applies to a new screen, flow, or feature in an existing app, state briefly that the established visual language resolves the choices.
 - Explain how each direction fits the user, task, and content, and state its main trade-off. Do not pass proposed tokens or preferences off as existing project rules.
-- For components, describe or implement only the states relevant to the task. Consider rest, focus/hover, active/selected, disabled, loading, empty, success, and error where they apply. Treat a form field's label, input, validation/error feedback, and any hint/help as one unit; do not specify or review the input alone.
+- For components, describe or implement only the states relevant to the task. Consider rest, hover, focus-visible, pressed, selected, disabled, loading, empty, success, and error where they apply; keep hover distinct from keyboard focus and pressed distinct from persistent selection. Follow the state-contract guidance in [references/visual-language.md](references/visual-language.md#component-states). Treat a form field's label, input, validation/error feedback, and any hint/help as one unit; do not specify or review the input alone.
 
 ## Responsive, accessibility, and SEO
 
@@ -156,7 +159,15 @@ After an implementation task, prepare or update an agent handoff when requested 
 
 ## Verification and reporting
 
-Use checks that fit the task and the tools available. Do not claim a build, test, browser review, screenshot inspection, responsive/accessibility review, or SEO verification passed unless it actually ran and its relevant output was examined. For UI work, report:
+Use checks that fit the task and the tools available. Do not claim a build, test, browser review, screenshot inspection, responsive/accessibility review, or SEO verification passed unless it actually ran and its relevant output was examined.
+
+### Goal-to-result review
+
+- Before acting, derive concise success criteria from the user's requested outcome, constraints, and exclusions. Keep them implicit for trivial requests; for multi-step or implementation work, state them briefly or include them in the plan. Distinguish explicit criteria from inferred assumptions, and surface assumptions when they could materially change the result.
+- Before reporting completion, make a fresh pass from the original goal to the delivered result. Check each criterion against the actual answer, artifact, source, or runnable behavior as appropriate; completing the planned steps alone does not prove the goal was met.
+- Where a criterion can be checked, fix an in-scope failure and recheck the affected result. Otherwise report it as met, partial, blocked, or not verified, with the evidence and limits. Keep source, automated, rendered, and runtime evidence distinct; do not imply that one proves another.
+
+For UI work, report:
 
 - Files/routes and the user-visible behavior changed or reviewed.
 - Project sources and approved direction followed.
@@ -173,6 +184,7 @@ For audit-only work, do not edit. For a build task, make in-scope corrections an
 - [ ] Did I respect the visual approval gate and keep changes within frontend scope?
 - [ ] When art direction was in scope, did its character fit the domain, audience, task, and project scale without forcing a decorative signature?
 - [ ] Did I include the selected mode's required output sections and report responsive, applicable accessibility/SEO checks, evidence, and limits accurately?
+- [ ] Did I compare the delivered result against the user's goal and success criteria, and identify any partial, blocked, or unverified items with evidence?
 - [ ] Did I leave audit-only work unedited and provide a clear handoff when another agent will continue?
 - [ ] Was review effort proportionate to the change, with a fresh final check for substantial UI work and an independent review when it was useful and available?
 - [ ] If browser access was denied, did I avoid alternate-surface workarounds and keep render evidence marked blocked until an authorized screenshot or preview was available?

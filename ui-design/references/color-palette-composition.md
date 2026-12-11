@@ -21,6 +21,22 @@ Open this reference when proposing a palette, reviewing color hierarchy, or mapp
 6. **Keep task hierarchy intact.** The primary action should be easy to find. Watch for a dark code block, saturated banner, selected answer, and CTA competing at the same visual weight. Do not impose 60/30/10 or another fixed area ratio on a UI; proportions are a composition choice that must be judged on the rendered screen.
 7. **Review appearance and accessibility separately.** First inspect the full composition at representative viewports; compare grouping, hierarchy, tonal steps, temperature, chroma, and area distribution, including a grayscale view. Then check every actual text and non-text foreground/background pair, interaction state, keyboard focus, and non-color cue against the applicable accessibility criteria. Record exact tested pairs; a few successful pairs are not a conformance claim.
 
+## Interactive state color ramps
+
+Use this when a component changes color on hover or press. Treat the resting action color as the anchor for a small, role-based state ramp rather than choosing each state as an isolated swatch. If the project has no approved action-color role, propose and resolve one from screen context before deriving its states.
+
+- Start with the approved primary-action role and its foreground. Derive hover and pressed candidates from the same approved action family or documented semantic progression; tune hue, value/lightness, chroma, and temperature together. A tonal step may change lightness while keeping hue and chroma coherent, but do not apply an unexplained generic darkening or invent unrelated hex values.
+- Make hover perceptible as pointer feedback and pressed perceptibly distinct from hover as momentary activation feedback. Judge both steps beside the resting state and nearby secondary actions; no fixed hue, lightness delta, or palette formula guarantees a clear result.
+- Keep focus as an independent focus-indicator role, outside the action-color ramp. Preserve the ring over hover/pressed and check it against the ring's actual adjacent surface as well as the component fill. Do not borrow a decorative counterpoint or success/warning/error color for hover or pressed merely to add contrast, unless the project explicitly assigns that value a separate interaction role; do not infer that role from its decorative/status use.
+- Record the role, token/value, provenance, and text/border/focus pair for each applicable state. Mark unchanged or inapplicable properties; label unapproved state values as proposed. Check the actual rendered component and its surrounding hierarchy, then review palette harmony and accessibility as separate questions.
+
+| State | Surface role and token/value | Foreground | Border or non-colour cue | Focus/adjacent surface | Provenance and role rationale |
+|---|---|---|---|---|---|
+| Rest | Primary action | On-action text/icon |  |  |  |
+| Hover | Related action tone |  |  |  |  |
+| Pressed | Distinct activation tone |  |  |  |  |
+| Focus-visible | Keep the current action surface; use the separate focus role |  |  | Focus ring against its actual surrounding surface |  |
+
 ## Common failure patterns
 
 - **Counterpoint confetti:** a high-contrast or highly saturated opposite hue appears only as a tiny dot, so it reads as decoration rather than contributing to the composition.

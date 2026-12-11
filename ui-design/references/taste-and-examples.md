@@ -2,7 +2,7 @@ Open this file when inspecting a visual reference or design source, or when reco
 
 # Taste and Examples
 
-Status: Phase 2 source register, preference workflow, supplemental research references, and three limited candidate examples are approved within the evidence limits recorded here. Candidate pages remain examples for analysis, not owner-selected visual preferences. Owner-approved background and clean/minimal presentation preferences are recorded below; neither defines a fixed palette or mandatory screen template.
+Status: Phase 2 source register, preference workflow, supplemental research references, and three limited candidate examples are approved within the evidence limits recorded here. Candidate pages remain examples for analysis, not owner-selected visual preferences. Owner-approved background, clean/minimal presentation, and localized-refinement preferences are recorded below; none defines a fixed palette or mandatory screen template.
 
 Open this file when checking a design source, inspecting a supplied visual reference, or updating the owner's approved visual preferences.
 
@@ -13,6 +13,8 @@ Open this file when checking a design source, inspecting a supplied visual refer
 **Owner-approved clean/minimal presentation preference (2026-12-09):** start most projects from a Functional Minimal / Clean Product UI direction: light or white surfaces, subtle cool-neutral borders, legible sans-serif hierarchy, clear grouping and alignment, measured spacing, and restrained color used mainly for real interaction or status meaning. The supplied dashboard image is a presentation reference, not a universal screen template: use KPI cards, filters, tables, and forms only when the product task calls for them. Exact font families, palette values, spacing, and density remain project-specific and must be checked against brand, language, accessibility, and existing product evidence.
 
 **Owner-approved art-direction principle (2026-12-10):** a clean layout can feel bland when its visual character is repeated without regard to the product. Adapt aesthetic expression to the product's domain, audience, task, usage, and scale. This is a context-setting principle, not approval of a new global style or a requirement to add decoration; retain Functional Minimal as a starting preference for most projects and depart from it only when project evidence supports the direction.
+
+**Owner-approved localized-refinement example (2026-12-11):** the owner liked the A homepage prototype's restrained amber highlight on the main heading paired with a pill-shaped primary CTA and a decorative arrow. Reuse the balance—one clear expressive detail on the heading coordinated with a distinctive main action—only when it fits the current product and design system. This example does not make amber, pill buttons, arrows, or heading highlights global defaults.
 
 The owner prefers Inter and Poppins as the first font families to consider across projects, especially English-language projects; this does not require using both together or force them when a project's brand, stack, language coverage, or task calls for another choice. For non-English content, recheck script/glyph coverage before applying this preference. No fixed font pairing or role assignment is approved. No global spacing scale, density, motion preference, or full palette is recorded here. When these are unspecified, use current project documents and UI, label proposals, and let the owner choose before substantial changes.
 

@@ -41,8 +41,8 @@ For each relevant component, record in `UI_COMPONENTS_SPEC/components/<component
 - Anatomy and hierarchy: named regions, labels, actions, icons, and content order.
 - Variants and sizes grounded in project use cases, with differences in behavior as well as appearance.
 - Interaction contract: trigger, keyboard and pointer behavior, resulting state, and feedback.
-- Applicable states, such as default, focus, hover, active/selected, disabled, loading, empty, success, or error. Include only states meaningful to this component.
-- Responsive behavior, accessibility semantics, focus behavior, and reduced-motion considerations.
+- A state matrix for applicable states and relevant combinations, following [visual-language.md#component-states](visual-language.md#component-states): trigger; visual treatment for applicable or changed foreground/background/border/icon/focus/elevation properties; token provenance; required non-colour cue; and transition intent. Mark unchanged or inapplicable properties; keep hover, focus-visible, pressed, and selected distinct.
+- Responsive behavior, accessibility semantics, focus behavior, and reduced-motion end state. Do not invent duration, easing, or choreography unless specified by an existing project token or an approved motion spec.
 - Data/prop needs, examples in a real page, source evidence, decisions, and unresolved questions.
 
 Keep foundations (type roles, color roles, spacing, surfaces, borders, focus, elevation, icon style, motion) in `UI_COMPONENTS_SPEC/foundations.md`. Mark every value as source-backed, owner-approved, or proposed. Do not duplicate the project's full design system when a source file already owns it; link to that source.
