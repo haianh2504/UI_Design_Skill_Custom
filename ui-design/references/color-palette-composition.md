@@ -43,6 +43,10 @@ Open this reference when proposing a palette, reviewing color hierarchy, or mapp
 
 For a component-specific application, use [Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette) as one example of assigning tonal steps to UI jobs, [Carbon Color](https://www.carbondesignsystem.com/building-blocks/foundations/color/overview) for one layered, role-based theme example, and [Primer Primitives](https://github.com/primer/primitives) for base scales separated from functional tokens. These sources help structure decisions; they do not choose the product's visual identity.
 
+### Name roles before choosing values
+
+Material Design 3 documents paired semantic roles such as `primary` / `on-primary`, `primary-container` / `on-primary-container`, `surface` / `on-surface`, and `outline` / `outline-variant`. Its guidance is useful for keeping a fill's intended foreground and surface layers explicit; its role names and mappings are Material-specific. Treat every proposed foreground/background pairing as a candidate that still needs to be checked against the applicable WCAG criterion. Material's page describes its own accessible pairs as a 3:1 minimum; do **not** apply that figure as the WCAG minimum for ordinary text. Use 4.5:1 for normal text, 3:1 for large text under WCAG 2.2 SC 1.4.3, and 3:1 for applicable non-text information under SC 1.4.11. The exact tested pairs and limits belong in the screen-specific role map, not in a broad palette label.
+
 ## Sources and limits
 
 | Source | What it can support | Limit |
@@ -54,5 +58,6 @@ For a component-specific application, use [Radix Colors](https://www.radix-ui.co
 | [NN/g: Visual Hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) | UX guidance for attention and hierarchy using visual properties | Does not establish a universal palette or fixed chroma count |
 | [Radix Colors: Composing a Palette](https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette) | Official design-system example of scales, tinted neutrals, and semantic UI roles | Radix-specific scale/role guidance; not a finished product direction |
 | [IBM Carbon: Color](https://www.carbondesignsystem.com/building-blocks/foundations/color/overview) | Official example of role-based colors, neutral layers, and theme tokens | Carbon's values and assignments belong to Carbon/IBM |
+| [Material Design 3: Color roles](https://m3.material.io/styles/color/roles) | Official example of paired `on-*` foreground roles, accent priority, and layered surface roles that can stay mapped to the same regions across breakpoints | Material's roles and contrast claims are system-specific; its stated 3:1 pairing minimum is not a substitute for WCAG text contrast criteria |
 | [Primer Primitives](https://github.com/primer/primitives) | GitHub design-system example separating base scales and functional tokens | Primer naming, values, and mode choices are system-specific |
 | [W3C WCAG 2.2, 1.4.3 Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | Normative contrast criteria for text and relevant non-text visuals | Contrast conformance says nothing about aesthetic harmony or user preference |

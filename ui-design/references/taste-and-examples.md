@@ -103,7 +103,7 @@ Add an entry only after the owner explicitly selects or describes it. For the ge
 
 ## Inspected visual examples
 
-These are candidate examples inspected in a browser on 2026-12-06. Their observations are limited to the page or embedded sample visible during that inspection. They are not owner-approved visual preferences or component specifications. The records below do not claim a complete responsive or state audit. Before using an example as detailed implementation evidence, record the exact section/component, viewport and visible state, structural/behavioral observations, responsive checks (or state not checked), and what must not transfer. If those details are unavailable, keep the example as a limited candidate and use only its stated transferable principle.
+These are candidate examples inspected in a browser on the dates recorded below. Their observations are limited to the page or embedded sample visible during that inspection. They are not owner-approved visual preferences or component specifications. The records below do not claim a complete responsive or state audit. Before using an example as detailed implementation evidence, record the exact section/component, viewport and visible state, structural/behavioral observations, responsive checks (or state not checked), and what must not transfer. If those details are unavailable, keep the example as a limited candidate and use only its stated transferable principle. Portfolio placement, likes, and view counts do not establish product usability, conversion, popularity across users, or accessibility.
 
 ### GOV.UK Question Pages
 
@@ -134,6 +134,36 @@ These are candidate examples inspected in a browser on 2026-12-06. Their observa
 - **Transferable principle:** a truthful product view can demonstrate a product's structure and use more concretely than unrelated decorative imagery.
 - **Fit and trade-off:** useful when the interface itself is part of the product's value and a representative view is available. A screenshot can become too small or decorative if it does not show the user's real task.
 - **Do not copy:** Linear's dark aesthetic, exact workspace, or assume the screenshot alone explains product value.
+
+### Language Learning Dashboard — Nixtio
+
+- **URL:** [Dribbble shot](https://dribbble.com/shots/26946131-Language-Learning-Dashboard)
+- **Status:** inspected candidate; inspiration, not tested.
+- **Inspected:** 2026-12-10; shot detail and embedded dashboard image visible in the browser.
+- **Observable evidence:** the image combines a performance chart, progress summaries, course recommendations, and student comparisons in a dashboard shell; a large promotional scene frames the desktop screen.
+- **Transferable principle:** for an at-a-glance learner home, distinguish the next course/action from supporting progress and comparison data; use hierarchy and grouping so charts do not compete with the learner's next step.
+- **Fit and trade-off:** candidate for evaluating a learning dashboard with both next-step and progress needs. The dense desktop composition and promotional framing may not fit a learner who only needs to resume one lesson; mobile behavior and chart alternatives were not checked.
+- **Do not copy:** the brand, image, exact dashboard arrangement, or any implied usability from the portfolio presentation or its engagement counters.
+
+### Wonderkids Education Landing Page UI Kit — Paperpillar
+
+- **URL:** [Dribbble shot](https://dribbble.com/shots/24948322-Wonderkids-Education-Landing-Page-UI-Kit)
+- **Status:** inspected candidate; inspiration, not tested.
+- **Inspected:** 2026-12-10; shot detail and visible landing-page composition.
+- **Observable evidence:** a purple hero field, oversized headline, tilted product preview, and smaller feature cards create an expressive promotional composition; supporting sections appear behind the main preview.
+- **Transferable principle:** a marketing page may use one dominant statement and one truthful product preview, with secondary feature examples supporting the promise rather than competing with it.
+- **Fit and trade-off:** a candidate for a playful, child-focused product story when the brand and audience support that tone. The angled preview and saturated field take space and need separate mobile and contrast review.
+- **Do not copy:** the violet/yellow identity, illustration style, exact hero layout, or claims about reading/conversion performance.
+
+### SaaS Analytics Platform Dashboard — Zajno
+
+- **URL:** [Dribbble shot](https://dribbble.com/shots/27663724-SaaS-Analytics-Platform-Dashboard)
+- **Status:** inspected candidate; inspiration, not tested.
+- **Inspected:** 2026-12-10; shot detail, creator's written description, and dashboard image.
+- **Observable evidence:** the creator describes an almost-white canvas, saturated blue accent, navy contrast, rounded components, and spacing intended to help organize a data-heavy view; the shown screen uses several metrics and chart regions.
+- **Transferable principle:** a dense workspace can use neutral layers and repeated component shapes to organize information while reserving stronger color for key accents; verify chart meaning through labels and shape/position rather than color alone.
+- **Fit and trade-off:** candidate for reviewing visual organization in a data-heavy SaaS view. The shot describes the creator's intent, not measured outcomes; actual mobile, keyboard, data, and contrast states were not checked.
+- **Do not copy:** the creator's colors, rounded geometry, specific chart/card layout, or the stated design intent as proof that the interface reduces cognitive load.
 
 ## Rejected or avoid references
 

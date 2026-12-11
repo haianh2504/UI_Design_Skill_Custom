@@ -30,6 +30,7 @@ The planned skill uses two context sources:
 
 - [`docs/create_custom_skill.md`](docs/create_custom_skill.md) — the supplied phase-based build guide. Use it as process context; the owner's decisions in the conversation define the skill's scope.
 - [`docs/oil-ui-comparison-review.md`](docs/oil-ui-comparison-review.md) — source-fit decisions, self-review of AI workflow risks, confidence limits, and a small behavioral evaluation prompt set.
+- [`docs/design-reference-research-review.md`](docs/design-reference-research-review.md) — primary-source checks, Muse's research contribution, reference updates, and prototype interaction/responsive/contrast review.
 - [`USE_CASES.md`](USE_CASES.md) — approved use-case inventory, MVP, scope boundaries, and priority scores.
 - [`ui-design/references/intake-brief.md`](ui-design/references/intake-brief.md) — Phase 1 intake contract draft.
 - [`ui-design/references/project-context-generation.md`](ui-design/references/project-context-generation.md) — source authority, traceability, seed-data use, and rules for generating frontend-specific context files.
@@ -46,6 +47,7 @@ The planned skill uses two context sources:
 - [`ui-design/references/visual-pattern-catalog.md`](ui-design/references/visual-pattern-catalog.md) — bounded context-to-direction guide for common styles, layout patterns, and concept-only palettes; none is a project default.
 - [`ui-design/references/taste-and-examples.md`](ui-design/references/taste-and-examples.md) — source register, preference workflow, and three limited candidate examples; records the owner's clean/minimal starting preference, not a fixed layout or palette.
 - [`prototypes/learner-mission-quiz.html`](prototypes/learner-mission-quiz.html) — isolated, interactive prototype used to exercise the selected lesson-and-quiz flow; its lesson and quiz content is illustrative, not approved product content.
+- [`prototypes/research-inspired-ui-directions.html`](prototypes/research-inspired-ui-directions.html) — three source-informed visual studies for a learner home, editorial lesson, and SaaS workspace; illustrative and not an approved product direction.
 
 ## Build principles
 
