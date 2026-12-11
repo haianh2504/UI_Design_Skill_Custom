@@ -38,8 +38,6 @@ Several modes can apply in one task. Separate planning, approval, implementation
 3. For other work, establish the target, product/user goal, platform, relevant source context, and existing UI evidence. Read [references/intake-brief.md](references/intake-brief.md) when information is missing, needs classification, or a question may be needed; ask only when the missing answer could change the result.
 4. Distinguish source-backed facts, owner-approved decisions, AI recommendations, assumptions, and unresolved questions. Do not invent user needs, product behavior, API fields, content, data, or technical constraints.
 
-For multi-source project work, run `python3 <skill-root>/scripts/prepare_context.py --mode <selected-mode> --project-root <project-root> [--target <relative-path>]` after choosing the work mode. Pass `--target` whenever the request identifies a screen, component, or file; this prioritizes it and limits source suggestions to close siblings plus mode-relevant documents. Read only the sources needed for the request; the script indexes paths and does not establish what those sources mean. Skip it for a small, fully specified edit.
-
 When project sources conflict, cite the conflicting statements and their sources, explain the frontend impact, and propose three resolution paths. Do not silently decide a product or API question. For context work, trace routes, screens, user flows, relevant data/API relationships, constraints, and open decisions back to their source.
 
 For project-context/document-generation requests, read [references/project-context-generation.md](references/project-context-generation.md) before producing files. Treat the available README, BRD/PRD, use cases, API contract, and seed data as business and technical evidence; inspect the current frontend as well. When the user asks for a UI context/document package, create or update the applicable project files instead of returning only a chat summary. Do not modify backend/API/schema/seed sources.
@@ -160,6 +158,28 @@ After an implementation task, prepare or update an agent handoff when requested 
 ## Verification and reporting
 
 Use checks that fit the task and the tools available. Do not claim a build, test, browser review, screenshot inspection, responsive/accessibility review, or SEO verification passed unless it actually ran and its relevant output was examined.
+
+### Automatic per-task review
+
+For every project task that inspects or changes UI files, use [`scripts/task_review.py`](scripts/task_review.py) automatically; the user should not need to invoke it. This is a per-task scope/diff check, not the benchmark runner `scripts/evaluate_behavior.py`.
+
+1. Before inspecting or editing project files, choose the work mode from the table above and identify the target file or smallest allowed output directory. Start a baseline:
+
+   ```bash
+   python3 <skill-root>/scripts/task_review.py start --project-root <project-root> --mode <audit|context|design|implementation|small-edit|component> --scope <relative-file-or-directory> [--scope <another-relative-path>] [--expect-changes]
+   ```
+
+   Map project context/handoff to `context`, new visual explorations to `design`, code changes to `implementation` or `component`, specified copy/layout changes to `small-edit`, and read-only reviews to `audit`. Use `--expect-changes` only when the user requested an implementation or artifact update. Include every intended output path in `--scope`; choose a directory when the exact generated filenames are not known yet. Save the returned `task_id` for the finish step. The helper snapshots existing dirty files too, so unrelated work already present before the task is not attributed to this task.
+2. After the requested work and before the completion response, run:
+
+   ```bash
+   python3 <skill-root>/scripts/task_review.py finish --project-root <project-root> --task-id <task_id>
+   ```
+
+3. Read the complete JSON result. Fix any in-scope failure and rerun `finish`; review every changed path against the declared scope and the user's criteria. `audit_read_only` must pass for audit-only work. A `review-required` status means a scope or non-Git check still needs agent judgment; it is not a pass.
+4. Then perform the semantic goal-to-result review below and task-appropriate source, browser, accessibility, or runtime checks. The helper cannot decide whether the UI is good, whether requirements are met, or whether a rendered claim is true. Report its check result separately from those reviews.
+
+If the project is not a Git worktree, the helper snapshots the project files while skipping common generated directories and files larger than 10 MB. If the project cannot be read, the script is unavailable, or a task ends before a baseline can be started, say so and perform the existing manual self-check; never claim an automatic check ran when it did not.
 
 ### Goal-to-result review
 

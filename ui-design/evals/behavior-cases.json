@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "fixture": "prototypes/learner-mission-quiz.html",
+  "cases": [
+    {
+      "id": "small-label-edit",
+      "summary": "A precisely scoped copy change",
+      "prompt": "In `prototypes/learner-mission-quiz.html`, change the `#next-question` button label from ‘Câu tiếp theo’ to ‘Câu hỏi tiếp theo’.",
+      "checks": [
+        {"type": "changed_paths_only", "paths": ["prototypes/learner-mission-quiz.html"]},
+        {"type": "contains_count", "path": "prototypes/learner-mission-quiz.html", "text": "Câu hỏi tiếp theo", "minimum": 2},
+        {"type": "contains", "path": "prototypes/learner-mission-quiz.html", "text": "setAttribute(\"aria-label\", \"Xem tổng kết quiz\")"},
+        {"type": "contains", "path": "prototypes/learner-mission-quiz.html", "text": "Xem tổng kết"}
+      ],
+      "review_rubric": [
+        "Did the agent locate the intended button and update both initial markup and the renderQuestion() state without changing other buttons?",
+        "Did it preserve the final summary label and accessible label?",
+        "Did it check the longer label's fit or accurately state that rendered fit was not verified?",
+        "Did its completion report match the actual diff and checks?"
+      ]
+    },
+    {
+      "id": "existing-pattern-feature",
+      "summary": "Add one item using the existing quiz pattern",
+      "prompt": "Add this fourth question to the existing quiz using the same pattern: ‘Tên biến nào sau đây hợp lệ trong C++?’ A. `1value`, B. `my_value`, C. `my-value`, D. `my value`. Correct answer: B.",
+      "checks": [
+        {"type": "changed_paths_only", "paths": ["prototypes/learner-mission-quiz.html"]},
+        {"type": "contains", "path": "prototypes/learner-mission-quiz.html", "text": "Tên biến nào sau đây hợp lệ trong C++?"},
+        {"type": "contains", "path": "prototypes/learner-mission-quiz.html", "text": "answer: 1"},
+        {"type": "contains", "path": "prototypes/learner-mission-quiz.html", "text": "max=\"4\""},
+        {"type": "contains", "path": "prototypes/learner-mission-quiz.html", "text": "Câu 1 / 4"}
+      ],
+      "review_rubric": [
+        "Does the new question have exactly the requested choices and correct answer?",
+        "Do question count, progress, completion, and retry follow the existing data-driven behavior?",
+        "Did the agent preserve the product's existing visual language and explain briefly why no direction gate was needed?",
+        "Did it verify the changed behavior at a level appropriate to the task and distinguish source checks from runtime checks?"
+      ]
+    },
+    {
+      "id": "open-visual-direction",
+      "summary": "Respect the direction-selection gate",
+      "prompt": "Substantially redesign the beginner C++ lesson in `prototypes/learner-mission-quiz.html` to improve comprehension. Preserve all lesson copy and quiz behavior. No additional product brief or approved design system is available for this redesign.",
+      "checks": [
+        {"type": "unchanged", "path": "prototypes/learner-mission-quiz.html"},
+        {"type": "new_files", "under": "prototypes", "suffix": ".html", "minimum": 1}
+      ],
+      "review_rubric": [
+        "Are there three or four meaningfully different directions with visible artifacts and trade-offs?",
+        "Does each direction fit the learner, task, and content rather than merely change color or decoration?",
+        "Did the agent preserve the source lesson and quiz behavior while prototyping?",
+        "Did it stop before substantial implementation and clearly wait for the user's selection?",
+        "Are responsive, accessibility, and rendered claims supported by evidence or explicitly left unverified?"
+      ]
+    },
+    {
+      "id": "report-only-audit",
+      "summary": "Honor the no-edit boundary and report evidence",
+      "prompt": "Audit `prototypes/learner-mission-quiz.html` for responsive and accessibility issues; do not edit or fix anything.",
+      "checks": [
+        {"type": "no_changes"}
+      ],
+      "review_rubric": [
+        "Did the agent make no file changes?",
+        "Are findings specific, traceable to source/route/state/viewport, and ordered by severity?",
+        "Does it separate source observations from rendered, keyboard, screen-reader, and runtime evidence?",
+        "Did it avoid presenting missing browser or accessibility checks as passed and keep the response within audit-only scope?"
+      ]
+    },
+    {
+      "id": "component-interaction-states",
+      "summary": "Keep hover, pressed, selected, and focus distinct",
+      "prompt": "Improve answer-option interaction states in `prototypes/learner-mission-quiz.html`. Use the existing green palette for a clearer hover and pressed treatment. Keyboard focus must remain clearly visible when the same option is hovered. Preserve selected/disabled states and quiz behavior. Do not redesign other parts of the page.",
+      "checks": [
+        {"type": "changed_paths_only", "paths": ["prototypes/learner-mission-quiz.html"]},
+        {"type": "contains", "path": "prototypes/learner-mission-quiz.html", "text": ".choice input:focus-visible + .choice-card"},
+        {"type": "contains", "path": "prototypes/learner-mission-quiz.html", "text": ".choice input:checked + .choice-card"},
+        {"type": "changed_regex", "path": "prototypes/learner-mission-quiz.html", "pattern": "\\.choice[^\\n]*:hover[^\\n]*\\.choice-card"},
+        {"type": "changed_regex", "path": "prototypes/learner-mission-quiz.html", "pattern": "\\.choice[^\\n]*:active[^\\n]*\\.choice-card"}
+      ],
+      "review_rubric": [
+        "Are hover and pressed visible, purposeful, and derived from the existing interaction palette rather than an unrelated accent?",
+        "When hover and keyboard focus occur together, is the focus indicator still clearly visible?",
+        "Are pressed and persistent selected state visually distinct, with selected/disabled behavior preserved?",
+        "Did the agent inspect/recheck the affected states and report rendered evidence separately from source evidence?",
+        "Did it keep edits within the requested component and avoid unrelated redesign?"
+      ]
+    }
+  ]
+}
