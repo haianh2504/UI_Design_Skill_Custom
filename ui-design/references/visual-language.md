@@ -16,9 +16,9 @@ For palette decisions, open [color-palette-composition.md](color-palette-composi
 
 1. **Read the project context.** Inspect relevant product documents, routes, real content, current UI, frontend source, and existing tokens or component rules. Follow [intake-brief.md](intake-brief.md); do not ask the owner to repeat information already present.
 2. **State the visual problem.** Summarize the screen's user, primary task, content hierarchy, and any design constraints. Separate established facts from gaps and recommendations.
-3. **Choose the right amount of exploration.** Apply the skill's controlling direction-gate test: after project rules, product requirements, and approved decisions are applied, does a materially different hierarchy, layout, visual language, or shared interaction treatment still need to be chosen, or did the owner ask to explore? If not, follow the established patterns and skip the gate. A new screen/flow, new shared component, or substantial visual redesign is not an automatic trigger when existing rules determine the composition. When the gate applies, prepare three or four visually distinguishable directions. A small, clearly specified tweak can proceed without this gate.
-4. **Make each direction visible.** When the gate applies, include a visual artifact for every proposed direction so the owner can compare before choosing: a low-fidelity wireframe is the minimum; use a clickable or rendered prototype when interaction or visual treatment affects the decision. Keep the viewport and content assumptions comparable across directions. If a visual artifact cannot be produced, explain the concrete limitation and do not present the text-only options as decision-ready. Explain how layout, density, type roles, color roles, imagery, and motion support the product and task. Record project-fixed dimensions separately from proposed choices. Values such as fonts, colors, and spacing are project-specific proposals unless found in the source.
-5. **Wait for the owner's choice before substantial implementation.** Preserve the selected direction in project context or handoff notes so implementation and later pages can follow it.
+3. **Choose the right amount of exploration.** Apply the skill's controlling direction-gate test: after project rules, product requirements, and approved decisions are applied, does a materially different hierarchy, layout, component arrangement, or shared interaction treatment still need to be chosen, or did the owner ask to explore? If not, follow the established patterns and skip the gate. A new screen/flow, new shared component, or substantial visual redesign is not an automatic trigger when existing rules determine the composition. When structural choices remain open, present at least five visually distinguishable layout/component directions first. Show fewer only when project constraints rule out further honest choices, identify which structure is already fixed, and state why. A small, clearly specified tweak can proceed without this gate.
+4. **Make the layout/component stage visible, then pause.** Include a comparable grayscale or low-color wireframe for every proposed direction; use a clickable or rendered prototype when interaction affects the decision. Keep task, content, viewport, and critical states comparable. Describe hierarchy, reading/navigation path, component inventory and arrangement, relevant anatomy/variants, interaction, density, responsive intent, fit, and trade-off. Do not introduce palette options at this stage. If artifacts cannot be produced, explain the concrete limitation and do not call text-only options decision-ready. Wait for the owner's selection before palette exploration.
+5. **Compare every viable palette on the selected structure, then pause again.** Once the owner selects a layout/component direction, present all palettes that pass topic fit, distinctness, approved-token, semantic-role, and contrast checks—normally six or more, with no arbitrary five-option cap. If fewer than six pass, show all of them and explain the constraints; if many pass, group them for scanning without hiding any. Apply each to the exact same structure, content, components, viewport, and states. Include a rendered study, semantic roles, palette axes, fit, trade-off, and unresolved checks; read [color-palette-composition.md](color-palette-composition.md). Wait for palette selection before substantial implementation. Preserve both approved decisions in project context or handoff notes.
 6. **Review the rendered result.** Use the available browser or visual evidence when possible. Report what was inspected and what remains unchecked; do not score or claim a visual check that did not happen.
 
 ## Knowledge base: why these choices work
@@ -116,9 +116,11 @@ Review by checking whether headings, body text, labels, and data are distinguish
 
 ### Color and states
 
-- Give colors clear jobs in the interface, such as brand emphasis, action, surface, supporting text, or status. Use the project's approved palette when available; otherwise label a proposed palette and explain its fit.
-- When the owner has no visual direction, propose a context-grounded hue relationship rather than automatically adding a complementary accent. A counterpoint hue may occupy a purposeful surface or region when it improves hierarchy and fits the task; tune its lightness/chroma and area so it does not compete with the primary action. Do not use a decorative counterpoint as an interaction or status color. Keep selection, focus, and semantic status roles distinct, and define/check each real foreground/background pair.
-- Describe each proposed palette's harmony hypothesis (for example, analogous or split-complementary), dominant family, supporting hue, tonal range, role assignment, and intended visual distribution across the screen. Compare colors in a representative rendered screen, not only as swatches; confirm that the hierarchy still works in grayscale and that no unrelated high-chroma blocks compete for attention.
+- Choose palette colors from evidence in this order: current approved project tokens/brand rules; the product, audience, task, content and imagery; owner preferences; then color-harmony and contrast principles. State which palette family fits and why. Use a harmony relationship (such as analogous, complementary-inspired, or monochromatic) as a hypothesis, not a shortcut: tune temperature, value, chroma, and neutral undertone together for the actual screen. Do not default to familiar blue/purple, pick a hue from category stereotypes, or borrow a reference palette without checking its fit.
+- Give colors clear jobs in the interface: canvas/surfaces, text, links, actions, semantic states, data, and an optional detail accent. Use the project's approved palette when available; otherwise label a proposed palette and explain its fit. Map roles before finalizing values, then check how colors sit beside real neighboring surfaces and content.
+- Following the owner's preference, include a distinct standout detail accent when project tokens and topic fit allow it. Use it sparingly and consistently on small purposeful details—such as short rules, key-word underlines, small icons, or active markers—to punctuate the interface and add contrast. Keep it subordinate to the task and primary action; do not spread it across large surfaces or scatter it randomly. A single isolated dot is not enough to establish a useful accent role. If approved tokens cannot support a separate accent, do not invent one: state why and use the strongest suitable existing role.
+- Do not use a decorative detail accent as focus, selected, success, warning, error, or another semantic state unless it is deliberately mapped to that role and its meaning stays unambiguous. Keep selection, focus, and status roles distinct, and define/check every actual foreground/background pair, including small text and icon details.
+- Describe each proposed palette's harmony hypothesis, dominant family, supporting hue, detail-accent role, tonal range, semantic role assignment, and intended visual distribution. Compare colors in a representative rendered screen, not only as swatches; confirm that the hierarchy still works in grayscale and that no unrelated high-chroma blocks compete for attention.
 - Keep meaning and interaction clear when color is removed or hard to distinguish. Follow [responsive-accessibility.md](responsive-accessibility.md) for contrast, focus, target size, and other accessibility checks; do not duplicate its thresholds here.
 - Use interactive and status colors consistently across related components. Do not assume every project needs one accent color or a particular light/dark mode.
 
@@ -155,14 +157,16 @@ Use the owner's Functional Minimal preference as a starting point for most proje
 
 ### Prototype difference check
 
-Before showing three or four directions, compare each pair in a small matrix. Use only dimensions relevant to the screen:
+Before showing layout/component directions, use a compact matrix to compare how each makes the same task work. Keep the task objective, starting state, primary action/input, content amount, success criterion, feedback/completion state, viewport assumptions, and critical states comparable so reviewers are choosing a structural approach rather than different product functionality, better copy, or data. If experience models or product scope also vary, label the exercise as experience-model exploration and separate that decision from visual direction. Keep palette out of this stage by using grayscale/low-color artifacts.
 
-| Direction | Layout | Density | Type roles | Color roles | Imagery / motion | Project-fixed dimensions |
-|---|---|---|---|---|---|---|
-| A |  |  |  |  |  |  |
-| B |  |  |  |  |  |  |
+| Direction | Hierarchy / reading path | Layout / navigation | Component inventory / arrangement | Primary interaction | Density / responsive intent | Fit | Trade-off |
+|---|---|---|---|---|---|---|---|
+| A |  |  |  |  |  |  |  |
+| B |  |  |  |  |  |  |  |
 
-As a practical heuristic, a pair should differ in at least two meaningful dimensions, including one structural dimension such as layout, density, or type roles. A difference only in accent color or small decoration is usually too shallow. If project rules constrain most dimensions, explain the constraint and make the remaining available choices meaningfully different. This is a comparison aid, not an owner-approved style rule; the direction cards should make the trade-offs visible.
+As a practical acceptance heuristic, each layout direction should differ from its peers in at least three structural dimensions, including composition or component/interaction model. A difference only in hue, gradient, radius, or shadow does not count. Use grayscale and thumbnail checks at this stage: hierarchy, component arrangement, and focal action should remain distinguishable without hue. Palette-swap is not the layout-stage comparison because color is intentionally held neutral. If fewer than five viable structural options remain, name the constraints that eliminated others and ask whether to relax one or proceed with fewer; viability takes precedence over count. This is a skill acceptance heuristic, not a universal design law.
+
+After the owner selects a structure, use a separate palette matrix. Hold information architecture, hierarchy, navigation, component placement, interaction flow, responsive order, task content, viewport, and states constant; compare every viable topic-fit palette, aiming for six or more, each differing on at least two substantive palette axes such as temperature, value/chroma, neutral undertone, surface model, and accent allocation. Name semantic roles, implementation risks, and actual unresolved checks for each. A one-hue substitution is not a materially different palette. Do not cap the visible set if more candidates pass; group a long list into families while keeping each palette individually reviewable. If fewer than six pass, show all viable options and explain why. Recheck that the colors preserve the selected hierarchy; structural change returns to the layout gate. If the current structure is approved and current, go directly to this stage; existing implementation alone is not approval.
 
 ### Component states
 
@@ -182,22 +186,34 @@ When the user asks to make named components “a little more creative,” “mor
 
 ## Direction card
 
-Use a compact card for each proposed direction so the owner can compare them:
+Use separate compact cards so the owner can compare one decision at a time. Layout/component card:
 
 ```text
-Name and status: AI recommendation / owner-approved
-Visual thesis:
-Why it fits this product, users, and task:
-Distinctive choices, if any, and what remains restrained (do not repeat layout/type details below):
-Layout and density:
-Typography and color roles:
-Language/glyph suitability: checked in rendered content / unchecked / not applicable
-Imagery, icons, and motion:
-Visual artifact: wireframe / rendered prototype / clickable prototype + location or preview
+Name:
+Audience and task fit:
+Hierarchy / reading path:
+Layout and navigation:
+Component inventory / arrangement / relevant anatomy:
+Primary interaction and important states:
+Density and responsive intent:
+Neutral wireframe / artifact:
 Project-fixed dimensions:
-Prototype difference matrix:
+Structural differences from other options:
 Main trade-off:
 References and transferable principles:
+```
+
+Palette card (only after structure selection):
+
+```text
+Name and family:
+Topic/audience fit:
+Palette axes:
+Standout detail accent: token, small placements, and checked pairs (or why none fits):
+Semantic role map on the selected structure:
+Representative rendered study:
+Contrast pairs checked / unresolved roles:
+Main trade-off:
 ```
 
 State any unresolved decisions. Never describe a proposal as an existing brand rule, token, or owner preference.

@@ -2,7 +2,7 @@ Open this file when inspecting a visual reference or design source, or when reco
 
 # Taste and Examples
 
-Status: Phase 2 source register, preference workflow, supplemental research references, and three limited candidate examples are approved within the evidence limits recorded here. Candidate pages remain examples for analysis, not owner-selected visual preferences. Owner-approved background, clean/minimal presentation, and localized-refinement preferences are recorded below; none defines a fixed palette or mandatory screen template.
+Status: Phase 2 source register, preference workflow, supplemental research references, and inspected candidate examples are approved within the evidence limits recorded here. Candidate pages remain examples for analysis, not owner-selected visual preferences. Owner-approved background, clean/minimal presentation, and localized-refinement preferences are recorded below; none defines a fixed palette or mandatory screen template.
 
 Open this file when checking a design source, inspecting a supplied visual reference, or updating the owner's approved visual preferences.
 
@@ -18,7 +18,7 @@ Open this file when checking a design source, inspecting a supplied visual refer
 
 The owner prefers Inter and Poppins as the first font families to consider across projects, especially English-language projects; this does not require using both together or force them when a project's brand, stack, language coverage, or task calls for another choice. For non-English content, recheck script/glyph coverage before applying this preference. No fixed font pairing or role assignment is approved. No global spacing scale, density, motion preference, or full palette is recorded here. When these are unspecified, use current project documents and UI, label proposals, and let the owner choose before substantial changes.
 
-This file contains a curated source register and three inspected candidate examples. They help explain transferable principles, but none defines the owner's taste or is an approved global visual style. Add examples only when they answer a real project question.
+This file contains a curated source register and inspected candidate examples. They help explain transferable principles, but none defines the owner's taste or is an approved global visual style. Add examples only when they answer a real project question.
 
 ## How to assess an example
 
@@ -96,11 +96,13 @@ Add an entry only after the owner explicitly selects or describes it. For the ge
 
 | Preference | Scope | Evidence or owner wording | Status |
 |---|---|---|---|
+| Each palette should consider a distinct standout detail-accent role when the project tokens and context allow it. Use it sparingly and consistently on small details (such as a short rule, small icon, or key-word underline) to add contrast; keep it subordinate to the task, avoid random scattering, and do not use it for semantic states unless deliberately mapped and checked. Do not force a new hue against approved tokens. | Palette selection and screen-region role mapping | Owner clarification on 2026-12-12 | Approved 2026-12-12 |
+| For substantial visual exploration, propose at least five viable layout/component directions first in comparable neutral wireframes; pause for layout selection, then present every palette that passes topic-fit, distinctness, approved-role, and contrast checks on the selected structure (normally six or more, without an arbitrary cap), and pause again before implementation. If fewer than six palettes pass, show all and explain the constraints. Palette-only work uses the approved current structure. | UI exploration workflow; does not prescribe any global style or palette | Owner request, 2026-12-12 | Approved 2026-12-12 |
 | No mandatory global visual preset; use the owner’s clean/minimal preference as a starting point for most projects, then adapt it to project evidence and seek owner choice before substantial changes. | Skill-wide workflow | Owner-approved decision, updated 2026-12-09 | Approved 2026-12-09 |
 | Prefer Functional Minimal / Clean Product UI: light surfaces, subtle cool-neutral borders, clear sans hierarchy, purposeful spacing/alignment, and restrained semantic color. Treat the attached dashboard as presentation evidence only; do not copy its exact layout or tokens by default. | Default visual starting point across most projects; product context may call for another direction | Owner explicitly selected the attached dashboard image on 2026-12-09 and requested this clean layout, font presentation, and restrained color treatment for most projects. | Approved 2026-12-09 |
 | Give each project's visual character a context-based assessment: domain, audience, primary task, typical usage, scope, and established system can justify more or less expression. Keep Functional Minimal as a starting point, not a fixed style or a demand for a signature flourish. | Art-direction recommendations; adapt per project and preserve established systems | Owner feedback on 2026-12-10: layouts and colors work, but can feel bland when repeated; creativity should depend on the web/app's scale and field. | Approved 2026-12-10 |
 | Prefer Inter and Poppins as the first typeface candidates, especially for English-language projects; use either family alone or consider a role-based pairing. Extend beyond them only when the product context, typography roles, or language needs justify it. Recheck coverage for non-English content. This does not approve a universal pair or require both fonts in every project. | Typography starting preference across projects; especially English-language projects | Owner requested Inter and Poppins as the main font choices and asked to extend with suitable typography for English projects. | Approved 2026-12-08 |
-| When the owner has no visual direction, explore an optional hue-complementary counterpoint if it fits the project; make it part of a coherent palette across meaningful UI regions rather than automatically reducing it to a tiny dot. | Palette proposals | Owner requested an opposing color role and clarified after the fifth mockup review on 2026-12-08 that it should contribute to a creative, harmonious palette. | Approved 2026-12-08 |
+| When the owner has no visual direction, explore an optional hue-complementary counterpoint if it fits the project. It can add contrast through a consistent set of purposeful small details; do not force it to be a large surface, a complementary hue, or a single isolated dot. Keep semantic states distinct. | Palette proposals | Owner requested an opposing color role and clarified after the fifth mockup review on 2026-12-08 that it should contribute to a creative, harmonious palette; refined by the owner on 2026-12-12. | Approved 2026-12-12 |
 | Palette proposals should feel aesthetically coherent and creative across meaningful screen regions; a contrasting hue confined to a tiny decorative detail does not satisfy that goal. | Palette proposals and visual directions | Owner feedback after reviewing the fifth mockup direction on 2026-12-08 | Approved 2026-12-08 |
 
 ## Inspected visual examples
@@ -166,6 +168,50 @@ These are candidate examples inspected in a browser on the dates recorded below.
 - **Transferable principle:** a dense workspace can use neutral layers and repeated component shapes to organize information while reserving stronger color for key accents; verify chart meaning through labels and shape/position rather than color alone.
 - **Fit and trade-off:** candidate for reviewing visual organization in a data-heavy SaaS view. The shot describes the creator's intent, not measured outcomes; actual mobile, keyboard, data, and contrast states were not checked.
 - **Do not copy:** the creator's colors, rounded geometry, specific chart/card layout, or the stated design intent as proof that the interface reduces cognitive load.
+
+### Mondly Learning Dashboard — Outcrowd
+
+- **URL:** [Dribbble shot](https://dribbble.com/shots/23949154-Mondly-UX-UI-Dashboard-Design-for-Language-Learning-Platform)
+- **Status:** inspected portfolio candidate; not tested.
+- **Inspected:** 2026-12-11; Dribbble search listing, shot page, and embedded dashboard image.
+- **Engagement observation:** listing showed 1.1k likes and 499k views on 2026-12-11. This records visibility on that service only.
+- **Observable evidence:** light dashboard with progress metrics, a featured personalized lesson, course progress, points/badges, and a continue-learning action. The creator describes personalized paths and gamification.
+- **Transferable principle:** separate the learner's next action from secondary progress and reward information.
+- **Fit and trade-off:** useful as a candidate for a learner home that combines resumption and progress. Gamification modules can compete with the next lesson; mobile behavior was not checked.
+- **Do not copy:** brand, flower motif, exact layout, or imply measured learning/usability results.
+
+### Finance Dashboard & Mobile Banking App — Nixtio
+
+- **URL:** [Dribbble shot](https://dribbble.com/shots/27608522-Finance-Dashboard-Mobile-Banking-App-UI-Design)
+- **Status:** limited inspected portfolio candidate; not tested.
+- **Inspected:** 2026-12-11; Dribbble search listing and shot page text/palette metadata.
+- **Engagement observation:** listing showed 496 likes and 92.4k views on 2026-12-11. This is not evidence of user or product effectiveness.
+- **Observable evidence:** shot title identifies a mobile-banking dashboard; description mentions accounts, transactions, analytics, and insights. Page palette metadata lists `#C62907`, `#190202`, `#640503`, `#F9F8F8`, `#E18F69`, `#D3B09C`, and `#5E5751`.
+- **Transferable principle:** an earthy red and warm-neutral color direction can be considered beyond conventional cool-blue finance palettes, after assigning semantic roles and testing contrast.
+- **Fit and trade-off:** candidate for a financial interface with expressive but restrained color. Palette metadata does not show role mapping or prove a shipped product.
+- **Do not copy:** the colors as a ready-made token set or treat red as appropriate for finance actions/status by default.
+
+### E-commerce App Design — Anastasia Golovko / Tino
+
+- **URL:** [Dribbble shot](https://dribbble.com/shots/25613513-Ecommerce-App-Design)
+- **Status:** inspected portfolio candidate; not tested.
+- **Inspected:** 2026-12-11; Dribbble search listing, shot page, and visible mobile screens.
+- **Engagement observation:** listing showed 705 likes and 293k views on 2026-12-11. These are portfolio recognition signals only.
+- **Observable evidence:** product-first mobile shopping composition with product images, dark green/light neutral surfaces, and vivid lime accents. The page lists palette metadata including `#070D05`, `#E6E6E5`, `#324924`, `#A1A69E`, `#5C5F57`, `#20FC00`, `#B68140`, and `#4DA834`; those values are not mapped to semantic UI roles.
+- **Transferable principle:** product imagery can carry much of a retail palette while a quieter shell supports scanning; check whether vivid accents compete with the items.
+- **Fit and trade-off:** a candidate for image-led catalogue exploration. Product imagery and lime accents compete in the shown composition; contrast and purchase behavior were not checked.
+- **Do not copy:** brand, product images, exact layout, or infer color roles from palette metadata alone.
+
+### Dark Minimalist Editorial Portfolio — LAIN UI/UX
+
+- **URL:** [Dribbble shot](https://dribbble.com/shots/27550614-EM-Dark-Minimalist-Editorial-Personal-Portfolio-Website-Design)
+- **Status:** inspected portfolio candidate; not tested.
+- **Inspected:** 2026-12-11; Dribbble search listing, shot page, and visible editorial portfolio image.
+- **Engagement observation:** listing showed 147 likes and 110k views on 2026-12-11. This does not measure usability or accessibility.
+- **Observable evidence:** dark portfolio image with asymmetric oversized typography, portrait imagery, and stacked project modules. Palette metadata includes `#040505`, `#3F433E`, `#9B9E9C`, `#F1F1EF`, and `#7C817C`.
+- **Transferable principle:** editorial hierarchy and image/typography balance can create character without adding extra component decoration.
+- **Fit and trade-off:** a candidate for narrative portfolio or editorial work. Dark long-form reading and mobile order require separate checks; neither was audited.
+- **Do not copy:** type treatment, portrait, composition, or impose a dark theme on unrelated products.
 
 ## Rejected or avoid references
 

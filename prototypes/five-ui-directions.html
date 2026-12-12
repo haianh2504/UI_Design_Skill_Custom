@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Five UI directions · English practice</title>
+  <style>
+    :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #202722; background: #f4f5f3; font-synthesis: none; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    button { font: inherit; }
+    .page { max-width: 1260px; margin: 0 auto; padding: 38px 28px 60px; }
+    .eyebrow { margin: 0 0 10px; color: #65716a; font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { max-width: 780px; margin: 0; font-size: clamp(30px, 5vw, 54px); line-height: 1.04; letter-spacing: -.045em; }
+    .intro { max-width: 730px; margin: 14px 0 26px; color: #59635d; font-size: 16px; line-height: 1.6; }
+    .direction-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 14px; scrollbar-width: thin; }
+    .direction-tabs button { flex: 0 0 auto; min-height: 42px; padding: 0 15px; border: 1px solid #d5dad6; border-radius: 999px; background: #fff; color: #27312b; font-weight: 680; cursor: pointer; }
+    .direction-tabs button[aria-selected="true"] { border-color: #253d2e; background: #253d2e; color: #fff; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #a149e8; outline-offset: 3px; }
+    .direction { --bg:#fff; --ink:#202722; --muted:#69746e; --line:#e2e7e3; --surface:#f3f6f3; --accent:#276e51; --accent-ink:#fff; --counter:#c7e966; --serif: Georgia, serif; color: var(--ink); }
+    .direction[hidden] { display: none; }
+    .screen { min-height: 520px; overflow: hidden; border: 1px solid #dce1dd; border-radius: 22px; background: var(--bg); box-shadow: 0 24px 70px #14271b13; }
+    .appbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 12px 23px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 760; letter-spacing: -.02em; }
+    .mark { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-size: 13px; }
+    .appmeta { color: var(--muted); font-size: 12px; }
+    .screen-body { padding: 26px; }
+    .screen h2, .screen h3, .screen p { margin-top: 0; }
+    .screen h2 { margin-bottom: 10px; font-size: clamp(23px, 3vw, 36px); line-height: 1.1; letter-spacing: -.035em; }
+    .screen h3 { margin-bottom: 8px; font-size: 15px; }
+    .screen p { color: var(--muted); line-height: 1.55; }
+    .label { color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 700; }
+    .action { min-height: 42px; padding: 0 16px; border: 0; border-radius: 11px; background: var(--accent); color: var(--accent-ink); font-weight: 750; cursor: pointer; }
+    .quiet { border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .track { height: 8px; overflow: hidden; border-radius: 20px; background: var(--surface); }
+    .track span { display: block; width: 64%; height: 100%; border-radius: inherit; background: var(--accent); }
+    .footnote { margin: 13px 0 0; font-size: 12px; }
+    .study { margin-top: 22px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .study blockquote { margin: 10px 0 7px; color: var(--ink); font-size: 23px; font-weight: 680; letter-spacing: -.025em; }
+    .study .translation { margin: 0; font-size: 13px; }
+    .answer { margin-top: 14px; padding: 10px 12px; border-left: 3px solid var(--counter); border-radius: 4px 10px 10px 4px; background: color-mix(in srgb, var(--counter) 18%, var(--bg)); color: var(--ink) !important; font-size: 13px; }
+    .quiz { margin-top: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .quiz fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .quiz legend { margin-bottom: 10px; color: var(--ink); font-size: 15px; font-weight: 750; }
+    .quiz-choice { display: flex; align-items: flex-start; gap: 9px; margin: 8px 0; padding: 10px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); cursor: pointer; font-size: 13px; line-height: 1.4; }
+    .quiz-choice input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+    .quiz-choice input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .quiz-choice:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--bg)); }
+    .action:not(:disabled):hover { filter: brightness(.93); }
+    .action:not(:disabled):active { transform: translateY(1px); }
+    .quiz-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 13px; }
+    .quiz-actions .action:disabled { cursor: not-allowed; opacity: .6; }
+    .quiz-feedback { min-height: 1.5em; margin: 10px 0 0 !important; font-size: 13px; font-weight: 700; }
+    .meta { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 12px; margin: 16px 0 0; padding: 16px; border: 1px solid #e0e4e1; border-radius: 15px; background: #fff; }
+    .meta div { min-width: 0; }
+    .meta dt { margin-bottom: 5px; color: #6e7972; font-size: 10px; font-weight: 780; letter-spacing: .09em; text-transform: uppercase; }
+    .meta dd { margin: 0; color: #27312b; font-size: 13px; line-height: 1.45; }
+    .compare-note { margin: 17px 0 0; color: #59635d; font-size: 12px; line-height: 1.55; }
+
+    /* 1 — quiet functional workspace */
+    #d1 { --bg:#fff; --ink:#202923; --muted:#66736b; --line:#e1e8e2; --surface:#f3f7f3; --accent:#286b4f; --accent-ink:#fff; --counter:#c4e86b; }
+    .focus-layout { display: grid; grid-template-columns: 180px minmax(0, 1fr) 210px; min-height: 454px; }
+    .side-nav { padding: 24px 15px; border-right: 1px solid var(--line); }
+    .side-nav span { display: block; margin-bottom: 20px; color: var(--muted); font-size: 12px; }
+    .side-nav .selected { padding: 10px; border-radius: 9px; background: var(--surface); color: var(--accent); font-weight: 750; }
+    .focus-main { max-width: 660px; padding: 32px; }
+    .focus-side { padding: 24px 18px; border-left: 1px solid var(--line); background: #fbfcfb; }
+    .focus-side strong { display: block; margin: 15px 0 5px; font-size: 25px; }
+    .focus-side p { font-size: 12px; }
+    .focus-main .study { margin-top: 24px; }
+
+    /* 2 — warm editorial lesson */
+    #d2 { --bg:#fbf7ef; --ink:#382c22; --muted:#75695b; --line:#e8ddcd; --surface:#f3eadc; --accent:#a3482e; --accent-ink:#fffaf4; --counter:#6e7c49; }
+    #d2 .screen { border-color: #e5d7c5; }
+    #d2 .appbar { border-color: var(--line); }
+    #d2 .editorial-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(210px, .7fr); gap: 46px; max-width: 970px; margin: 0 auto; padding: 48px 34px 58px; }
+    #d2 .editorial-copy { max-width: 590px; }
+    #d2 .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -.04em; }
+    #d2 h2 { max-width: 540px; font-size: clamp(34px, 5vw, 59px); }
+    #d2 .lead { color: #514234; font-family: var(--serif); font-size: 19px; line-height: 1.65; }
+    #d2 .study { background: transparent; border-color: #d8c7b0; }
+    #d2 blockquote { font-family: var(--serif); font-size: 27px; }
+    #d2 .editorial-aside { padding-top: 82px; }
+    #d2 .editorial-aside blockquote { margin: 18px 0; color: var(--accent); font-family: var(--serif); font-size: 26px; line-height: 1.25; }
+    #d2 .editorial-aside p { font-size: 13px; }
+
+    /* 3 — colorful progress path */
+    #d3 { --bg:#f5f3ff; --ink:#211d38; --muted:#696580; --line:#dedaf3; --surface:#ebe7ff; --accent:#5b43c6; --accent-ink:#fff; --counter:#e8f36e; }
+    #d3 .screen { border-color: #ddd8f0; }
+    #d3 .path-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(270px, .9fr); gap: 26px; padding: 28px; }
+    #d3 .path-hero { padding: 25px; border-radius: 20px; background: #fff; }
+    #d3 .path-hero h2 { max-width: 490px; margin-top: 14px; }
+    #d3 .lesson-node { position: relative; display: grid; grid-template-columns: 35px minmax(0, 1fr); gap: 13px; padding: 10px 0 18px; }
+    #d3 .node-dot { z-index: 1; display: grid; width: 34px; height: 34px; place-items: center; border: 2px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); font-size: 12px; font-weight: 800; }
+    #d3 .lesson-node.current .node-dot { border-color: var(--accent); background: var(--accent); color: white; }
+    #d3 .node-line { position: absolute; top: 42px; bottom: 0; left: 16px; border-left: 2px dashed #c9c2ed; }
+    #d3 .lesson-node:last-child .node-line { display: none; }
+    #d3 .node-text strong { display: block; margin: 2px 0 3px; font-size: 13px; }
+    #d3 .node-text small { color: var(--muted); }
+    #d3 .path-practice { align-self: center; padding: 23px; border-radius: 20px; background: #fff; box-shadow: 0 12px 32px #5542a114; }
+    #d3 .path-practice .study { background: #f9f8ff; }
+
+    /* 4 — compact dark practice studio */
+    #d4 { --bg:#17191d; --ink:#f2f3f0; --muted:#b2b8b1; --line:#343941; --surface:#22262c; --accent:#d4fa72; --accent-ink:#17200a; --counter:#8fb7ff; }
+    #d4 .screen { border-color: #373b43; }
+    #d4 .mark { color: #17200a; }
+    #d4 .dark-layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 450px; }
+    #d4 .studio-nav { padding: 22px 16px; border-right: 1px solid var(--line); }
+    #d4 .studio-nav .selected { padding: 9px 10px; border-radius: 8px; background: var(--surface); color: var(--accent); }
+    #d4 .studio-work { padding: 25px; }
+    #d4 .studio-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    #d4 .studio-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 16px; }
+    #d4 .dark-panel { min-height: 190px; padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: #1d2025; }
+    #d4 .dark-panel .prompt { margin: 20px 0 9px; font-size: 24px; font-weight: 730; }
+    #d4 .answer { background: #2a3020; color: #eff5df !important; }
+    #d4 .dark-panel .action { margin-top: 16px; }
+    #d4 .dark-panel .quiz { margin: 0; padding: 0; border: 0; background: transparent; }
+    #d4 .dark-panel .quiz-choice { background: #17191d; }
+    #d4 .dark-panel .quiet { color: var(--ink); }
+    #d4 .footnote { color: var(--muted); }
+
+    /* 5 — social study circle */
+    #d5 { --bg:#fff; --ink:#26273b; --muted:#696b80; --line:#e4e4ee; --surface:#f5f4fb; --accent:#5650a4; --accent-ink:#fff; --counter:#eea976; }
+    #d5 .circle-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; padding: 24px; background: #faf9fd; }
+    #d5 .circle-main, #d5 .circle-rail { min-width: 0; }
+    #d5 .circle-banner { padding: 23px; border-radius: 17px; background: #ebe9fa; }
+    #d5 .circle-banner h2 { max-width: 500px; }
+    #d5 .circle-card { margin-top: 14px; padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: white; }
+    #d5 .avatar-row { display: flex; align-items: center; gap: 9px; margin-bottom: 15px; }
+    #d5 .avatars { display: flex; padding-left: 5px; }
+    #d5 .avatar { display: grid; width: 27px; height: 27px; margin-left: -5px; place-items: center; border: 2px solid white; border-radius: 50%; background: #edc9aa; color: #473129; font-size: 10px; font-weight: 800; }
+    #d5 .avatar:nth-child(2) { background: #c5d9c3; }
+    #d5 .avatar:nth-child(3) { background: #d4c8f4; }
+    #d5 .circle-rail .circle-card { margin-top: 0; }
+    #d5 .circle-rail .circle-card + .circle-card { margin-top: 12px; }
+    #d5 .prompt-line { padding: 9px 0; border-top: 1px solid var(--line); font-size: 12px; }
+
+    @media (max-width: 760px) {
+      .page { padding: 27px 15px 42px; }
+      .screen { border-radius: 16px; }
+      .screen-body, .focus-main { padding: 20px; }
+      .focus-layout { grid-template-columns: 1fr; }
+      .focus-layout .side-nav, .focus-side, #d4 .studio-nav { display: none; }
+      .focus-main { max-width: none; }
+      #d2 .editorial-layout { grid-template-columns: 1fr; gap: 12px; padding: 28px 22px 34px; }
+      #d2 .editorial-aside { padding-top: 10px; }
+      #d3 .path-layout, #d5 .circle-layout { grid-template-columns: 1fr; padding: 15px; }
+      #d4 .dark-layout { grid-template-columns: 1fr; }
+      #d4 .studio-work { padding: 18px; }
+      .meta { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 470px) {
+      .appbar { padding: 11px 15px; }
+      .appmeta { font-size: 11px; }
+      .studio-columns { grid-template-columns: 1fr !important; }
+      .meta { grid-template-columns: 1fr; }
+      .direction-tabs button { padding: 0 12px; font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .direction { animation: arrive .16s ease-out; }
+      @keyframes arrive { from { opacity: .72; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="eyebrow">Direction exploration · same learning task</p>
+    <h1>Five ways to help a learner pick up where they left off.</h1>
+    <p class="intro">Each option keeps the same lesson, question, answer choices, input method, feedback, and next action. Layout, reading path, information density, type, surface treatment, and palette strategy change so these are prototype directions—not five color swaps.</p>
+
+    <div class="direction-tabs" role="tablist" aria-label="Choose a UI direction">
+      <button id="tab1" role="tab" aria-selected="true" aria-controls="d1" tabindex="0">01 · Quiet Focus</button>
+      <button id="tab2" role="tab" aria-selected="false" aria-controls="d2" tabindex="-1">02 · Field Notes</button>
+      <button id="tab3" role="tab" aria-selected="false" aria-controls="d3" tabindex="-1">03 · Learning Path</button>
+      <button id="tab4" role="tab" aria-selected="false" aria-controls="d4" tabindex="-1">04 · Night Studio</button>
+      <button id="tab5" role="tab" aria-selected="false" aria-controls="d5" tabindex="-1">05 · Soft Canvas</button>
+    </div>
+
+    <section class="direction" id="d1" role="tabpanel" aria-labelledby="tab1">
+      <div class="screen">
+        <header class="appbar"><div class="brand"><span class="mark">L</span> Lingua</div><span class="appmeta">Unit 08 · Step 2 of 4</span></header>
+        <div class="focus-layout">
+          <nav class="side-nav" aria-label="Main navigation"><span>Overview</span><span class="selected">My learning</span><span>Practice library</span><span>Progress</span></nav>
+          <div class="focus-main">
+            <p class="label">Your next 5-minute practice</p><h2>Plans for the weekend</h2>
+            <p>Pick up where you left off in everyday conversations.</p>
+            <div class="quiz-slot"></div>
+          </div>
+          <aside class="focus-side"><span class="label">Unit progress</span><strong>Step 2 of 4</strong><div class="track"><span></span></div><p>Choose your response, check it, then continue to the next lesson step.</p></aside>
+        </div>
+      </div>
+      <dl class="meta"><div><dt>Best fit</dt><dd>Returning learners who want a clear next step.</dd></div><div><dt>Palette</dt><dd>Cool white + forest action + soft citron counterpoint.</dd></div><div><dt>Structure</dt><dd>Persistent navigation; one central resume task.</dd></div><div><dt>Trade-off</dt><dd>Familiar, but less expressive and less immersive.</dd></div></dl>
+    </section>
+
+    <section class="direction" id="d2" role="tabpanel" aria-labelledby="tab2" hidden>
+      <div class="screen">
+        <header class="appbar"><div class="brand"><span class="mark">L</span> Lingua <span class="appmeta">/ Field notes</span></div><span class="appmeta">Unit 08 · Step 2 of 4</span></header>
+        <div class="editorial-layout">
+          <article class="editorial-copy">
+            <p class="label">A small phrase for making plans</p><h2 class="serif">Make room for something you're excited about.</h2>
+            <div class="quiz-slot"></div>
+          </article>
+          <aside class="editorial-aside"><span class="label">Lesson note</span><blockquote>Plans &amp;<br>invitations</blockquote><p>One useful phrase. One situation. A quick check before you move on.</p><div class="track"><span></span></div><p class="footnote">Unit 08 · 5 minutes</p></aside>
+        </div>
+      </div>
+      <dl class="meta"><div><dt>Best fit</dt><dd>Lessons that benefit from a text-led, narrative visual hierarchy.</dd></div><div><dt>Palette</dt><dd>Warm paper + brick action + olive counterpoint.</dd></div><div><dt>Structure</dt><dd>Editorial headline, lesson column, margin note.</dd></div><div><dt>Trade-off</dt><dd>Expressive and calm; takes more time to scan.</dd></div></dl>
+    </section>
+
+    <section class="direction" id="d3" role="tabpanel" aria-labelledby="tab3" hidden>
+      <div class="screen">
+        <header class="appbar"><div class="brand"><span class="mark">L</span> Lingua <span class="pill">Unit 08 · Step 2 of 4</span></div><span class="appmeta">5 minute practice</span></header>
+        <div class="path-layout">
+          <section class="path-hero"><p class="label">Your learning route</p><h2>One short check to finish this lesson step.</h2><p>See where this practice sits in the unit.</p>
+            <div class="lesson-node"><span class="node-dot">✓</span><span class="node-line"></span><span class="node-text"><strong>Read the invitation</strong><small>Finished · Step 1</small></span></div>
+            <div class="lesson-node current"><span class="node-dot">2</span><span class="node-line"></span><span class="node-text"><strong>Choose a reply</strong><small>Current · Step 2</small></span></div>
+            <div class="lesson-node"><span class="node-dot">3</span><span class="node-line"></span><span class="node-text"><strong>Continue the lesson</strong><small>Next · Step 3</small></span></div>
+          </section>
+          <section class="path-practice"><span class="label">Current step · 2 of 4</span><h3 style="margin-top:12px">Plans for Saturday</h3><p>Complete this quick check to continue the unit.</p><div class="quiz-slot"></div></section>
+        </div>
+      </div>
+      <dl class="meta"><div><dt>Best fit</dt><dd>Goal-oriented learners who value a visible route.</dd></div><div><dt>Palette</dt><dd>Violet structure + warm white + citron milestone.</dd></div><div><dt>Structure</dt><dd>Connected steps lead into a contextual practice card.</dd></div><div><dt>Trade-off</dt><dd>Progress is vivid; path can feel prescriptive.</dd></div></dl>
+    </section>
+
+    <section class="direction" id="d4" role="tabpanel" aria-labelledby="tab4" hidden>
+      <div class="screen">
+        <header class="appbar"><div class="brand"><span class="mark">L</span> Lingua <span class="appmeta">PRACTICE STUDIO</span></div><span class="appmeta">Unit 08 · Step 2 of 4</span></header>
+        <div class="dark-layout">
+          <nav class="studio-nav" aria-label="Unit progress"><p class="label">Unit 08 · Step 2 of 4</p><p>01 · Read invitation · done</p><p class="selected">02 · Choose reply · current</p><p>03 · Continue · next</p></nav>
+          <section class="studio-work"><div class="studio-top"><div><p class="label">Weekend plans · response check · A2</p><h2>Respond to your friend</h2></div><span class="pill">5 min</span></div>
+            <div class="studio-columns"><div class="dark-panel"><span class="label">Situation</span><div class="prompt">Saturday plans</div><p class="footnote">Unit 08 · Everyday conversations · A2</p></div><div class="dark-panel"><div class="quiz-slot"></div></div></div>
+          </section>
+        </div>
+      </div>
+      <dl class="meta"><div><dt>Best fit</dt><dd>Focused repeat practice that benefits from a compact workspace.</dd></div><div><dt>Palette</dt><dd>Graphite surfaces + lime action + blue supporting cue.</dd></div><div><dt>Structure</dt><dd>Compact steps beside a split prompt and response area.</dd></div><div><dt>Trade-off</dt><dd>Immersive and task-focused; dark mode needs careful checking.</dd></div></dl>
+    </section>
+
+    <section class="direction" id="d5" role="tabpanel" aria-labelledby="tab5" hidden>
+      <div class="screen">
+        <header class="appbar"><div class="brand"><span class="mark">L</span> Lingua <span class="pill">Open canvas · Unit 08</span></div><span class="appmeta">Step 2 of 4</span></header>
+        <div class="circle-layout">
+          <div class="circle-main"><section class="circle-banner"><p class="label">A quiet place to study · Unit 08</p><h2>Plans for Saturday</h2><p>Choose the reply that shows you're excited about your friend's invitation.</p><div class="quiz-slot"></div></section>
+            <article class="circle-card"><span class="label">Practice outline</span><div class="prompt-line">1. Read the invitation · complete</div><div class="prompt-line">2. Choose a reply · current</div><div class="prompt-line">3. Continue the lesson · next</div></article>
+          </div>
+          <aside class="circle-rail"><article class="circle-card"><p class="label">Unit progress</p><h3>Step 2 of 4</h3><div class="track"><span></span></div><p class="footnote">One response check, then continue.</p></article><article class="circle-card"><p class="label">Helpful reminder</p><p class="translation">Look for the phrase that sounds natural when talking about a future plan.</p></article></aside>
+        </div>
+      </div>
+      <dl class="meta"><div><dt>Best fit</dt><dd>Calm study surfaces that benefit from visible step grouping.</dd></div><div><dt>Palette</dt><dd>Soft lavender grouping + ink + peach response accent.</dd></div><div><dt>Structure</dt><dd>Asymmetric study board with a compact lesson outline.</dd></div><div><dt>Trade-off</dt><dd>Open and flexible; extra panels can dilute the question.</dd></div></dl>
+    </section>
+    <p class="compare-note">Illustrative concept set for comparison only. The invariant task is a one-question A2 check: choose the natural response to a Saturday hike invitation, receive feedback, and continue. Palette values are prototype choices, not approved design tokens; check contrast and semantic roles against actual content and states before implementation.</p>
+  </main>
+  <template id="shared-task">
+    <div class="quiz">
+      <p class="label">A2 · 5 minutes · Choose one</p>
+      <p>Your friend invited you hiking on Saturday.</p>
+      <fieldset>
+        <legend>Which reply shows you're excited about the plan?</legend>
+        <label class="quiz-choice"><input type="radio" name="reply" value="correct"> <span>“I’m looking forward to it.”</span></label>
+        <label class="quiz-choice"><input type="radio" name="reply" value="b"> <span>“I look forward yesterday.”</span></label>
+        <label class="quiz-choice"><input type="radio" name="reply" value="c"> <span>“I’m looking it forward.”</span></label>
+      </fieldset>
+      <div class="quiz-actions"><button type="button" class="action check-answer">Check answer</button><button type="button" class="action quiet continue-lesson" disabled>Continue lesson</button></div>
+      <p class="quiz-feedback" aria-live="polite"></p>
+    </div>
+  </template>
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+      function activate(index, moveFocus = true) {
+        tabs.forEach((tab, i) => {
+          const selected = i === index;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[i].hidden = !selected;
+        });
+        if (moveFocus) tabs[index].focus();
+      }
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => activate(i, false));
+        tab.addEventListener('keydown', event => {
+          let next = null;
+          if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          if (next !== null) { event.preventDefault(); activate(next); }
+        });
+      });
+      const taskTemplate = document.getElementById('shared-task');
+      document.querySelectorAll('.quiz-slot').forEach(slot => {
+        const clone = taskTemplate.content.cloneNode(true);
+        const id = slot.closest('[role="tabpanel"]').id;
+        clone.querySelectorAll('input[name="reply"]').forEach(input => { input.name = `reply-${id}`; });
+        slot.append(clone);
+      });
+      document.querySelectorAll('.quiz').forEach(quiz => {
+        const check = quiz.querySelector('.check-answer');
+        const next = quiz.querySelector('.continue-lesson');
+        const feedback = quiz.querySelector('.quiz-feedback');
+        check.addEventListener('click', () => {
+          const answer = quiz.querySelector('input[type="radio"]:checked');
+          if (!answer) { feedback.textContent = 'Choose one reply first.'; return; }
+          if (answer.value === 'correct') {
+            feedback.textContent = 'That’s right. “I’m looking forward to it” shows you’re excited about the plan.';
+            next.disabled = false;
+          } else {
+            feedback.textContent = 'Not quite. Choose the natural phrase for something you are excited about.';
+            next.disabled = true;
+          }
+        });
+        quiz.querySelectorAll('input[type="radio"]').forEach(input => {
+          input.addEventListener('change', () => { feedback.textContent = ''; next.disabled = true; });
+        });
+        next.addEventListener('click', () => { feedback.textContent = 'Practice complete. You can continue to the next lesson.'; });
+      });
+    })();
+  </script>
+</body>
+</html>

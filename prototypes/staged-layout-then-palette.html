@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout trước, màu sau — UI Design Skill</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182128;
+      --muted: #66717a;
+      --line: #e3e7e9;
+      --canvas: #f4f6f7;
+      --surface: #ffffff;
+      --soft: #f0f2f3;
+      --accent: #275b72;
+      --accent-ink: #ffffff;
+      --accent-soft: #dcebf0;
+      --detail-accent: #b56a13;
+      --focus: #8a4b00;
+      --shadow: 0 18px 50px rgb(26 40 50 / 8%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .app { min-height: 100vh; }
+    .topbar { height: 70px; padding: 0 clamp(18px, 5vw, 72px); display:flex; align-items:center; justify-content:space-between; background:var(--surface); border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:750; letter-spacing:-.03em; }
+    .brand-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:var(--accent); color:var(--accent-ink); font-size:17px; }
+    .top-meta { color:var(--muted); font-size:13px; }
+    main { width:min(1180px, calc(100% - 36px)); margin:0 auto; padding:38px 0 64px; }
+    .eyebrow { color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { max-width:750px; margin:10px 0 10px; font-size:clamp(30px, 4.6vw, 50px); line-height:1.04; letter-spacing:-.055em; }
+    .intro { max-width:720px; margin:0; color:var(--muted); font-size:16px; line-height:1.65; }
+    .stages { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:30px 0 24px; }
+    .stage { padding:15px 18px; display:flex; align-items:center; gap:13px; border:1px solid var(--line); border-radius:16px; background:var(--surface); color:var(--muted); }
+    .stage.active { color:var(--ink); border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+    .stage.done { color:var(--ink); }
+    .step-no { flex:none; width:28px; height:28px; border:1px solid currentColor; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:750; }
+    .stage.active .step-no,.stage.done .step-no { color:var(--accent-ink); border-color:var(--accent); background:var(--accent); }
+    .stage-label { font-size:14px; font-weight:750; }
+    .stage-sub { margin-top:3px; font-size:12px; color:var(--muted); }
+    .gate-note { display:flex; gap:12px; align-items:flex-start; padding:15px 17px; margin:0 0 22px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--muted); font-size:14px; line-height:1.5; }
+    .gate-note strong { display:block; margin-bottom:2px; color:var(--ink); }
+    .gate-icon { color:var(--accent); font-weight:900; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:16px; margin:24px 0 13px; }
+    .section-head h2 { margin:0; font-size:20px; letter-spacing:-.03em; }
+    .section-head p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+    .count { padding:6px 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); font-size:12px; white-space:nowrap; }
+    .layout-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:13px; }
+    .direction { min-width:0; padding:10px; text-align:left; border:1px solid var(--line); border-radius:17px; background:var(--surface); cursor:pointer; transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease; }
+    .direction:hover { transform:translateY(-2px); border-color:#aeb8bd; box-shadow:0 12px 28px rgb(26 40 50 / 7%); }
+    .direction.selected { border-color:var(--ink); box-shadow:0 0 0 2px var(--ink) inset; }
+    .wire { height:132px; padding:9px; overflow:hidden; display:grid; gap:6px; background:#f3f4f4; border:1px solid #e1e3e4; border-radius:10px; color:#899197; }
+    .wire span { display:block; border:1px solid #bfc5c8; background:#fff; border-radius:4px; }
+    .wire .dark { background:#dfe2e3; border-color:#dfe2e3; }
+    .wire .small { min-height:12px; }
+    .wire .tall { min-height:48px; }
+    .wire-1 { grid-template-columns:1fr; grid-template-rows:14px 1fr 22px; }
+    .wire-1 .tall { display:grid; place-items:center; }
+    .wire-2 { grid-template-columns:54px 1fr; grid-template-rows:15px 1fr 22px; }
+    .wire-2 .dark { grid-row:1 / 4; }
+    .wire-3 { grid-template-columns:1.1fr .9fr; grid-template-rows:15px 1fr 18px; }
+    .wire-3 .dark { grid-column:1 / 3; }
+    .wire-4 { grid-template-columns:1fr 34px; grid-template-rows:25px 1fr 18px; }
+    .wire-4 .dark { grid-row:1 / 4; grid-column:2; }
+    .wire-5 { grid-template-columns:1fr 44px; grid-template-rows:14px 28px 1fr 18px; }
+    .wire-5 .dark { grid-column:1 / 3; }
+    .dir-title { margin:10px 2px 4px; font-size:13px; font-weight:800; letter-spacing:-.02em; }
+    .dir-copy { min-height:35px; margin:0 2px; color:var(--muted); font-size:11px; line-height:1.4; }
+    .dir-parts { display:block; margin:9px 2px 2px; padding-top:8px; border-top:1px solid var(--line); color:#525d64; font-size:10px; line-height:1.4; }
+    .dir-parts b { color:var(--ink); }
+    .stage-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:19px; }
+    .hint { color:var(--muted); font-size:13px; }
+    .primary,.secondary { min-height:44px; padding:0 17px; border-radius:11px; font-weight:750; cursor:pointer; }
+    .primary { color:var(--accent-ink); border:1px solid var(--accent); background:var(--accent); }
+    .primary:disabled { color:#7c858a; border-color:#dfe3e5; background:#e7eaeb; cursor:not-allowed; }
+    .secondary { color:var(--ink); border:1px solid var(--line); background:var(--surface); }
+    #paletteStep[hidden], #layoutStep[hidden] { display:none; }
+    .chosen-banner { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:18px 0; padding:16px 18px; border-radius:14px; background:var(--surface); border:1px solid var(--line); }
+    .chosen-banner strong { display:block; margin-bottom:3px; }
+    .chosen-banner span { color:var(--muted); font-size:13px; }
+    .palette-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
+    .palette-card { padding:10px; text-align:left; border:1px solid var(--line); border-radius:16px; background:var(--surface); cursor:pointer; }
+    .palette-card:hover { border-color:#9da8ae; }
+    .palette-card.selected { border:2px solid var(--ink); padding:9px; }
+    .swatches { height:48px; display:flex; overflow:hidden; border-radius:9px; border:1px solid rgb(0 0 0 / 8%); }
+    .swatches i { flex:1; }
+    .palette-name { margin:10px 2px 4px; font-size:13px; font-weight:800; }
+    .palette-axes { min-height:34px; margin:0 2px; color:var(--muted); font-size:11px; line-height:1.4; }
+    .palette-fit { display:block; margin:8px 2px 2px; padding-top:8px; border-top:1px solid var(--line); color:#525d64; font-size:10px; line-height:1.5; }
+    .palette-fit b { color:var(--ink); }
+    .preview-shell { margin-top:26px; padding:18px; border:1px solid var(--line); border-radius:21px; background:var(--surface); box-shadow:var(--shadow); transition:background .2s,color .2s; }
+    .preview-label { display:flex; justify-content:space-between; gap:12px; margin:0 2px 14px; color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    .product { min-height:290px; padding:22px; color:var(--ink); background:var(--canvas); border:1px solid var(--line); border-radius:15px; transition:background .2s,color .2s,border-color .2s; }
+    .product-head { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+    .product-brand { display:flex; align-items:center; gap:9px; font-size:13px; font-weight:800; }
+    .product-logo { width:26px; height:26px; display:grid; place-items:center; color:var(--accent-ink); background:var(--accent); border-radius:8px; font-size:12px; }
+    .product-step { color:var(--muted); font-size:12px; }
+    .product-grid { display:grid; grid-template-columns:minmax(0,1fr) 245px; gap:20px; padding-top:19px; }
+    .product h3 { margin:0 0 7px; font-size:22px; letter-spacing:-.04em; }
+    .product h3::after { content:""; display:block; width:24px; height:3px; margin-top:9px; border-radius:99px; background:var(--detail-accent); }
+    .product .sub { margin:0 0 18px; color:var(--muted); font-size:13px; line-height:1.55; }
+    .question { padding:15px; border:1px solid var(--line); border-radius:11px; background:var(--surface); }
+    .question-label { margin:0 0 10px; color:var(--muted); font-size:11px; font-weight:750; }
+    .phrase { margin:0 0 12px; font-size:16px; font-weight:750; }
+    .answers { display:grid; gap:7px; }
+    .answer { display:flex; align-items:center; gap:9px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); font-size:12px; }
+    .radio { width:14px; height:14px; border:1.5px solid #778188; border-radius:50%; }
+    .answer:first-child .radio { border:4px solid var(--accent); }
+    .question-actions { display:flex; gap:9px; align-items:center; margin-top:12px; }
+    .mini-action { padding:9px 12px; border:0; border-radius:8px; color:var(--accent-ink); background:var(--accent); font-size:11px; font-weight:800; }
+    .feedback { color:var(--muted); font-size:11px; }
+    .side-note { align-self:start; padding:15px; border-radius:11px; background:var(--accent-soft); }
+    .side-note small { display:block; margin-bottom:8px; color:var(--muted); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    .side-note p { margin:0; font-size:12px; line-height:1.5; }
+    .layout-1 .product-grid { grid-template-columns:minmax(0,630px); justify-content:center; }
+    .layout-2 .product-grid { grid-template-columns:60px minmax(0,1fr) 200px; }
+    .layout-2 .path-rail { display:flex; }
+    .layout-3 .product-grid { grid-template-columns:minmax(0,1fr) 300px; }
+    .layout-3 .side-note { grid-column:2; grid-row:1; }
+    .layout-3 .question { grid-column:2; grid-row:2; }
+    .layout-3 .task-copy { grid-column:1; grid-row:1 / 3; align-self:center; }
+    .layout-4 .product-grid { grid-template-columns:minmax(0,1fr); }
+    .layout-4 .product h3 { font-family:Georgia,serif; font-size:28px; }
+    .layout-4 .question { max-width:660px; }
+    .layout-5 .product-grid { grid-template-columns:minmax(0,1fr) 210px; }
+    .path-rail { display:none; flex-direction:column; justify-content:space-between; align-items:center; padding:8px 0; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--muted); font-size:10px; }
+    .path-rail b { color:var(--accent); font-size:15px; }
+    .theme-paper { --ink:#29221c; --muted:#62564d; --line:#e4d6c5; --canvas:#faf3e8; --surface:#fffaf2; --soft:#efe5d7; --accent:#91472c; --accent-ink:#fffaf2; --accent-soft:#f0dfcf; --detail-accent:#b56a13; --focus:#265e65; }
+    .theme-mineral { --ink:#182128; --muted:#52616b; --line:#d9e1e5; --canvas:#eff4f6; --surface:#ffffff; --soft:#e4ecef; --accent:#245f8a; --accent-ink:#ffffff; --accent-soft:#dbeaf1; --detail-accent:#b45e28; --focus:#8b4200; }
+    .theme-botanical { --ink:#243027; --muted:#52604f; --line:#dce3d6; --canvas:#f0f3e9; --surface:#fbfcf7; --soft:#e7ebdc; --accent:#3f6846; --accent-ink:#fffdf7; --accent-soft:#e3ead7; --detail-accent:#9b621b; --focus:#8e4b20; }
+    .theme-expressive { --ink:#292431; --muted:#615969; --line:#e2ddec; --canvas:#f6f1fa; --surface:#fffdf8; --soft:#eee8f5; --accent:#5a4194; --accent-ink:#ffffff; --accent-soft:#e9e1f5; --detail-accent:#bc563b; --focus:#795100; }
+    .theme-nocturne { --ink:#edf2f1; --muted:#c0cccc; --line:#465554; --canvas:#182323; --surface:#202e2e; --soft:#2c3a39; --accent:#79cbb2; --accent-ink:#10231f; --accent-soft:#304844; --detail-accent:#f4bf65; --focus:#ffd274; }
+    .theme-ocean { --ink:#123233; --muted:#496264; --line:#d3e4e0; --canvas:#f1f8f7; --surface:#ffffff; --soft:#e2efec; --accent:#176e6a; --accent-ink:#ffffff; --accent-soft:#d9eeea; --detail-accent:#c34f37; --focus:#6b3c8c; }
+    .theme-citrus { --ink:#252c3a; --muted:#535865; --line:#e3e1d5; --canvas:#fffbee; --surface:#ffffff; --soft:#f1eedf; --accent:#354d75; --accent-ink:#ffffff; --accent-soft:#e6edf8; --detail-accent:#718d18; --focus:#8b3d1e; }
+    .theme-nocturne .wire { background:#273130; border-color:#414c4b; }
+    .theme-nocturne .product { border-color:var(--line); }
+    .theme-nocturne .dir-copy,.theme-nocturne .dir-parts,.theme-nocturne .palette-fit { color:var(--muted); }
+    @media (max-width:980px) { .layout-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .palette-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width:680px) {
+      .topbar { height:60px; padding-inline:18px; }
+      .top-meta { display:none; }
+      main { width:min(100% - 28px,560px); padding-top:27px; }
+      .stages { grid-template-columns:1fr; gap:8px; margin:22px 0 17px; }
+      .stage { padding:11px 13px; }
+      .layout-grid,.palette-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+      .wire { height:112px; }
+      .dir-copy { min-height:46px; }
+      .section-head { align-items:start; }
+      .section-head h2 { font-size:18px; }
+      .stage-actions { align-items:stretch; flex-direction:column; }
+      .stage-actions .primary { width:100%; }
+      .chosen-banner { align-items:flex-start; flex-direction:column; }
+      .product-grid,.layout-2 .product-grid,.layout-3 .product-grid,.layout-5 .product-grid { grid-template-columns:minmax(0,1fr); }
+      .layout-2 .path-rail { flex-direction:row; min-height:36px; }
+      .layout-3 .task-copy,.layout-3 .question,.layout-3 .side-note { grid-column:auto; grid-row:auto; }
+      .layout-3 .task-copy { order:0; }
+      .layout-3 .question { order:1; }
+      .layout-3 .side-note { order:2; }
+      .product { padding:16px; }
+      .product-step { font-size:10px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">U</span><span>UI Design Lab</span></div>
+      <div class="top-meta">Minh họa quy trình chọn hướng thiết kế · 12.12.2026</div>
+    </header>
+    <main>
+      <div class="eyebrow">Quy trình duyệt thiết kế</div>
+      <h1>Chốt layout trước.<br>Chọn màu sau.</h1>
+      <p class="intro">Hai quyết định được tách thành hai lượt. Các wireframe dưới đây giữ màu trung tính để bạn so sánh cấu trúc và components trước khi xem bất kỳ palette nào.</p>
+      <div class="stages" aria-label="Các bước lựa chọn">
+        <div class="stage active" id="stageOne"><span class="step-no">1</span><span><span class="stage-label">Layout + components</span><span class="stage-sub">Chọn cấu trúc trước</span></span></div>
+        <div class="stage" id="stageTwo"><span class="step-no">2</span><span><span class="stage-label">Color palette</span><span class="stage-sub">Mở sau khi chốt layout</span></span></div>
+      </div>
+      <div class="gate-note" id="gateNote" role="status"><span class="gate-icon" aria-hidden="true">◆</span><span><strong>Giai đoạn 1 — Chọn một trong 5 cấu trúc</strong>Cùng một bài học, cùng nội dung và hành động. Màu sắc được giữ trung tính để layout là điểm khác biệt chính.</span></div>
+
+      <section id="layoutStep" aria-labelledby="layoutHeading">
+        <div class="section-head"><div><h2 id="layoutHeading" tabindex="-1">5 hướng layout + components</h2><p>Cùng nhiệm vụ, khác cách tổ chức thông tin và component.</p></div><span class="count">01 / 02</span></div>
+        <div class="layout-grid" role="group" aria-label="Chọn hướng layout">
+          <button class="direction" data-layout="1" aria-pressed="false">
+            <div class="wire wire-1" aria-hidden="true"><span class="small dark"></span><span class="tall"></span><span class="small dark"></span></div>
+            <div class="dir-title">01 · Focus card</div><p class="dir-copy">Một cột tập trung vào câu hỏi và hành động kế tiếp.</p>
+            <span class="dir-parts"><b>Components:</b> progress bar · question card · CTA</span>
+          </button>
+          <button class="direction" data-layout="2" aria-pressed="false">
+            <div class="wire wire-2" aria-hidden="true"><span class="dark"></span><span class="small"></span><span class="tall"></span><span class="small dark"></span></div>
+            <div class="dir-title">02 · Learning rail</div><p class="dir-copy">Lộ trình dọc bên trái, bài tập ở vùng nội dung chính.</p>
+            <span class="dir-parts"><b>Components:</b> step rail · lesson panel · hint</span>
+          </button>
+          <button class="direction" data-layout="3" aria-pressed="false">
+            <div class="wire wire-3" aria-hidden="true"><span class="dark"></span><span class="tall"></span><span class="tall"></span><span class="small"></span></div>
+            <div class="dir-title">03 · Split practice</div><p class="dir-copy">Prompt ở một bên, vùng chọn đáp án ở bên còn lại.</p>
+            <span class="dir-parts"><b>Components:</b> prompt pane · answer group · support note</span>
+          </button>
+          <button class="direction" data-layout="4" aria-pressed="false">
+            <div class="wire wire-4" aria-hidden="true"><span class="tall"></span><span class="dark"></span><span class="small"></span></div>
+            <div class="dir-title">04 · Editorial lesson</div><p class="dir-copy">Nhịp đọc theo bài học, câu hỏi xuất hiện sau phần dẫn.</p>
+            <span class="dir-parts"><b>Components:</b> lesson heading · reading block · inline quiz</span>
+          </button>
+          <button class="direction" data-layout="5" aria-pressed="false">
+            <div class="wire wire-5" aria-hidden="true"><span class="small dark"></span><span class="small"></span><span class="dark"></span><span class="tall"></span><span class="small"></span><span class="small dark"></span></div>
+            <div class="dir-title">05 · Study board</div><p class="dir-copy">Bài tập và ghi chú học tập tạo thành một bảng làm việc.</p>
+            <span class="dir-parts"><b>Components:</b> task card · context panel · progress badge</span>
+          </button>
+        </div>
+        <div class="stage-actions"><span class="hint" id="layoutHint">Chọn một hướng để mở bước bảng màu.</span><button class="primary" id="chooseLayout" disabled>Chốt layout đã chọn →</button></div>
+      </section>
+
+      <section id="paletteStep" hidden aria-labelledby="paletteHeading">
+        <div class="chosen-banner"><div><strong id="selectedLayoutName">Layout đã chọn</strong><span>Cấu trúc và thứ tự components được giữ cố định trong lượt so màu này.</span></div><button class="secondary" id="changeLayout">← Đổi layout</button></div>
+        <div class="gate-note" role="note"><span class="gate-icon" aria-hidden="true">◆</span><span><strong>Giai đoạn 2 — 7 palette phù hợp với bài học này</strong>Đây là tất cả hướng phối qua vòng lọc cho bối cảnh mẫu này. Mỗi hướng giữ nguyên layout; màu hành động, nền và một chi tiết nhấn nhỏ được áp dụng nhất quán. Bấm từng thẻ để xem trực tiếp.</span></div>
+        <div class="section-head"><div><h2 id="paletteHeading" tabindex="-1">7 palette phù hợp với bài học này</h2><p>Cùng cấu trúc và nội dung; mỗi palette khác biệt về nhiệt độ, sắc độ, độ bão hòa hoặc kiểu bề mặt.</p></div><span class="count">02 / 02 · 7 lựa chọn</span></div>
+        <div class="palette-grid" role="group" aria-label="Chọn bảng màu">
+          <button class="palette-card" data-theme="paper" aria-pressed="false">
+            <span class="swatches" aria-label="Nền, hành động, chữ, điểm nhấn, đường viền"><i style="background:#faf3e8"></i><i style="background:#91472c"></i><i style="background:#29221c"></i><i style="background:#b56a13"></i><i style="background:#e4d6c5"></i></span>
+            <span class="palette-name">Warm Paper</span><p class="palette-axes">Ấm · sáng · đất nung · tương phản vàng hổ phách</p><span class="palette-fit"><b>Hợp:</b> bài học có ngữ cảnh kể chuyện.<br><b>Nhấn:</b> vạch ngắn dưới tiêu đề.<br><b>Lưu ý:</b> sắc ấm, cảm giác thân thiện.</span>
+          </button>
+          <button class="palette-card" data-theme="mineral" aria-pressed="false">
+            <span class="swatches" aria-label="Nền, hành động, chữ, điểm nhấn, đường viền"><i style="background:#eff4f6"></i><i style="background:#245f8a"></i><i style="background:#182128"></i><i style="background:#b45e28"></i><i style="background:#d9e1e5"></i></span>
+            <span class="palette-name">Cool Mineral</span><p class="palette-axes">Mát · sáng · xanh lam · độ bão hòa vừa</p><span class="palette-fit"><b>Hợp:</b> trải nghiệm học có cấu trúc.<br><b>Nhấn:</b> cam đất, tách khỏi màu hành động.<br><b>Lưu ý:</b> thiên về rõ ràng, ổn định.</span>
+          </button>
+          <button class="palette-card" data-theme="botanical" aria-pressed="false">
+            <span class="swatches" aria-label="Nền, hành động, chữ, điểm nhấn, đường viền"><i style="background:#f0f3e9"></i><i style="background:#3f6846"></i><i style="background:#243027"></i><i style="background:#9b621b"></i><i style="background:#dce3d6"></i></span>
+            <span class="palette-name">Botanical</span><p class="palette-axes">Xanh lá · dịu · trung tính ngả vàng · tương phản thấp</p><span class="palette-fit"><b>Hợp:</b> bài học theo tiến trình nhẹ nhàng.<br><b>Nhấn:</b> vàng đất trên chi tiết nhỏ.<br><b>Lưu ý:</b> nhịp thị giác êm, ít phô trương.</span>
+          </button>
+          <button class="palette-card" data-theme="expressive" aria-pressed="false">
+            <span class="swatches" aria-label="Nền, hành động, chữ, điểm nhấn, đường viền"><i style="background:#f6f1fa"></i><i style="background:#5a4194"></i><i style="background:#292431"></i><i style="background:#bc563b"></i><i style="background:#e2ddec"></i></span>
+            <span class="palette-name">Expressive Violet</span><p class="palette-axes">Tím · sáng · năng lượng cao · điểm nhấn san hô</p><span class="palette-fit"><b>Hợp:</b> luyện ngôn ngữ ngắn, giàu tương tác.<br><b>Nhấn:</b> san hô, tạo tương phản ấm–lạnh.<br><b>Lưu ý:</b> cần giữ san hô ở diện tích nhỏ.</span>
+          </button>
+          <button class="palette-card" data-theme="nocturne" aria-pressed="false">
+            <span class="swatches" aria-label="Nền, hành động, chữ, điểm nhấn, đường viền"><i style="background:#182323"></i><i style="background:#79cbb2"></i><i style="background:#edf2f1"></i><i style="background:#f4bf65"></i><i style="background:#465554"></i></span>
+            <span class="palette-name">Dark Nocturne</span><p class="palette-axes">Tối · xanh ngọc · bề mặt sâu · điểm nhấn hổ phách</p><span class="palette-fit"><b>Hợp:</b> luyện tập buổi tối, môi trường yên tĩnh.<br><b>Nhấn:</b> hổ phách trên nền tối.<br><b>Lưu ý:</b> phải kiểm tra thêm khả năng đọc lâu.</span>
+          </button>
+          <button class="palette-card" data-theme="ocean" aria-pressed="false">
+            <span class="swatches" aria-label="Nền, hành động, chữ, điểm nhấn, đường viền"><i style="background:#f1f8f7"></i><i style="background:#176e6a"></i><i style="background:#123233"></i><i style="background:#c34f37"></i><i style="background:#d3e4e0"></i></span>
+            <span class="palette-name">Ocean + Coral</span><p class="palette-axes">Xanh ngọc đậm · tươi · tương phản cam đỏ</p><span class="palette-fit"><b>Hợp:</b> hội thoại, luyện phản hồi nhanh.<br><b>Nhấn:</b> san hô đối trọng xanh ngọc.<br><b>Lưu ý:</b> tránh dùng san hô cho trạng thái lỗi.</span>
+          </button>
+          <button class="palette-card" data-theme="citrus" aria-pressed="false">
+            <span class="swatches" aria-label="Nền, hành động, chữ, điểm nhấn, đường viền"><i style="background:#fffbee"></i><i style="background:#354d75"></i><i style="background:#252c3a"></i><i style="background:#718d18"></i><i style="background:#e3e1d5"></i></span>
+            <span class="palette-name">Citrus Study</span><p class="palette-axes">Trắng ấm · xanh chàm · điểm nhấn xanh chanh</p><span class="palette-fit"><b>Hợp:</b> bài tập ngắn, giao diện cần nét sáng rõ.<br><b>Nhấn:</b> xanh chanh làm vạch nhấn nhỏ.<br><b>Lưu ý:</b> không dùng làm nền chữ nhỏ.</span>
+          </button>
+        </div>
+        <div class="stage-actions"><span class="hint" id="paletteHint">Chọn palette để áp dụng lên đúng layout đã chốt.</span><button class="primary" id="choosePalette" disabled>Xác nhận palette →</button></div>
+      </section>
+
+      <section class="preview-shell" aria-labelledby="previewTitle">
+        <div class="preview-label"><span id="previewTitle">Bản xem trước cùng nội dung</span><span id="previewMode">Wireframe trung tính · Bước 1</span></div>
+        <article class="product layout-1" id="productPreview">
+          <div class="product-head"><div class="product-brand"><span class="product-logo" aria-hidden="true">L</span>Lesson 04 <span class="path-rail" aria-hidden="true"><b>1</b><span>2</span><span>3</span></span></div><span class="product-step">A2 English · Saturday hike</span></div>
+          <div class="product-grid">
+            <div class="task-copy"><h3>Make plans with confidence</h3><p class="sub">You are planning a hike with a friend this Saturday. Read the sentence and choose what the phrase means.</p></div>
+            <div class="question"><p class="question-label">CHOOSE THE MEANING</p><p class="phrase">“I’m looking forward to it.”</p><div class="answers"><div class="answer"><span class="radio" aria-hidden="true"></span><span>I’m excited that it will happen.</span></div><div class="answer"><span class="radio" aria-hidden="true"></span><span>I’m worried it may be difficult.</span></div><div class="answer"><span class="radio" aria-hidden="true"></span><span>I want to cancel the plan.</span></div></div><div class="question-actions"><button class="mini-action" type="button" aria-label="Check answer preview">Check answer</button><span class="feedback">Feedback appears here</span></div></div>
+            <aside class="side-note"><small>Useful phrase</small><p><b>look forward to</b><br>feel pleased about something that is going to happen.</p></aside>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script>
+    const app = document.querySelector('#app');
+    const product = document.querySelector('#productPreview');
+    const layoutButtons = [...document.querySelectorAll('.direction')];
+    const paletteButtons = [...document.querySelectorAll('.palette-card')];
+    const layoutStep = document.querySelector('#layoutStep');
+    const paletteStep = document.querySelector('#paletteStep');
+    const chooseLayout = document.querySelector('#chooseLayout');
+    const choosePalette = document.querySelector('#choosePalette');
+    const stageOne = document.querySelector('#stageOne');
+    const stageTwo = document.querySelector('#stageTwo');
+    const names = {1:'01 · Focus card',2:'02 · Learning rail',3:'03 · Split practice',4:'04 · Editorial lesson',5:'05 · Study board'};
+    let selectedLayout = null;
+    let selectedTheme = null;
+
+    layoutButtons.forEach((button) => button.addEventListener('click', () => {
+      selectedLayout = button.dataset.layout;
+      layoutButtons.forEach((item) => { const active = item === button; item.classList.toggle('selected', active); item.setAttribute('aria-pressed', String(active)); });
+      product.className = `product layout-${selectedLayout}`;
+      chooseLayout.disabled = false;
+      document.querySelector('#layoutHint').textContent = `${names[selectedLayout]} được chọn. Chốt để mở lượt so sánh màu.`;
+      document.querySelector('#previewMode').textContent = `Wireframe trung tính · ${names[selectedLayout]}`;
+    }));
+
+    chooseLayout.addEventListener('click', () => {
+      if (!selectedLayout) return;
+      layoutStep.hidden = true;
+      paletteStep.hidden = false;
+      stageOne.classList.remove('active'); stageOne.classList.add('done');
+      stageTwo.classList.add('active');
+      document.querySelector('#selectedLayoutName').textContent = `Layout đã chốt: ${names[selectedLayout]}`;
+      document.querySelector('#gateNote').innerHTML = '<span class="gate-icon" aria-hidden="true">✓</span><span><strong>Layout đã được chọn — giai đoạn 2 đã mở</strong>Cả bảy palette phù hợp bên dưới áp dụng lên cùng cấu trúc bạn vừa chốt.</span>';
+      document.querySelector('#previewMode').textContent = `Đã khóa cấu trúc · ${names[selectedLayout]}`;
+      paletteStep.scrollIntoView({behavior:'smooth',block:'start'});
+      document.querySelector('#paletteHeading').focus?.();
+    });
+
+    paletteButtons.forEach((button) => button.addEventListener('click', () => {
+      selectedTheme = button.dataset.theme;
+      app.className = `app theme-${selectedTheme}`;
+      paletteButtons.forEach((item) => { const active = item === button; item.classList.toggle('selected', active); item.setAttribute('aria-pressed', String(active)); });
+      document.querySelector('#paletteHint').textContent = `${button.querySelector('.palette-name').textContent} đang áp dụng trên ${names[selectedLayout]}.`;
+      document.querySelector('#previewMode').textContent = `${button.querySelector('.palette-name').textContent} · ${names[selectedLayout]}`;
+      choosePalette.disabled = false;
+    }));
+
+    document.querySelector('#changeLayout').addEventListener('click', () => {
+      selectedTheme = null;
+      app.className = 'app';
+      paletteButtons.forEach((button) => { button.classList.remove('selected'); button.setAttribute('aria-pressed','false'); });
+      choosePalette.disabled = true;
+      chooseLayout.disabled = true;
+      layoutButtons.forEach((button) => { button.classList.remove('selected'); button.setAttribute('aria-pressed','false'); });
+      selectedLayout = null;
+      product.className = 'product layout-1';
+      paletteStep.hidden = true;
+      layoutStep.hidden = false;
+      stageTwo.classList.remove('active'); stageOne.classList.add('active'); stageOne.classList.remove('done');
+      document.querySelector('#gateNote').innerHTML = '<span class="gate-icon" aria-hidden="true">◆</span><span><strong>Giai đoạn 1 — Chọn một trong 5 cấu trúc</strong>Cùng một bài học, cùng nội dung và hành động. Màu sắc được giữ trung tính để layout là điểm khác biệt chính.</span>';
+      document.querySelector('#previewMode').textContent = 'Wireframe trung tính · Bước 1';
+      document.querySelector('#layoutHeading').focus?.();
+    });
+
+    choosePalette.addEventListener('click', () => {
+      if (!selectedTheme) return;
+      document.querySelector('#paletteHint').textContent = `${document.querySelector('.palette-card.selected .palette-name').textContent} đã được xác nhận cho ${names[selectedLayout]}.`;
+      choosePalette.textContent = 'Đã xác nhận ✓';
+      choosePalette.disabled = true;
+    });
+  </script>
+</body>
+</html>
