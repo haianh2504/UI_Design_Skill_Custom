@@ -2,6 +2,10 @@
 
 Personal project for building a context-grounded UI design and frontend implementation skill for Codex and Claude.
 
+## Responsive preview
+
+The active ui-design skill instructs the agent to start task_review.py and supply authorized preview URLs at finish automatically. Finish now requires preview for every mode except context. It runs [responsive.cjs](ui-design/scripts/responsive.cjs) with project Playwright and Chromium, stores local screenshots in the temporary review directory and fails on missing evidence or geometry findings. Keep screenshots private and remove them after review. See [the workflow](ui-design/SKILL.md#automatic-per-task-review) for dependencies, breakpoint coverage and limitations. Run geometry tests with `node --test ui-design/scripts/responsive.test.cjs`. A skill cannot force an agent host to invoke a command. For external enforcement, require the finish exit status in the host or CI.
+
 ## Current status
 
 The repository now maintains two cooperating skills with distinct responsibilities: `ui-design` owns project-grounded UI/UX and page-level presentation review; `frontend-engineering` owns frontend architecture, runtime behavior, rendering performance, data mutations, large collections, and technical SEO. Use both when a task needs both design and engineering decisions.

@@ -1,10 +1,12 @@
 ---
 name: ui-design
 description: >-
-  Design responsive UI and React/TypeScript components using project docs, existing screens, design systems, and stack. Analyze requirements into traceable frontend context files; for open design exploration, first present at least five distinct layout/component directions and wait for selection, then present every viable topic-fit palette on the selected structure (normally six or more, never capped at five) and wait again before implementation. Implement frontend when asked, prepare handoffs, and review UI plus applicable SEO. Use for “tạo UI context,” “5+ hướng layout và component,” “mọi palette phù hợp sau khi chọn layout,” “thiết kế lại layout,” or “audit frontend.” Not for backend/API/schema changes, unrelated fixes, or deployment.
+  Design responsive UI and React/TypeScript components using project docs, existing screens, design systems, and stack. Analyze requirements into traceable frontend context files; for open design exploration, first present at least five distinct layout/component directions and wait for selection, then present every viable topic-fit palette on the selected structure (normally six or more, never capped at five) and wait again before implementation. Implement frontend when asked, prepare handoffs, and review UI plus applicable SEO. Use for “tạo UI context,” “5+ hướng layout và component,” “mọi palette phù hợp sau khi chọn layout,” “thiết kế lại layout,” “audit frontend,” “preview UI,” or “fix lệch giao diện mobile.” Not for backend/API/schema changes, unrelated fixes, or deployment.
 ---
 
 # UI Design and Frontend
+
+**Mandatory entry step.** On invocation for project work, immediately follow Automatic per-task review below, including direct small edits and preview requests. Start before project inspection. Never wait for a reminder. No task may be reported verified without a current finish report and the required visual review.
 
 Use this skill for project-grounded UI planning, visual design, frontend implementation, agent handoff, and frontend review. Work within the project's existing frontend stack and the user's current request. Responsive behavior is a baseline for all UI work. Determine from project evidence whether SEO applies; apply page-level SEO checks only to public, indexable pages.
 
@@ -183,16 +185,25 @@ For every project task that inspects or changes UI files, use [`scripts/task_rev
    ```
 
    Map project context/handoff to `context`, new visual explorations to `design`, code changes to `implementation` or `component`, specified copy/layout changes to `small-edit`, and read-only reviews to `audit`. Use `--expect-changes` only when the user requested an implementation or artifact update. Include every intended output path in `--scope`; choose a directory when the exact generated filenames are not known yet. Save the returned `task_id` for the finish step. The helper snapshots existing dirty files too, so unrelated work already present before the task is not attributed to this task.
-2. After the requested work and before the completion response, run:
+2. Discover and start the project's authorized preview using its documented commands. Resolve target routes yourself. Respect browser policy and project permissions. Use Node 18+ with project Playwright or @playwright/test and Chromium (optional UI_CHROMIUM executable path). Use temporary tooling outside the project if necessary. Never send credentials in URLs. Only context-only documentation work can omit preview. For source-only audits or static concepts without a live route, report rendered verification blocked and deliver the permitted evidence separately. Never change mode to bypass a check.
+
+   Run this automatically after work and again after every correction using the original task ID. Include every affected route. Add widths immediately below, at and above relevant project breakpoints.
 
    ```bash
-   python3 <skill-root>/scripts/task_review.py finish --project-root <project-root> --task-id <task_id>
+   python3 <skill-root>/scripts/task_review.py finish --project-root <project-root> --task-id <task_id> --preview <authorized-url> [--preview <another-route>] [--width <extra-width>]
    ```
 
 3. Read the complete JSON result. Fix any in-scope failure and rerun `finish`; review every changed path against the declared scope and the user's criteria. `audit_read_only` must pass for audit-only work. A `review-required` status means a scope or non-Git check still needs agent judgment; it is not a pass.
 4. Then perform the semantic goal-to-result review below and task-appropriate source, browser, accessibility, or runtime checks. The helper cannot decide whether the UI is good, whether requirements are met, or whether a rendered claim is true. Report its check result separately from those reviews.
 
 If the project is not a Git worktree, the helper snapshots the project files while skipping common generated directories and files larger than 10 MB. If the project cannot be read, the script is unavailable, or a task ends before a baseline can be started, say so and perform the existing manual self-check; never claim an automatic check ran when it did not.
+
+### Mandatory rendered review
+
+- Finish launches scripts/responsive.cjs for 320, 360, 375, 390, 414, 430, 768, 1024 and 1440 CSS px plus extra widths. Open each PNG in the reported directory. Match zero-based route indices to URL order. Confirm actual target content loaded. A login wall, skeleton or error page is missing evidence.
+- Compare adjacent widths and repeated components against intended layout. Inspect container edges, baseline and icon centering, equal card/button sizes where intended, grid gaps, padding, wrapping, nested clipping, overlap, tap targets, sticky controls and reading order. Check real long labels, open menus/dialogs and affected interaction states separately in the authorized browser. The script only captures initial route states.
+- Record route, width, state, element, expected vs observed geometry and evidence for each issue. Fix the underlying layout in scope and rerun the full matrix. For audit-only work report findings without editing. Do not hide overflow or remove content to pass. Document intentional differences with evidence. Unresolved or suspected false positives retain the failed machine status.
+- Report exact widths, states, screenshots, remaining limits and machine status. Missing browser, failed command, missing report or uninspected screenshot means incomplete verification even if source checks pass.
 
 ### Goal-to-result review
 

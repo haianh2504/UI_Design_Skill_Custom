@@ -155,6 +155,26 @@ def _diff_check(root: Path) -> dict[str, Any]:
     return {"name": "git_diff_check", "passed": passed, "detail": "\n".join(details) or "no whitespace errors in staged or unstaged diff"}
 
 
+def preview(root, state_dir, args):
+    if not args.preview:
+        return {"passed": False, "detail": "Rendered review blocked. Supply --preview URL for each authorized route."}
+    if any(w < 1 or w > 4096 for w in args.width):
+        return {"passed": False, "detail": "Invalid viewport width"}
+    folder = Path(tempfile.mkdtemp(dir=state_dir.resolve(), prefix="preview-"))
+    command = ["node", str(Path(__file__).resolve().with_name("responsive.cjs")),
+               str(folder), json.dumps(args.width), *args.preview]
+    try:
+        proc = subprocess.run(command, cwd=root, capture_output=True, text=True,
+                              timeout=180 * len(args.preview))
+        samples = [json.loads(line) for line in proc.stdout.splitlines()]
+        if proc.returncode or not samples:
+            return {"passed": False, "detail": proc.stderr[-1200:] or "No preview evidence"}
+        return {"passed": not any(row["issues"] for row in samples),
+                "detail": {"screenshots": str(folder), "samples": samples}}
+    except (OSError, subprocess.TimeoutExpired, ValueError) as error:
+        return {"passed": False, "detail": str(error)}
+
+
 def finish(args: argparse.Namespace) -> int:
     project_root = args.project_root.resolve()
     root, backend, after = snapshot(project_root)
@@ -183,6 +203,12 @@ def finish(args: argparse.Namespace) -> int:
         checks.append(_diff_check(root))
     else:
         checks.append({"name": "diff_whitespace", "passed": None, "detail": "not available outside a Git worktree"})
+
+    if state["mode"] != "context" or args.preview:
+        result = preview(root, state_dir, args)
+        checks.append({"name": "responsive_preview", **result})
+        if snapshot(project_root)[2] != after:
+            checks.append({"name": "stable_snapshot", "passed": False, "detail": "Files changed during preview. Rerun finish."})
 
     failed = [check for check in checks if check["passed"] is False]
     warnings = [check for check in checks if check["passed"] is None]
@@ -218,6 +244,8 @@ def main() -> int:
     finish_parser.add_argument("--project-root", type=Path, default=Path.cwd())
     finish_parser.add_argument("--task-id", required=True)
     finish_parser.add_argument("--state-dir", type=Path)
+    finish_parser.add_argument("--preview", action="append", default=[], help="authorized preview URL, repeat per route")
+    finish_parser.add_argument("--width", type=int, action="append", default=[], help="additional viewport width")
     finish_parser.set_defaults(handler=finish)
     args = parser.parse_args()
     try:
