@@ -1,0 +1,8 @@
+states-1	Initial skeleton	https://ui.shadcn.com/docs/components/radix/skeleton	-
+states-2	Empty collection	https://ui.shadcn.com/docs/components/radix/empty	-
+states-3	Action pending	https://ui.shadcn.com/docs/components/radix/spinner	-
+states-4	Connection warning	https://ui.shadcn.com/docs/components/radix/alert	-
+states-5	Field correction	https://design-system.service.gov.uk/components/error-message/	-
+states-6	Error summary	https://design-system.service.gov.uk/components/error-summary/	-
+states-7	Missing route	https://design-system.service.gov.uk/patterns/page-not-found-pages/	-
+states-8	Service outage	https://design-system.service.gov.uk/patterns/service-unavailable-pages/	-
