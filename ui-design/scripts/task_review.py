@@ -20,6 +20,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import reference_review
+import reference_search
+
 
 SKIP_DIRS = {
     ".git", "node_modules", ".next", "dist", "build", "coverage", "vendor",
@@ -127,6 +130,9 @@ def _scope_matches(path: str, scopes: list[str]) -> bool:
 
 
 def begin(args: argparse.Namespace) -> int:
+    categories = list(dict.fromkeys(args.category))
+    if args.mode in ("design", "implementation", "component") and not categories:
+        raise RuntimeError("Choose --category for each major design surface. Use small-edit only for specified local changes.")
     root, backend, before = snapshot(args.project_root)
     state_dir = _state_dir(root, args.state_dir)
     state_dir.mkdir(parents=True, exist_ok=True)
@@ -140,10 +146,17 @@ def begin(args: argparse.Namespace) -> int:
         "expect_changes": args.expect_changes,
         "started_at": datetime.now(timezone.utc).isoformat(),
         "before": before,
+        "categories": categories,
     }
     state_path = state_dir / f"{task_id}.json"
     state_path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"task_id": task_id, "mode": args.mode, "snapshot_backend": backend, "state_file": str(state_path)}, ensure_ascii=False))
+    output = {"task_id": task_id, "mode": args.mode, "snapshot_backend": backend, "state_file": str(state_path)}
+    if categories:
+        evidence = state_path.with_suffix(".references.json")
+        evidence.write_text(json.dumps(reference_review.template(task_id, categories), indent=2), encoding="utf-8")
+        output["reference_file"] = str(evidence)
+        output["shortlist"] = reference_search.search(categories, args.query)
+    print(json.dumps(output, ensure_ascii=False))
     return 0
 
 
@@ -211,6 +224,12 @@ def finish(args: argparse.Namespace) -> int:
     else:
         checks.append({"name": "diff_whitespace", "passed": None, "detail": "not available outside a Git worktree"})
 
+    categories = state.get("categories", [])
+    if categories or state["mode"] in ("design", "implementation", "component"):
+        reviewed = reference_review.check(state_path.with_suffix(".references.json"),
+                                          args.task_id, categories, final=True)
+        checks.append({"name": "reference_review", **reviewed})
+
     if state["mode"] != "context" or args.preview:
         result = preview(root, state_dir, args)
         checks.append({"name": "responsive_preview", **result})
@@ -246,6 +265,8 @@ def main() -> int:
     start_parser.add_argument("--scope", action="append", default=[], help="allowed file or directory path, relative to project root; repeat as needed")
     start_parser.add_argument("--expect-changes", action="store_true", help="fail the final check if an implementation produced no file changes")
     start_parser.add_argument("--state-dir", type=Path)
+    start_parser.add_argument("--category", action="append", choices=reference_search.CATEGORIES, default=[])
+    start_parser.add_argument("--query", default="", help="public, non-sensitive English design keywords")
     start_parser.set_defaults(handler=begin)
     finish_parser = subparsers.add_parser("finish", help="compare the current working tree with its task baseline")
     finish_parser.add_argument("--project-root", type=Path, default=Path.cwd())

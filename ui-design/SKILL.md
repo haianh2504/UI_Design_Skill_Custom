@@ -1,7 +1,7 @@
 ---
 name: ui-design
 description: >-
-  Design responsive UI and React/TypeScript components using project docs, existing screens, design systems, and stack. Analyze requirements into traceable frontend context files; for open design exploration, first present at least five distinct layout/component directions and wait for selection, then present every viable topic-fit palette on the selected structure (normally six or more, never capped at five) and wait again before implementation. Implement frontend when asked, prepare handoffs, and review UI plus applicable SEO. Use for “tạo UI context,” “5+ hướng layout và component,” “mọi palette phù hợp sau khi chọn layout,” “thiết kế lại layout,” “audit frontend,” “preview UI,” or “fix lệch giao diện mobile,” “làm nổi bật số liệu,” or “phân cấp thông tin.” Not for backend/API/schema changes, unrelated fixes, or deployment.
+  Design responsive UI and React/TypeScript components using project docs, existing screens, design systems, and stack. Analyze requirements into traceable frontend context files; for open design exploration, first present at least five distinct layout/component directions and wait for selection, then present every viable topic-fit palette on the selected structure (normally six or more, never capped at five) and wait again before implementation. Inspect real visual precedents before designing. Implement frontend when asked, prepare handoffs, and review UI plus applicable SEO. Use for “tạo UI context,” “5+ hướng layout và component,” “mọi palette phù hợp sau khi chọn layout,” “thiết kế lại layout,” “audit frontend,” “preview UI,” “fix lệch giao diện mobile,” “làm nổi bật số liệu,” or “phân cấp thông tin.” Not for backend/API/schema changes, unrelated fixes, or deployment.
 ---
 
 # UI Design and Frontend
@@ -43,6 +43,12 @@ Several modes can apply in one task. Separate planning, approval, implementation
 When project sources conflict, cite the conflicting statements and their sources, explain the frontend impact, and propose three resolution paths. Do not silently decide a product or API question. For context work, trace routes, screens, user flows, relevant data/API relationships, constraints, and open decisions back to their source.
 
 For project-context/document-generation requests, read [references/project-context-generation.md](references/project-context-generation.md) before producing files. Treat the available README, BRD/PRD, use cases, API contract, and seed data as business and technical evidence; inspect the current frontend as well. When the user asks for a UI context/document package, create or update the applicable project files instead of returning only a chat summary. Do not modify backend/API/schema/seed sources.
+
+## Research before design
+
+For new screens, substantial redesigns, new component patterns and implementation work, follow [design research](references/design-research.md) and [reference selection](references/reference-selection.md) automatically. Start with the relevant categories below. Inspect 3–5 distinct visual examples per major surface before proposing a direction. Include live research when local leads are insufficient. Record evidence and validate it before design, then compare the rendered implementation before completion. Never count unviewed links. No reminder or user-run script is needed.
+
+Keep a scoped fix, audit, copy change or context-only handoff on its existing path unless research is requested. Do not reopen approved choices. For design-only conversations without project files, run reference_search.py and document the same evidence in the response without inventing a project baseline.
 
 ## Decide content priority before styling
 
@@ -182,8 +188,10 @@ For every project task that inspects or changes UI files, use [`scripts/task_rev
 1. Before inspecting or editing project files, choose the work mode from the table above and identify the target file or smallest allowed output directory. Start a baseline:
 
    ```bash
-   python3 <skill-root>/scripts/task_review.py start --project-root <project-root> --mode <audit|context|design|implementation|small-edit|component> --scope <relative-file-or-directory> [--scope <another-relative-path>] [--expect-changes]
+   python3 <skill-root>/scripts/task_review.py start --project-root <project-root> --mode <audit|context|design|implementation|small-edit|component> --scope <relative-file-or-directory> [--scope <another-relative-path>] [--expect-changes] [--category <surface>] [--query "<public keywords>"]
    ```
+
+   For design, implementation and component modes supply --category for every major surface. Repeat it for multiple surfaces. Read the returned shortlist and fill the task-specific reference_file. For narrow existing-pattern fixes use small-edit.
 
    Map project context/handoff to `context`, new visual explorations to `design`, code changes to `implementation` or `component`, specified copy/layout changes to `small-edit`, and read-only reviews to `audit`. Use `--expect-changes` only when the user requested an implementation or artifact update. Include every intended output path in `--scope`; choose a directory when the exact generated filenames are not known yet. Save the returned `task_id` for the finish step. The helper snapshots existing dirty files too, so unrelated work already present before the task is not attributed to this task.
 2. Discover and start the project's authorized preview using its documented commands. Resolve target routes yourself. Respect browser policy and project permissions. Use Node 18+ with project Playwright or @playwright/test and Chromium (optional UI_CHROMIUM executable path). Use temporary tooling outside the project if necessary. Never send credentials in URLs. Only context-only documentation work can omit preview. For source-only audits or static concepts without a live route, report rendered verification blocked and deliver the permitted evidence separately. Never change mode to bypass a check.
@@ -223,6 +231,8 @@ For UI work, report:
 For audit-only work, do not edit. For a build task, make in-scope corrections and review them. Stop and report when a required decision, missing access, unavailable tool, or the five-round limit prevents further verification.
 
 ## Self-check
+
+- [ ] For new designs, did I actually inspect the examples, document what to adapt and avoid, link each direction to evidence and compare the result?
 
 - [ ] Where emphasis matters, does the first read support the next decision, with correct units, semantic color and mobile order?
 

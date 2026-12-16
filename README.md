@@ -2,6 +2,12 @@
 
 Personal project for building a context-grounded UI design and frontend implementation skill for Codex and Claude.
 
+## Reference-first UI design
+
+The [library](ui-design/design-library/) indexes 139 candidate examples across 13 categories. [Research workflow](ui-design/references/design-research.md) and [selection guidance](ui-design/references/reference-selection.md) describe when to look beyond the catalog. For design, implementation and component work, the agent must supply one or more `--category` arguments at task start. The helper returns a shortlist and a task-specific observation file. Finish checks coverage and comparison alongside the preview. This requires an updated installation of the entire ui-design directory. Search and validation use the Python standard library. A browser or visual viewer is needed to actually inspect references.
+
+Run `python3 -m unittest discover -s ui-design/scripts -p 'test_reference*.py'` for the research workflow tests.
+
 ## Content priority
 
 [Content priority](ui-design/references/content-priority.md) connects the user decision to layout, metric formatting, semantic color and mobile order. Each preview PNG gets a local hierarchy JSON with up to 12 samples per category (heading, control, numeric text). These samples help the reviewer locate competing visual emphasis. They cannot infer business importance or certify contrast. Keep the evidence directory private.
