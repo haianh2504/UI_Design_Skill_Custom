@@ -169,9 +169,16 @@ def preview(root, state_dir, args):
         samples = [json.loads(line) for line in proc.stdout.splitlines()]
         if proc.returncode or not samples:
             return {"passed": False, "detail": proc.stderr[-1200:] or "No preview evidence"}
+        expected = {(route, width) for route in range(len(args.preview))
+                    for width in {320, 360, 375, 390, 414, 430, 768, 1024, 1440, *args.width}}
+        if {(row["route"], row["width"]) for row in samples} != expected:
+            return {"passed": False, "detail": "Incomplete viewport coverage"}
+        for row in samples:
+            if not all((folder / row[key]).stat().st_size for key in ("file", "evidence")):
+                return {"passed": False, "detail": "Empty screenshot or hierarchy evidence"}
         return {"passed": not any(row["issues"] for row in samples),
                 "detail": {"screenshots": str(folder), "samples": samples}}
-    except (OSError, subprocess.TimeoutExpired, ValueError) as error:
+    except (OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError) as error:
         return {"passed": False, "detail": str(error)}
 
 

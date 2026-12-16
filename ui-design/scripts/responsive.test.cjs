@@ -8,7 +8,7 @@ function layout(x,y) {
   global.getComputedStyle = e => e
   function box(id,left,top,width,height,children=[]) {
     return Object.assign(new HTMLElement(), {
-      id,children,tagName:'DIV',display:'block',offsetWidth:width,offsetHeight:height,
+      id,children,getAttribute:()=>null,tagName:'DIV',display:'block',offsetWidth:width,offsetHeight:height,
       clientWidth:width,clientHeight:height,scrollWidth:width,scrollHeight:height,
       getBoundingClientRect:()=>({left,top,width,height,right:left+width,bottom:top+height})
     })
@@ -39,4 +39,34 @@ test('isolated gutter shift vs deliberate breakpoint',()=>{
     compareMobile(samples)
     assert.equal(samples[1].issues.length,last===16?1:0)
   }
+})
+
+test('hierarchy samples rank visible candidates, preserve zero and omit text',()=>{
+  const {hierarchy}=require('./responsive.cjs')
+  global.innerWidth=390
+  global.innerHeight=812
+  global.getComputedStyle=e=>e
+  const item=(value,y,size,tag='span',opacity='1')=>({
+    childNodes:[{nodeType:3,nodeValue:value}],localName:tag,
+    matches:selector=>selector.split(',').includes(tag),
+    getBoundingClientRect:()=>({width:100,height:20,left:10,right:110,top:y,bottom:y+20}),
+    fontSize:size+'px',visibility:'visible',opacity
+  })
+  global.document={querySelectorAll:()=>[
+    item('Private 99123',900,54),item('0%',100,24),item('hidden 2',40,48,'span','0'),
+    item('Title',10,32,'h1'),item('Continue',140,16,'button'),item('−٣',60,18)
+  ]}
+  const data=hierarchy()
+  assert.deepEqual(data.counts,{number:3,heading:1,control:1})
+  assert.deepEqual(data.groups.number.map(n=>n.size),[24,18,54])
+  assert.ok(!JSON.stringify(data).includes('99123'))
+})
+
+test('different alignment contracts do not imply a shifted peer',()=>{
+  const {b}=layout(8,60)
+  b.alignSelf='end'
+  assert.deepEqual(measure().issues,[])
+  const pair=layout(8,60)
+  pair.a.getAttribute=()=>'status'
+  assert.deepEqual(measure().issues,[])
 })

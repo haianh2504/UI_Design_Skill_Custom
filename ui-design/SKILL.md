@@ -1,12 +1,12 @@
 ---
 name: ui-design
 description: >-
-  Design responsive UI and React/TypeScript components using project docs, existing screens, design systems, and stack. Analyze requirements into traceable frontend context files; for open design exploration, first present at least five distinct layout/component directions and wait for selection, then present every viable topic-fit palette on the selected structure (normally six or more, never capped at five) and wait again before implementation. Implement frontend when asked, prepare handoffs, and review UI plus applicable SEO. Use for “tạo UI context,” “5+ hướng layout và component,” “mọi palette phù hợp sau khi chọn layout,” “thiết kế lại layout,” “audit frontend,” “preview UI,” or “fix lệch giao diện mobile.” Not for backend/API/schema changes, unrelated fixes, or deployment.
+  Design responsive UI and React/TypeScript components using project docs, existing screens, design systems, and stack. Analyze requirements into traceable frontend context files; for open design exploration, first present at least five distinct layout/component directions and wait for selection, then present every viable topic-fit palette on the selected structure (normally six or more, never capped at five) and wait again before implementation. Implement frontend when asked, prepare handoffs, and review UI plus applicable SEO. Use for “tạo UI context,” “5+ hướng layout và component,” “mọi palette phù hợp sau khi chọn layout,” “thiết kế lại layout,” “audit frontend,” “preview UI,” or “fix lệch giao diện mobile,” “làm nổi bật số liệu,” or “phân cấp thông tin.” Not for backend/API/schema changes, unrelated fixes, or deployment.
 ---
 
 # UI Design and Frontend
 
-**Mandatory entry step.** On invocation for project work, immediately follow Automatic per-task review below, including direct small edits and preview requests. Start before project inspection. Never wait for a reminder. No task may be reported verified without a current finish report and the required visual review.
+**Mandatory entry step.** On invocation for project work, immediately follow Automatic per-task review below, including direct small edits and preview requests. Start before project inspection. For a conversation-only question or a direction-selection pause without a runnable surface, report only the work completed at that stage. Never claim rendered verification. Never wait for a reminder. No task may be reported verified without a current finish report and the required visual review.
 
 Use this skill for project-grounded UI planning, visual design, frontend implementation, agent handoff, and frontend review. Work within the project's existing frontend stack and the user's current request. Responsive behavior is a baseline for all UI work. Determine from project evidence whether SEO applies; apply page-level SEO checks only to public, indexable pages.
 
@@ -44,6 +44,10 @@ When project sources conflict, cite the conflicting statements and their sources
 
 For project-context/document-generation requests, read [references/project-context-generation.md](references/project-context-generation.md) before producing files. Treat the available README, BRD/PRD, use cases, API contract, and seed data as business and technical evidence; inspect the current frontend as well. When the user asks for a UI context/document package, create or update the applicable project files instead of returning only a chat summary. Do not modify backend/API/schema/seed sources.
 
+## Decide content priority before styling
+
+For design, implementation and audit work affecting hierarchy, read [content priority](references/content-priority.md) before choosing layout or color. Identify the user decision, first read, supporting evidence and secondary details. Explain why a metric changes the decision before emphasizing it. Treat identifiers and incidental counts as context unless the task indicates otherwise. Compare visual priority across widths and states. Keep copy-only edits and bug fixes within scope.
+
 ## Visual direction and approval
 
 Read only the visual references needed for the current decision. Use [references/visual-language.md](references/visual-language.md) when proposing a direction, diagnosing hierarchy, or carrying out a localized creative refinement such as “a little more character” or “more polished”; for small edits, use only the relevant guidance and retain the small-edit scope. Read [references/visual-pattern-catalog.md](references/visual-pattern-catalog.md) only when comparing styles, layouts, or colors and no existing project direction resolves the choice. Check [references/taste-and-examples.md#owner-approved-preferences](references/taste-and-examples.md#owner-approved-preferences) when the direction is open; read the full reference only when inspecting a supplied design source or updating preferences.
@@ -55,7 +59,7 @@ Read only the visual references needed for the current decision. Use [references
 
 ### Staged visual exploration
 
-For a new screen, substantial redesign, or explicit visual exploration, separate structural direction from color selection:
+Apply only the stages the owner requests or that remain materially open after checking approved project rules. A new route alone does not require exploration. For a feature, flow change or shared component that follows approved patterns, identify the source and proceed directly. Keep a localized fix local. For open choices use this sequence.
 
 1. **Layout and component stage:** when that choice is open, present at least five viable, materially different layout/component directions. Use comparable grayscale wireframes; reserve color only for labelled semantic placeholders that cannot be understood without it. Keep the same task/content, starting state, key states, viewports, and comparable fidelity. For each, specify hierarchy and reading/focus order, navigation, component inventory/arrangement and relevant anatomy/states, interaction, density, responsive/accessibility implications, fit, implementation/reuse cost, and trade-off/risk. State why each differs materially from the others. Options must differ across multiple structural dimensions; swapping cards or moving one button is not a new direction.
 2. **Stop for layout/component selection.** Ask the owner to choose one direction or name a combination. Do not show or choose palette options yet. Record the approved structure and its component decisions as the fixed base for the next stage.
@@ -69,10 +73,7 @@ Keep typography, imagery, iconography, shape, elevation, and motion governed by 
 - Use existing project rules and owner-approved decisions first. Functional Minimal is the owner's starting preference for most projects, not a ceiling on appropriate expression. For open directions or substantial visual refreshes, read [the context-led art direction guidance](references/visual-language.md#context-led-art-direction) and ground the visual premise in the product domain, audience, primary task, usage, scope, and established system. Keep operational screens task-first and honor brand, language, and accessibility needs. Do not require a fixed motif, accent, illustration, or motion treatment, and do not copy the screenshot's dashboard structure or exact tokens by default.
 - If the user has not supplied a visual direction, derive a recommendation from product context and the existing UI. Label it as an AI recommendation.
 - When using the [visual pattern catalog](references/visual-pattern-catalog.md), honor project-approved tokens first; select layout, style, and theme/palette as separate decisions. Catalog sources on mutable branches are review-only: do not import or copy their palette/style data until pinned to and recorded at a commit. If no candidate has a clear contextual fit, do not force the nearest recipe or silently invent neutral tokens when the project has none. State the evidence and each unresolved role with its resolution action; keep partial palette recipes out of any interactive UI implementation—screen, flow, or component—until the roles and states that UI needs are mapped and checked in the actual interface. A sample or fallback value in a reference does not count as mapped or checked for the target UI.
-- Apply the staged visual exploration rule above when the owner requests exploration or a material layout/component or palette decision remains open. If both structure and palette are open, run layout/components first and palette second, with a separate selection pause after each. Existing brand/system decisions may fix one stage; say which stage is already determined and continue only with the open stage. A new page or flow alone does not make the structure unresolved when project rules determine its composition. If no material decision remains open, follow the established system and briefly say why no stage is needed. Small, explicitly requested tweaks can proceed directly.
 - Match the screen's first impression to its task. A page meant to persuade may lead with a deliberate hero; a workspace, catalog, or task flow should lead with useful content and controls. Do not add a marketing-style hero to an operational screen without a product reason.
-- In an existing project, separate a visual refresh from a flow change or feature addition. Apply the controlling test above to each: a flow change or feature addition normally keeps the established visual language, and a visual refresh uses the direction gate only when project rules and requirements leave a material choice unresolved or the user asks to explore. State briefly when the established language resolves the choice and no gate is needed.
-- A localized component adjustment follows the small-edit path. For a new shared component or a component change that establishes a new visual pattern, use the direction gate when the choice is genuinely open; otherwise follow the approved system.
 - Include a visible artifact at each open stage: a comparable grayscale wireframe/component set for layout selection, then a palette study for every viable palette on the selected structure. Keep task, content, viewport, and states constant within each comparison. If visual artifacts cannot be produced, explain why and do not call text-only lists decision-ready.
 - At the layout/component gate, state that you are presenting at least five structures and wait for selection before creating palette options. At the palette gate, state the number of viable palettes found, present all of them (normally six or more), and wait before substantial implementation. When a stage is already settled by project evidence, say so and proceed to the next open stage.
 - Explain how each direction fits the user, task, and content, and state its main trade-off. Do not pass proposed tokens or preferences off as existing project rules.
@@ -200,7 +201,7 @@ If the project is not a Git worktree, the helper snapshots the project files whi
 
 ### Mandatory rendered review
 
-- Finish launches scripts/responsive.cjs for 320, 360, 375, 390, 414, 430, 768, 1024 and 1440 CSS px plus extra widths. Open each PNG in the reported directory. Match zero-based route indices to URL order. Confirm actual target content loaded. A login wall, skeleton or error page is missing evidence.
+- Finish launches scripts/responsive.cjs for 320, 360, 375, 390, 414, 430, 768, 1024 and 1440 CSS px plus extra widths. Open each PNG and its paired hierarchy JSON in the reported directory. Compare the intended first read with the actual viewport, using sampled typography and position as supporting evidence. For a mismatch report what competes, where and why. Match zero-based route indices to URL order. Confirm actual target content loaded. A login wall, skeleton or error page is missing evidence.
 - Compare adjacent widths and repeated components against intended layout. Inspect container edges, baseline and icon centering, equal card/button sizes where intended, grid gaps, padding, wrapping, nested clipping, overlap, tap targets, sticky controls and reading order. Check real long labels, open menus/dialogs and affected interaction states separately in the authorized browser. The script only captures initial route states.
 - Record route, width, state, element, expected vs observed geometry and evidence for each issue. Fix the underlying layout in scope and rerun the full matrix. For audit-only work report findings without editing. Do not hide overflow or remove content to pass. Document intentional differences with evidence. Unresolved or suspected false positives retain the failed machine status.
 - Report exact widths, states, screenshots, remaining limits and machine status. Missing browser, failed command, missing report or uninspected screenshot means incomplete verification even if source checks pass.
@@ -213,7 +214,7 @@ If the project is not a Git worktree, the helper snapshots the project files whi
 
 For UI work, report:
 
-- Files/routes and the user-visible behavior changed or reviewed.
+- Files/routes and the user-visible behavior changed or reviewed. For hierarchy decisions include the intended focus, reason, mobile/desktop evidence and remaining uncertainty.
 - Project sources and approved direction followed.
 - Responsive widths and states inspected, if any.
 - Keyboard/automated accessibility checks and applicable SEO checks actually performed.
@@ -222,6 +223,8 @@ For UI work, report:
 For audit-only work, do not edit. For a build task, make in-scope corrections and review them. Stop and report when a required decision, missing access, unavailable tool, or the five-round limit prevents further verification.
 
 ## Self-check
+
+- [ ] Where emphasis matters, does the first read support the next decision, with correct units, semantic color and mobile order?
 
 - [ ] Did I use project sources and current UI before asking for context?
 - [ ] Did I separate established facts, owner-approved decisions, recommendations, and open questions?

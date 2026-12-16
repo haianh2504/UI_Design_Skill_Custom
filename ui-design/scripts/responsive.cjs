@@ -1,4 +1,5 @@
 // Invoke from task_review.py. Resolve the browser dependency in the target project.
+const fs = require('node:fs')
 const path = require('node:path')
 const project = require('node:module').createRequire(path.resolve('package.json'))
 const [out, extra, ...urls] = process.argv.slice(2)
@@ -39,6 +40,11 @@ function measure() {
       const dy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)
       if (dx>3 && dy>3) issues.push(['overlap',id(children[i-1]),id(children[i])])
       if (children[i].tagName !== children[i-1].tagName) continue
+      // Distinct roles and explicit self-alignment often indicate deliberate asymmetry.
+      const current=children[i], previous=children[i-1]
+      if (current.getAttribute('role') !== previous.getAttribute('role')) continue
+      const cs=getComputedStyle(current), ps=getComputedStyle(previous)
+      if (cs.alignSelf !== ps.alignSelf || cs.justifySelf !== ps.justifySelf) continue
       const offset = b.left-a.left
       if (dy<=0 && dx>0 && Math.abs(a.width-b.width)<3 && a.width>r.width*.55 && Math.abs(offset)>3)
         issues.push(['column-offset',id(children[i]),offset])
@@ -62,7 +68,37 @@ function compareMobile(samples) {
   }
 }
 
-module.exports = {measure,compareMobile}
+// Sample candidates for visual review without copying UI text into JSON.
+function hierarchy() {
+  const groups = {heading:[],control:[],number:[]}
+  const counts = {heading:0,control:0,number:0}
+  for (const el of document.querySelectorAll('body *')) {
+    const heading = el.matches('h1,h2,h3,h4,h5,h6,[role="heading"]')
+    const control = el.matches('button,a[href],[role="button"],input[type="submit"]')
+    const numeric = Array.from(el.childNodes).some(n => n.nodeType===3 && /\p{Nd}/u.test(n.nodeValue))
+    if (!heading && !control && !numeric) continue
+    const r = el.getBoundingClientRect()
+    const s = getComputedStyle(el)
+    if (!r.width || !r.height || s.visibility !== 'visible' || Number(s.opacity)===0 ||
+        r.right<=0 || r.left>=innerWidth || r.bottom<=0) continue
+    const item = {
+      tag:el.localName, x:Math.round(r.left), y:Math.round(r.top),
+      firstViewport:r.top<innerHeight, size:parseFloat(s.fontSize), weight:s.fontWeight,
+      color:s.color, background:s.backgroundColor
+    }
+    for (const [role,match] of Object.entries({heading,control,number:numeric})) {
+      if (!match) continue
+      counts[role]++
+      const list = groups[role]
+      list.push(item)
+      list.sort((a,b)=>Number(b.firstViewport)-Number(a.firstViewport) || b.size-a.size || a.y-b.y)
+      if (list.length>12) list.pop()
+    }
+  }
+  return {counts,groups}
+}
+
+module.exports = {measure,compareMobile,hierarchy}
 
 async function run() {
   const widths = [...new Set([...defaultWidths,...JSON.parse(extra)])].sort((a,b)=>a-b)
@@ -86,14 +122,17 @@ async function run() {
         if (mobile && await page.evaluate(()=>innerWidth)>width+2)
           sample.issues.push(['mobile-viewport','html'])
         const file=index+'-'+width+'.png'
+        const evidence = index+'-'+width+'-hierarchy.json'
+        const visual = await page.evaluate(hierarchy)
+        fs.writeFileSync(path.join(out,evidence),JSON.stringify(visual,null,2))
         await page.screenshot({path:path.join(out,file),fullPage:true,animations:'disabled'})
-        samples.push({...sample,width,file})
+        samples.push({...sample,width,file,evidence})
         await page.close()
       }
       // Isolated gutter jumps between two matching layouts, not persistent breakpoint changes.
       compareMobile(samples)
-      for (const {width,file,issues} of samples)
-        console.log(JSON.stringify({route:index,width,file,issues}))
+      for (const {width,file,evidence,issues} of samples)
+        console.log(JSON.stringify({route:index,width,file,evidence,issues}))
     }
   } finally { await browser.close() }
 }

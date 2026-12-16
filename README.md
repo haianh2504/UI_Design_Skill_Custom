@@ -2,6 +2,10 @@
 
 Personal project for building a context-grounded UI design and frontend implementation skill for Codex and Claude.
 
+## Content priority
+
+[Content priority](ui-design/references/content-priority.md) connects the user decision to layout, metric formatting, semantic color and mobile order. Each preview PNG gets a local hierarchy JSON with up to 12 samples per category (heading, control, numeric text). These samples help the reviewer locate competing visual emphasis. They cannot infer business importance or certify contrast. Keep the evidence directory private.
+
 ## Responsive preview
 
 The active ui-design skill instructs the agent to start task_review.py and supply authorized preview URLs at finish automatically. Finish now requires preview for every mode except context. It runs [responsive.cjs](ui-design/scripts/responsive.cjs) with project Playwright and Chromium, stores local screenshots in the temporary review directory and fails on missing evidence or geometry findings. Keep screenshots private and remove them after review. See [the workflow](ui-design/SKILL.md#automatic-per-task-review) for dependencies, breakpoint coverage and limitations. Run geometry tests with `node --test ui-design/scripts/responsive.test.cjs`. A skill cannot force an agent host to invoke a command. For external enforcement, require the finish exit status in the host or CI.
